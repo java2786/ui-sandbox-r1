@@ -1,0 +1,275 @@
+{
+  "version": 1,
+  "id": "phase1-science",
+  "questions": [
+    {
+      "id": "living",
+      "title": "Living or Non-Living?",
+      "prompt": "Does it grow and need food or water?",
+      "grades": [
+        "LKG",
+        "UKG",
+        "Class 1",
+        "Class 2"
+      ],
+      "categories": [
+        "Living",
+        "Non-Living"
+      ],
+      "items": [
+        {
+          "name": "Dog",
+          "icon": "🐕",
+          "category": "Living",
+          "explanation": "A dog grows and needs food and water."
+        },
+        {
+          "name": "Mango tree",
+          "icon": "🌳",
+          "category": "Living",
+          "explanation": "A mango tree grows and needs water and sunlight."
+        },
+        {
+          "name": "Butterfly",
+          "icon": "🦋",
+          "category": "Living",
+          "explanation": "A butterfly grows and needs food."
+        },
+        {
+          "name": "Bird",
+          "icon": "🐦",
+          "category": "Living",
+          "explanation": "A bird grows and needs food and water."
+        },
+        {
+          "name": "Stone",
+          "icon": "🪨",
+          "category": "Non-Living",
+          "explanation": "A stone does not grow or need food."
+        },
+        {
+          "name": "Ball",
+          "icon": "⚽",
+          "category": "Non-Living",
+          "explanation": "A ball does not grow or need water."
+        },
+        {
+          "name": "Pencil",
+          "icon": "✏️",
+          "category": "Non-Living",
+          "explanation": "A pencil does not grow or need food."
+        },
+        {
+          "name": "Toy car",
+          "icon": "🚗",
+          "category": "Non-Living",
+          "explanation": "A toy car does not grow or need food."
+        }
+      ],
+      "type": "drag-sort"
+    },
+    {
+      "id": "food",
+      "title": "Everyday Food or Treat?",
+      "prompt": "Which bucket fits this food best?",
+      "grades": [
+        "Class 1",
+        "Class 2"
+      ],
+      "categories": [
+        "Healthy Food",
+        "Junk Food"
+      ],
+      "items": [
+        {
+          "name": "Apple",
+          "icon": "🍎",
+          "category": "Healthy Food",
+          "explanation": "Apples provide fibre and vitamins that help our bodies."
+        },
+        {
+          "name": "Carrot",
+          "icon": "🥕",
+          "category": "Healthy Food",
+          "explanation": "Carrots provide vitamins that help us stay healthy."
+        },
+        {
+          "name": "Dal",
+          "icon": "🥣",
+          "category": "Healthy Food",
+          "explanation": "Dal gives us protein to help our bodies grow."
+        },
+        {
+          "name": "Plain curd",
+          "icon": "🥛",
+          "category": "Healthy Food",
+          "explanation": "Plain curd provides protein and calcium for our bodies."
+        },
+        {
+          "name": "Candy",
+          "icon": "🍬",
+          "category": "Junk Food",
+          "explanation": "Candy has lots of sugar, so it is an occasional treat."
+        },
+        {
+          "name": "Potato chips",
+          "icon": "🥔",
+          "category": "Junk Food",
+          "explanation": "Potato chips often have lots of salt and fat, so enjoy them occasionally."
+        },
+        {
+          "name": "Sugary fizzy drink",
+          "icon": "🥤",
+          "category": "Junk Food",
+          "explanation": "Sugary fizzy drinks have lots of sugar, so water is a better everyday choice."
+        },
+        {
+          "name": "Lollipop",
+          "icon": "🍭",
+          "category": "Junk Food",
+          "explanation": "Lollipops have lots of sugar, so they are occasional treats."
+        }
+      ],
+      "type": "drag-sort"
+    },
+    {
+      "id": "states",
+      "title": "States of Matter",
+      "prompt": "Is it a solid, liquid, or gas?",
+      "grades": [
+        "Class 3",
+        "Class 4",
+        "Class 5"
+      ],
+      "categories": [
+        "Solid",
+        "Liquid",
+        "Gas"
+      ],
+      "items": [
+        {
+          "name": "Stone",
+          "icon": "🪨",
+          "category": "Solid",
+          "explanation": "A stone keeps its own shape, so it is a solid."
+        },
+        {
+          "name": "Ice cube",
+          "icon": "🧊",
+          "category": "Solid",
+          "explanation": "An ice cube keeps its shape until it melts."
+        },
+        {
+          "name": "Wooden block",
+          "icon": "🧱",
+          "category": "Solid",
+          "explanation": "A wooden block keeps its own shape."
+        },
+        {
+          "name": "Water",
+          "icon": "💧",
+          "category": "Liquid",
+          "explanation": "Water flows and takes the shape of its container."
+        },
+        {
+          "name": "Milk",
+          "icon": "🥛",
+          "category": "Liquid",
+          "explanation": "Milk flows and takes the shape of its container."
+        },
+        {
+          "name": "Cooking oil",
+          "icon": "🫗",
+          "category": "Liquid",
+          "explanation": "Cooking oil flows and takes the shape of its container."
+        },
+        {
+          "name": "Oxygen",
+          "icon": "🫧",
+          "category": "Gas",
+          "explanation": "Oxygen spreads out to fill the space around it."
+        },
+        {
+          "name": "Carbon dioxide",
+          "icon": "🎈",
+          "category": "Gas",
+          "explanation": "Carbon dioxide is a gas that spreads out to fill a container."
+        },
+        {
+          "name": "Water vapour",
+          "icon": "☁️",
+          "category": "Gas",
+          "explanation": "Water vapour is water in its gas form and spreads through the air."
+        }
+      ],
+      "type": "drag-sort"
+    },
+    {
+      "id": "plants",
+      "title": "Plant Parts",
+      "prompt": "Which part of a plant is this?",
+      "grades": [
+        "Class 3",
+        "Class 4",
+        "Class 5"
+      ],
+      "categories": [
+        "Root",
+        "Stem",
+        "Leaf",
+        "Flower"
+      ],
+      "items": [
+        {
+          "name": "Carrot root",
+          "icon": "🥕",
+          "category": "Root",
+          "explanation": "A carrot is a root that grows under the ground."
+        },
+        {
+          "name": "Radish root",
+          "icon": "🌱",
+          "category": "Root",
+          "explanation": "A radish is a root that grows under the ground."
+        },
+        {
+          "name": "Sugarcane stalk",
+          "icon": "🎋",
+          "category": "Stem",
+          "explanation": "A sugarcane stalk is a stem that supports the plant."
+        },
+        {
+          "name": "Ginger rhizome",
+          "icon": "🫚",
+          "category": "Stem",
+          "explanation": "Ginger is a stem that grows under the ground."
+        },
+        {
+          "name": "Spinach leaf",
+          "icon": "🥬",
+          "category": "Leaf",
+          "explanation": "A spinach leaf uses sunlight to help the plant make food."
+        },
+        {
+          "name": "Mint leaf",
+          "icon": "🌿",
+          "category": "Leaf",
+          "explanation": "A mint leaf helps the plant make food using sunlight."
+        },
+        {
+          "name": "Sunflower",
+          "icon": "🌻",
+          "category": "Flower",
+          "explanation": "A sunflower is the flowering part of a sunflower plant."
+        },
+        {
+          "name": "Rose bloom",
+          "icon": "🌹",
+          "category": "Flower",
+          "explanation": "A rose bloom is the flowering part of a rose plant."
+        }
+      ],
+      "type": "drag-sort"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+<main><a class="back" routerLink="/english">← All English classes</a><div class="heading"><p class="eyebrow">ENGLISH PRACTICE</p><h1>{{ grade() ?? 'Choose a class' }} 📚</h1></div>
+  @if (content.loading().has('english-curriculum')) { <p role="status">Loading English activities…</p> }
+  @else if (content.errors()['english-curriculum']) { <div role="alert"><p>We couldn’t load these activities.</p><button type="button" (click)="load()">Try again</button></div> }
+  @else if (!grade()) { <p>This class is not available. Choose a class from the English page.</p> }
+  @else if (band(); as currentBand) {
+    @if (completed()) { <section class="practice"><h2>Wonderful exploring! 🎉</h2><p>You finished the sample activities for {{ currentBand.grade }}.</p><button type="button" (click)="restart()">Practise again</button> <a class="button" routerLink="/english">Choose another class</a></section> }
+    @else if (activity(); as current) {
+      <section class="practice" aria-labelledby="prompt"><p class="eyebrow">ACTIVITY {{ index() + 1 }} OF {{ currentBand.activities.length }}</p><h2 id="prompt">{{ current.prompt }}</h2><app-read-aloud [text]="current.prompt" />
+        @switch (current.type) {
+          @case ('mcq') { <div class="choices" role="group" aria-label="Choose your answer">@for (option of current.options; track option) { <button type="button" [class.selected]="choice() === option" [attr.aria-pressed]="choice() === option" [disabled]="feedback() === 'correct'" (click)="choose(option)">{{ option }}</button> }</div> }
+          @case ('sort') { <p class="item">{{ current.item }}</p><div class="choices" role="group" aria-label="Choose a category">@for (category of current.categories; track category) { <button type="button" [class.selected]="choice() === category" [attr.aria-pressed]="choice() === category" [disabled]="feedback() === 'correct'" (click)="choose(category)">🪣 {{ category }}</button> }</div> }
+          @case ('tile-build') { <p>Your answer: <strong aria-live="polite">{{ builtText() || 'Choose tiles below' }}</strong></p><div class="choices" role="group" aria-label="Choose tiles in order">@for (tile of current.tiles; track $index; let i = $index) { <button type="button" [disabled]="tiles().includes(i) || feedback() === 'correct'" [attr.aria-label]="'Add tile ' + tile + ', option ' + (i + 1)" (click)="addTile(i)">{{ tile }}</button> }</div><button type="button" [disabled]="tiles().length === 0 || feedback() === 'correct'" (click)="undo()">Undo last tile</button> }
+        }
+        <p role="status">{{ notice() }}</p><button class="primary" type="button" [disabled]="feedback() === 'correct'" (click)="check()">Check answer</button>
+        <app-retry-feedback [mode]="feedback()" [attemptId]="attempts()" [resetKey]="resetKey()" [nudge]="current.nudge" solutionTitle="Let’s learn together" [solutionText]="solution()" [successMessage]="rewardMessage()" (answerShown)="recordReveal()"><div correct-content><p>{{ current.explanation }}</p><button type="button" class="primary" (click)="next()">{{ index() + 1 === currentBand.activities.length ? 'Finish practice' : 'Next activity →' }}</button></div></app-retry-feedback>
+      </section>
+    }
+  }
+</main>

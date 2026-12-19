@@ -1,0 +1,403 @@
+{
+  "version": 1,
+  "id": "english-curriculum",
+  "grades": [
+    {
+      "grade": "LKG",
+      "badge": "L",
+      "title": "Lower kindergarten",
+      "skillCountLabel": "Includes sample skills",
+      "includes": [
+        "Lowercase letters",
+        "Rhyming words",
+        "Colours and sounds"
+      ],
+      "activities": [
+        {
+          "id": "choose",
+          "type": "mcq",
+          "prompt": "Find the lowercase letter that matches B.",
+          "options": [
+            "b",
+            "d",
+            "p"
+          ],
+          "answer": "b",
+          "nudge": "Look for the same letter in its small form.",
+          "explanation": "b is the lowercase form of B."
+        },
+        {
+          "id": "sort",
+          "type": "sort",
+          "prompt": "Sort this letter.",
+          "item": "a",
+          "categories": [
+            "Vowel",
+            "Consonant"
+          ],
+          "answer": "Vowel",
+          "nudge": "Think about the sound this letter makes.",
+          "explanation": "a is a vowel."
+        },
+        {
+          "id": "build",
+          "type": "tile-build",
+          "prompt": "Put the letters in order to make the word for a pet that meows.",
+          "tiles": [
+            "t",
+            "c",
+            "a"
+          ],
+          "answer": [
+            "c",
+            "a",
+            "t"
+          ],
+          "separator": "",
+          "nudge": "Think about the first sound in the word.",
+          "explanation": "The word is cat."
+        }
+      ]
+    },
+    {
+      "grade": "UKG",
+      "badge": "U",
+      "title": "Upper kindergarten",
+      "skillCountLabel": "Includes sample skills",
+      "includes": [
+        "CVC words",
+        "Sight words",
+        "Beginning sounds"
+      ],
+      "activities": [
+        {
+          "id": "choose",
+          "type": "mcq",
+          "prompt": "Which word rhymes with sun?",
+          "options": [
+            "hat",
+            "run",
+            "pen"
+          ],
+          "answer": "run",
+          "nudge": "Listen for the same ending sound.",
+          "explanation": "Sun and run both end with the same sound."
+        },
+        {
+          "id": "sort",
+          "type": "sort",
+          "prompt": "Sort this letter.",
+          "item": "m",
+          "categories": [
+            "Vowel",
+            "Consonant"
+          ],
+          "answer": "Consonant",
+          "nudge": "Think about whether it is one of a, e, i, o, u.",
+          "explanation": "m is a consonant."
+        },
+        {
+          "id": "build",
+          "type": "tile-build",
+          "prompt": "Build the word for an animal that barks.",
+          "tiles": [
+            "g",
+            "d",
+            "o"
+          ],
+          "answer": [
+            "d",
+            "o",
+            "g"
+          ],
+          "separator": "",
+          "nudge": "Start with the sound at the beginning.",
+          "explanation": "The word is dog."
+        }
+      ]
+    },
+    {
+      "grade": "Class 1",
+      "badge": "I",
+      "title": "Class 1",
+      "skillCountLabel": "Includes sample skills",
+      "includes": [
+        "Synonyms",
+        "Nouns",
+        "Who, what and where"
+      ],
+      "activities": [
+        {
+          "id": "choose",
+          "type": "mcq",
+          "prompt": "Which word means the same as happy?",
+          "options": [
+            "glad",
+            "sad",
+            "slow"
+          ],
+          "answer": "glad",
+          "nudge": "Think of a word for a cheerful feeling.",
+          "explanation": "Glad and happy have similar meanings."
+        },
+        {
+          "id": "sort",
+          "type": "sort",
+          "prompt": "Sort this word.",
+          "item": "Mumbai",
+          "categories": [
+            "Person",
+            "Place"
+          ],
+          "answer": "Place",
+          "nudge": "Think about where people live and travel.",
+          "explanation": "Mumbai is a place."
+        },
+        {
+          "id": "build",
+          "type": "tile-build",
+          "prompt": "Put the words in order to make a sentence.",
+          "tiles": [
+            "runs",
+            "The",
+            "dog"
+          ],
+          "answer": [
+            "The",
+            "dog",
+            "runs"
+          ],
+          "separator": " ",
+          "nudge": "A sentence can start with The.",
+          "explanation": "The dog runs."
+        }
+      ]
+    },
+    {
+      "grade": "Class 2",
+      "badge": "II",
+      "title": "Class 2",
+      "skillCountLabel": "Includes sample skills",
+      "includes": [
+        "Alphabetical order",
+        "Articles",
+        "Contractions"
+      ],
+      "activities": [
+        {
+          "id": "choose",
+          "type": "mcq",
+          "prompt": "Choose the article: ___ apple",
+          "options": [
+            "a",
+            "an",
+            "thee"
+          ],
+          "answer": "an",
+          "nudge": "Listen to the vowel sound at the start.",
+          "explanation": "Use an before the vowel sound in apple."
+        },
+        {
+          "id": "sort",
+          "type": "sort",
+          "prompt": "Sort this word.",
+          "item": "Delhi",
+          "categories": [
+            "Common noun",
+            "Proper noun"
+          ],
+          "answer": "Proper noun",
+          "nudge": "A special name usually starts with a capital letter.",
+          "explanation": "Delhi is the name of a particular city."
+        },
+        {
+          "id": "build",
+          "type": "tile-build",
+          "prompt": "Put the words in alphabetical order.",
+          "tiles": [
+            "mango",
+            "apple",
+            "banana"
+          ],
+          "answer": [
+            "apple",
+            "banana",
+            "mango"
+          ],
+          "separator": " ",
+          "nudge": "Compare the first letters of the words.",
+          "explanation": "A comes before B, and B comes before M."
+        }
+      ]
+    },
+    {
+      "grade": "Class 3",
+      "badge": "III",
+      "title": "Class 3",
+      "skillCountLabel": "Includes sample skills",
+      "includes": [
+        "Conjunctions",
+        "Prefixes",
+        "Nouns and verbs"
+      ],
+      "activities": [
+        {
+          "id": "choose",
+          "type": "mcq",
+          "prompt": "Choose a joining word: I was thirsty, ___ I drank water.",
+          "options": [
+            "so",
+            "but",
+            "or"
+          ],
+          "answer": "so",
+          "nudge": "Think about a result.",
+          "explanation": "So can join a cause to its result."
+        },
+        {
+          "id": "sort",
+          "type": "sort",
+          "prompt": "Sort this word.",
+          "item": "quickly",
+          "categories": [
+            "Adjective",
+            "Adverb"
+          ],
+          "answer": "Adverb",
+          "nudge": "Think about a word that describes how something happens.",
+          "explanation": "Quickly can describe how an action happens."
+        },
+        {
+          "id": "build",
+          "type": "tile-build",
+          "prompt": "Build the opposite of happy using a prefix.",
+          "tiles": [
+            "happy",
+            "un",
+            "re"
+          ],
+          "answer": [
+            "un",
+            "happy"
+          ],
+          "separator": "",
+          "nudge": "Choose a prefix meaning not.",
+          "explanation": "Unhappy means not happy."
+        }
+      ]
+    },
+    {
+      "grade": "Class 4",
+      "badge": "IV",
+      "title": "Class 4",
+      "skillCountLabel": "Includes sample skills",
+      "includes": [
+        "Conjunctions",
+        "Prefixes and suffixes",
+        "Sentence structure"
+      ],
+      "activities": [
+        {
+          "id": "choose",
+          "type": "mcq",
+          "prompt": "Choose a conjunction: We stayed inside ___ it rained.",
+          "options": [
+            "because",
+            "unless",
+            "or"
+          ],
+          "answer": "because",
+          "nudge": "Choose a word that gives a reason.",
+          "explanation": "Because introduces a reason."
+        },
+        {
+          "id": "sort",
+          "type": "sort",
+          "prompt": "Sort this word.",
+          "item": "rewrite",
+          "categories": [
+            "Prefix added",
+            "Suffix added"
+          ],
+          "answer": "Prefix added",
+          "nudge": "Look at whether the extra letters come before or after the root.",
+          "explanation": "Re is added before write."
+        },
+        {
+          "id": "build",
+          "type": "tile-build",
+          "prompt": "Put the words in order to make a question.",
+          "tiles": [
+            "you",
+            "Are",
+            "ready?"
+          ],
+          "answer": [
+            "Are",
+            "you",
+            "ready?"
+          ],
+          "separator": " ",
+          "nudge": "Begin with the helping verb.",
+          "explanation": "Are you ready? is a question."
+        }
+      ]
+    },
+    {
+      "grade": "Class 5",
+      "badge": "V",
+      "title": "Class 5",
+      "skillCountLabel": "Includes sample skills",
+      "includes": [
+        "Complex sentences",
+        "Prefixes and roots",
+        "Parts of speech"
+      ],
+      "activities": [
+        {
+          "id": "choose",
+          "type": "mcq",
+          "prompt": "Choose a conjunction: ___ it was late, Meera finished her book.",
+          "options": [
+            "Although",
+            "Because of",
+            "Unless"
+          ],
+          "answer": "Although",
+          "nudge": "Choose a word that shows a contrast.",
+          "explanation": "Although introduces a contrasting idea."
+        },
+        {
+          "id": "sort",
+          "type": "sort",
+          "prompt": "Sort this word.",
+          "item": "carefully",
+          "categories": [
+            "Adjective",
+            "Adverb"
+          ],
+          "answer": "Adverb",
+          "nudge": "Think about whether the word can describe an action.",
+          "explanation": "Carefully can describe how an action is done."
+        },
+        {
+          "id": "build",
+          "type": "tile-build",
+          "prompt": "Build the opposite of possible.",
+          "tiles": [
+            "possible",
+            "im",
+            "re"
+          ],
+          "answer": [
+            "im",
+            "possible"
+          ],
+          "separator": "",
+          "nudge": "Choose a prefix meaning not.",
+          "explanation": "Impossible means not possible."
+        }
+      ]
+    }
+  ]
+}

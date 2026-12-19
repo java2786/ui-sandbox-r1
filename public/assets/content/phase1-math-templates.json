@@ -1,0 +1,344 @@
+{
+  "version": 1,
+  "id": "phase1-math-templates",
+  "questions": [
+    {
+      "id": "count",
+      "type": "numeric-template",
+      "grades": [
+        "LKG",
+        "UKG"
+      ],
+      "question": "How many mangoes can you count? {v0}",
+      "hint": "Point to each mango and count aloud.",
+      "visualHint": "🥭 → 1, 2, 3 …",
+      "steps": [
+        "Start at 1 and count each mango once.",
+        "There are {v0} mangoes."
+      ],
+      "params": {
+        "LKG": {
+          "base": 3,
+          "step": 1,
+          "maxLevel": 2
+        },
+        "UKG": {
+          "base": 7,
+          "step": 1,
+          "maxLevel": 3
+        }
+      }
+    },
+    {
+      "id": "add",
+      "type": "numeric-template",
+      "grades": [
+        "LKG",
+        "UKG"
+      ],
+      "question": "Mina has {v0} apples. She gets {v1} more. How many apples does she have now?",
+      "hint": "Put both groups together.",
+      "visualHint": "{v0} + {v1}",
+      "steps": [
+        "Start with {v0} apples.",
+        "Count {v0} more: {v1} + {v2} = {v3}."
+      ],
+      "params": {
+        "LKG": {
+          "base": 3,
+          "step": 1,
+          "maxLevel": 2
+        },
+        "UKG": {
+          "base": 7,
+          "step": 1,
+          "maxLevel": 3
+        }
+      }
+    },
+    {
+      "id": "subtract",
+      "type": "numeric-template",
+      "grades": [
+        "UKG",
+        "Class 1",
+        "Class 2"
+      ],
+      "question": "There are {v0} birds on a tree. {v1} fly away. How many birds are left?",
+      "hint": "Take away the birds that flew away.",
+      "visualHint": "🐦 {v0} − 🐦 {v1} = ?",
+      "steps": [
+        "Start with {v0} birds.",
+        "Take away {v0}: {v1} − {v2} = {v3}."
+      ],
+      "params": {
+        "UKG": {
+          "base": 7,
+          "step": 1,
+          "maxLevel": 3
+        },
+        "Class 1": {
+          "base": 8,
+          "step": 1,
+          "maxLevel": 3
+        },
+        "Class 2": {
+          "base": 12,
+          "step": 2,
+          "maxLevel": 3
+        }
+      }
+    },
+    {
+      "id": "shopping",
+      "type": "numeric-template",
+      "grades": [
+        "Class 1",
+        "Class 2",
+        "Class 3"
+      ],
+      "question": "A pencil costs ₹{v0} and an eraser costs ₹{v1}. How many rupees do they cost together?",
+      "hint": "Add the two prices.",
+      "visualHint": "✏️ ₹{v0} + eraser ₹{v1} = ?",
+      "steps": [
+        "The pencil costs ₹{v0} and the eraser costs ₹{v1}.",
+        "Add the prices: {v0} + {v1} = {v2} rupees."
+      ],
+      "params": {
+        "Class 1": {
+          "base": 8,
+          "step": 1,
+          "maxLevel": 3
+        },
+        "Class 2": {
+          "base": 12,
+          "step": 2,
+          "maxLevel": 3
+        },
+        "Class 3": {
+          "base": 16,
+          "step": 3,
+          "maxLevel": 3
+        }
+      }
+    },
+    {
+      "id": "cricket",
+      "type": "numeric-template",
+      "grades": [
+        "Class 1",
+        "Class 2",
+        "Class 3"
+      ],
+      "question": "A cricket team scores {v0} runs, then {v1} more runs. How many runs do they score in all?",
+      "hint": "Add the runs from both parts.",
+      "visualHint": "🏏 {v0} runs + {v1} runs = ?",
+      "steps": [
+        "First count {v0} runs.",
+        "Add {v0} more: {v1} + {v2} = {v3} runs."
+      ],
+      "params": {
+        "Class 1": {
+          "base": 8,
+          "step": 1,
+          "maxLevel": 3
+        },
+        "Class 2": {
+          "base": 12,
+          "step": 2,
+          "maxLevel": 3
+        },
+        "Class 3": {
+          "base": 16,
+          "step": 3,
+          "maxLevel": 3
+        }
+      }
+    },
+    {
+      "id": "multiply",
+      "type": "numeric-template",
+      "grades": [
+        "Class 2",
+        "Class 3"
+      ],
+      "question": "There are {v0} packets with {v1} biscuits in each. How many biscuits are there?",
+      "hint": "Multiply the number of packets by biscuits in each packet.",
+      "visualHint": "🍪 {v0} groups × {v1} = ?",
+      "steps": [
+        "There are {v0} equal groups of {v1}.",
+        "{v0} × {v1} = {v2} biscuits."
+      ],
+      "params": {
+        "Class 2": {
+          "base": 12,
+          "step": 2,
+          "maxLevel": 3
+        },
+        "Class 3": {
+          "base": 16,
+          "step": 3,
+          "maxLevel": 3
+        }
+      }
+    },
+    {
+      "id": "division",
+      "type": "numeric-template",
+      "grades": [
+        "Class 3"
+      ],
+      "question": "{v0} pencils are shared equally among {v1} children. How many pencils does each child get?",
+      "hint": "Divide the pencils into equal groups.",
+      "visualHint": "✏️ {v0} ÷ {v1} children = ?",
+      "steps": [
+        "Share {v0} pencils equally among {v1} children.",
+        "{v0} ÷ {v1} = {v2} pencils each."
+      ],
+      "params": {
+        "Class 3": {
+          "base": 16,
+          "step": 3,
+          "maxLevel": 3
+        }
+      }
+    },
+    {
+      "id": "two-step",
+      "type": "numeric-template",
+      "grades": [
+        "Class 2",
+        "Class 3"
+      ],
+      "question": "Asha has ₹{v0}, gets ₹{v1} more, then spends ₹{v2}. How many rupees are left?",
+      "hint": "First add the money she gets, then subtract what she spends.",
+      "visualHint": "₹{v0} + ₹{v1} − ₹{v2} = ?",
+      "steps": [
+        "After getting money she has {v0} + {v1} = ₹{v2}.",
+        "After spending, {v0} − {v1} = ₹{v2}."
+      ],
+      "params": {
+        "Class 2": {
+          "base": 12,
+          "step": 2,
+          "maxLevel": 3
+        },
+        "Class 3": {
+          "base": 16,
+          "step": 3,
+          "maxLevel": 3
+        }
+      }
+    },
+    {
+      "id": "unit-price",
+      "type": "numeric-template",
+      "grades": [
+        "Class 4",
+        "Class 5"
+      ],
+      "question": "Ram spends ₹{v0} on biscuits that cost ₹{v1} each. How many biscuits does he buy?",
+      "hint": "Divide the total cost by the price of one biscuit.",
+      "visualHint": "₹{v0} ÷ ₹{v1} per biscuit = ? 🍪",
+      "steps": [
+        "Each biscuit costs ₹{v0}.",
+        "₹{v0} ÷ ₹{v1} = {v2} biscuits."
+      ],
+      "params": {
+        "Class 4": {
+          "base": 16,
+          "step": 3,
+          "maxLevel": 3
+        },
+        "Class 5": {
+          "base": 16,
+          "step": 3,
+          "maxLevel": 3
+        }
+      }
+    },
+    {
+      "id": "double",
+      "type": "numeric-template",
+      "grades": [
+        "Class 4",
+        "Class 5"
+      ],
+      "question": "Two trees have {v0} birds altogether. The second tree has twice as many birds as the first. How many birds are on the first tree?",
+      "hint": "The first tree is one equal part and the second is two equal parts.",
+      "visualHint": "🌳 [ ? ] + 🌳 [ ? ][ ? ] = {v0} birds",
+      "steps": [
+        "Together the trees make 1 + 2 = 3 equal parts.",
+        "{v0} ÷ 3 = {v1} birds in one part.",
+        "The first tree has {v0} birds."
+      ],
+      "params": {
+        "Class 4": {
+          "base": 16,
+          "step": 3,
+          "maxLevel": 3
+        },
+        "Class 5": {
+          "base": 16,
+          "step": 3,
+          "maxLevel": 3
+        }
+      }
+    },
+    {
+      "id": "fraction",
+      "type": "numeric-template",
+      "grades": [
+        "Class 4",
+        "Class 5"
+      ],
+      "question": "There are {v0} mangoes. Riya shares one {v1} of them. How many mangoes does she share?",
+      "hint": "Divide the total into equal parts.",
+      "visualHint": "🥭 {v0} ÷ {v1} equal parts = ?",
+      "steps": [
+        "Split {v0} mangoes into {v1} equal parts.",
+        "{v0} ÷ {v1} = {v2} mangoes in one part."
+      ],
+      "params": {
+        "Class 4": {
+          "base": 16,
+          "step": 3,
+          "maxLevel": 3
+        },
+        "Class 5": {
+          "base": 16,
+          "step": 3,
+          "maxLevel": 3
+        }
+      }
+    },
+    {
+      "id": "time",
+      "type": "numeric-template",
+      "grades": [
+        "Class 4",
+        "Class 5"
+      ],
+      "question": "A train leaves at {v0}:00 and travels for {v1} hours. At what hour does it arrive?",
+      "hint": "Add the travel hours to the departure hour.",
+      "visualHint": "🚂 {v0}:00 + {v1} hours = ?:00",
+      "steps": [
+        "Start at {v0}:00.",
+        "Count {v0} hours forward: {v1} + {v2} = {v3}.",
+        "The train arrives at {v0}:00."
+      ],
+      "params": {
+        "Class 4": {
+          "base": 16,
+          "step": 3,
+          "maxLevel": 3
+        },
+        "Class 5": {
+          "base": 16,
+          "step": 3,
+          "maxLevel": 3
+        }
+      }
+    }
+  ]
+}

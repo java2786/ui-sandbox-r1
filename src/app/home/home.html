@@ -1,0 +1,26 @@
+<main>
+  <section class="hero" aria-labelledby="welcome-title">
+    <div><p class="eyebrow">A LITTLE LEARNING ADVENTURE</p><h1 id="welcome-title">Big fun for<br><span>curious minds.</span></h1><p class="intro">Play, explore, and learn something wonderful today!</p></div>
+    <div class="hero-art" aria-hidden="true"><span>✦</span><span>🌈</span><span>✧</span><span>☁️</span></div>
+  </section>
+  <section class="grade-section" aria-labelledby="grade-title">
+    <div><p class="eyebrow">LET'S GET STARTED</p><h2 id="grade-title">Pick your class</h2><p>We’ll make your activities just right for you.</p></div>
+    <div class="grades" role="group" aria-label="Choose your class">
+      @for (grade of grades; track grade) { <button type="button" [class.selected]="progress.selectedGrade() === grade" [attr.aria-pressed]="progress.selectedGrade() === grade" (click)="progress.selectGrade(grade)">{{ grade }}</button> }
+    </div>
+  </section>
+  <section class="game-section" aria-labelledby="games-title">
+    <div class="section-heading"><div><p class="eyebrow">READY, SET, EXPLORE!</p><h2 id="games-title">Choose an adventure</h2><p>Little challenges, big discoveries.</p></div><span class="class-label">For {{ progress.selectedGrade() }} ✨</span></div>
+    <div class="game-grid">
+      @for (game of games; track game.path) {
+        <a class="game-card" [class]="game.color" [routerLink]="game.path">
+          <span class="game-icon" aria-hidden="true">{{ game.icon }}</span><span class="subject">{{ game.subject }}</span><h3>{{ game.title }}</h3><p>{{ game.description }}</p><span class="card-action">Explore adventure <span aria-hidden="true">→</span></span>
+        </a>
+      }
+    </div>
+  </section>
+  <section class="preview-section" aria-labelledby="preview-title"><div class="section-heading"><div><p class="eyebrow">MORE TO DISCOVER</p><h2 id="preview-title">The fun keeps growing</h2><p>More adventures are on their way.</p></div></div>
+    <div class="preview-grid">@for (game of previews; track game.title) { <article class="preview-card"><span class="preview-icon" aria-hidden="true">{{ game.icon }}</span><div><span class="badge">Coming soon</span><h3>{{ game.title }}</h3><p>{{ game.description }}</p></div></article> }</div>
+  </section>
+</main>
+<footer>Made for little learners with big imaginations <span aria-hidden="true">✦</span></footer>

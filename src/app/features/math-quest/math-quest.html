@@ -1,0 +1,18 @@
+<main><a routerLink="/math">← Back to Maths</a><div class="heading"><p class="eyebrow">MATH ADVENTURE · {{ progress.selectedGrade() }}</p><h1>Word Problem Quest <span aria-hidden="true">🍎</span></h1><p>Read the story, have a think, and give it a try!</p></div>
+  @if (topicIds().length > 1) { <div class="topic-filter" role="group" aria-label="Filter maths topics"><span>Practise:</span><button type="button" [class.active]="selectedTopic() === null" [attr.aria-pressed]="selectedTopic() === null" (click)="chooseTopic(null)">All topics</button>@for (topic of topicIds(); track topic) { <button type="button" [class.active]="selectedTopic() === topic" [attr.aria-pressed]="selectedTopic() === topic" (click)="chooseTopic(topic)">{{ topicLabel(topic) }}</button> }</div> }
+  @if (content.loading().has('phase1-math-templates')) { <p role="status">Loading your adventure…</p> }
+  @else if (content.errors()['phase1-math-templates']) { <div role="alert"><p>We couldn’t load this adventure. Please try again.</p><button type="button" class="primary" (click)="load()">Try again</button></div> }
+  @else if (problem(); as currentProblem) {
+  <section class="quest-card" aria-labelledby="question-title"><div class="card-top"><span class="tag">YOUR CHALLENGE</span><span aria-hidden="true">✨</span></div><h2 id="question-title">{{ currentProblem.question }}</h2><app-read-aloud [text]="currentProblem.question" />
+    <button class="hint-button" type="button" (click)="hintVisible.set(!hintVisible())" [attr.aria-expanded]="hintVisible()" aria-controls="hint">{{ hintVisible() ? 'Hide hint' : 'Show hint' }} 💡</button>
+    @if (hintVisible()) { <div id="hint" class="hint"><strong>Here’s a little hint</strong><p>{{ currentProblem.safeHint }}</p><p class="visual">{{ currentProblem.safeVisualHint }}</p></div> }
+    <form (submit)="$event.preventDefault(); check()"><label for="answer">Your answer</label><div class="answer-row"><input id="answer" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" [formControl]="answer" [readOnly]="feedback() === 'correct'" aria-describedby="feedback"><button class="primary" type="submit" [disabled]="feedback() === 'correct'">Check answer</button></div></form>
+    <div class="number-pad" role="group" aria-label="Number pad">@for (digit of digits; track digit) { <button type="button" [disabled]="feedback() === 'correct'" (click)="addDigit(digit)">{{ digit }}</button> }<button type="button" [disabled]="feedback() === 'correct'" (click)="erase()" aria-label="Erase last digit">⌫</button></div>
+    <div id="feedback">@if (feedback() === 'invalid') { <p class="message" role="status">Enter a whole number to give it a try.</p> }
+      <app-retry-feedback [attemptId]="attemptId()" [mode]="retryMode()" [resetKey]="feedbackKey()" [nudge]="currentProblem.nudgeSteps.join(' ')" solutionTitle="Step-by-step solution" [solutionText]="currentProblem.steps.concat('Answer: ' + currentProblem.answer)" [successMessage]="rewardMessage()" (answerShown)="recordReveal()">
+        <div correct-content><p>You solved it! Ready for another adventure?</p><button class="primary" type="button" (click)="next()">Next question →</button></div>
+      </app-retry-feedback>
+    </div>
+  </section>
+  }
+</main>

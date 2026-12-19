@@ -1,0 +1,44 @@
+:host {
+  --retry-background: #fff3e7;
+  --retry-highlight: #ffe1b6;
+  --retry-border: #947346;
+  --retry-highlight-border: #805007;
+  display: block;
+}
+
+@mixin feedback-pulse($name) {
+  @keyframes #{$name} {
+    0%, 100% { transform: translateX(0); background: var(--retry-background); border-color: var(--retry-border); }
+    25% { transform: translateX(-3px); background: var(--retry-highlight); border-color: var(--retry-highlight-border); }
+    50% { transform: translateX(3px); }
+    75% { transform: translateX(-1px); }
+  }
+}
+
+@mixin reduced-pulse($name) {
+  @keyframes #{$name} {
+    0%, 100% { background: var(--retry-background); border-color: var(--retry-border); }
+    35% { background: var(--retry-highlight); border-color: var(--retry-highlight-border); }
+  }
+}
+
+@include feedback-pulse(retry-pulse-odd);
+@include feedback-pulse(retry-pulse-even);
+@include reduced-pulse(retry-reduced-odd);
+@include reduced-pulse(retry-reduced-even);
+
+.feedback { border: 1px solid transparent; border-radius: 12px; padding: 1rem; margin: 1rem 0; line-height: 1.5; }
+.retry { background: var(--retry-background); border-color: var(--retry-border); color: #292b40; }
+.pulse-odd { animation: retry-pulse-odd 450ms ease-out; }
+.pulse-even { animation: retry-pulse-even 450ms ease-out; }
+.success { background: #e2f1e8; color: #292b40; }
+.attempt-cue { color: #59400e; font-weight: 700; margin: .75rem 0 0; }
+.attempt-cue:empty { margin: 0; }
+button { min-height: 44px; padding: .7rem 1rem; border: 1px solid #8c7540; border-radius: 10px; background: #fff8df; color: #49390f; font: inherit; font-weight: 700; cursor: pointer; }
+ol { padding-left: 1.4rem; }
+h3 { margin-bottom: .5rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse-odd { animation-name: retry-reduced-odd; }
+  .pulse-even { animation-name: retry-reduced-even; }
+}

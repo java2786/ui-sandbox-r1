@@ -1,0 +1,6 @@
+<header class="topbar"><div class="topbar-inner">
+  <a class="brand" routerLink="/" aria-label="littlelearners home"><span aria-hidden="true">✦</span> little<span>learners</span></a>
+  <nav aria-label="Main navigation"><a class="home" routerLink="/parents">Parents</a></nav>
+  <div class="progress" aria-label="Your progress"><span class="stat"><span aria-hidden="true">⭐</span> <strong>{{ progress.stars() }}</strong> stars</span><span class="stat"><span aria-hidden="true">🔥</span> <strong>{{ progress.streak() }}</strong> streak</span><button class="reset" type="button" (click)="reset()">Reset progress</button></div>
+</div></header>
+<div class="celebrations" aria-live="polite">@for (badge of badges(); track badge) { <div class="celebration"><span class="medal" aria-hidden="true">★</span><span><strong>Badge earned: {{ badge }}!</strong><br>Keep exploring and learning!</span><span class="sparkle" aria-hidden="true">✦</span></div> }</div>

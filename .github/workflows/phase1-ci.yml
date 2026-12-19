@@ -1,0 +1,52 @@
+name: Phase 1 CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Unit tests and production build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run unit tests
+        run: npx ng test --watch=false
+
+      - name: Build production app
+        run: npx ng build
+
+      - name: Upload build output
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: phase1-build
+          path: dist/
+          if-no-files-found: ignore
+
+      - name: Upload test and browser reports when available
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: phase1-test-reports
+          path: |
+            test-results/
+            playwright-report/
+          if-no-files-found: ignore

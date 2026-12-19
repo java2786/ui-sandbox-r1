@@ -1,0 +1,19 @@
+<main><a routerLink="/science">← Back to Science</a><div class="heading"><p class="eyebrow">SCIENCE ADVENTURE · {{ progress.selectedGrade() }}</p><h1>Science Sorter <span aria-hidden="true">🌱</span></h1><p>Look closely, pick a bucket, and discover something new!</p></div>
+  @if (content.loading().has('phase1-science')) { <p role="status">Loading your science round…</p> }
+  @else if (content.errors()['phase1-science']) { <div role="alert"><p>We couldn’t load this round. Please try again.</p><button class="primary" type="button" (click)="load()">Try again</button></div> }
+  @else if (round(); as currentRound) {
+  <section class="lab-card" aria-labelledby="round-title">
+    @if (rounds().length > 1) { <div class="round-picker"><strong>Choose a round</strong><div class="round-buttons" role="group" aria-label="Science rounds">@for (choice of rounds(); track choice.id) { <button type="button" [class.active]="currentRound.id === choice.id" [attr.aria-pressed]="currentRound.id === choice.id" (click)="chooseRound(choice)">{{ choice.title }}</button> }</div></div> }
+    <div class="round-heading"><div><p class="eyebrow">YOUR SCIENCE ROUND</p><h2 id="round-title">{{ currentRound.title }}</h2></div><p class="score">First-try score: {{ score() }} / {{ currentRound.items.length }}</p></div>
+    @if (finished()) {
+      <div class="completion" role="status"><span class="item-icon" aria-hidden="true">🎉</span><h3>Round complete!</h3><p>You sorted all {{ currentRound.items.length }} cards and earned <strong>{{ rewardMessage() }}</strong>!</p><p>Your first-try score: {{ score() }} / {{ currentRound.items.length }}</p><button class="primary" type="button" (click)="chooseRound(currentRound)">Play this round again</button></div>
+    } @else {
+      <div class="item-card"><p class="counter">CARD {{ index() + 1 }} OF {{ currentRound.items.length }}</p><span class="item-icon" aria-hidden="true">{{ item().icon }}</span><h3>{{ item().name }}</h3><p>{{ currentRound.prompt }}</p><app-read-aloud [text]="item().name + ' . ' + currentRound.prompt" /></div>
+      <p class="bucket-label">Choose a bucket</p><div class="buckets" role="group" aria-label="Choose a category">@for (category of currentRound.categories; track category) { <button type="button" [disabled]="feedback() === 'correct'" (click)="choose(category)"><span aria-hidden="true">🪣</span> {{ category }}</button> }</div>
+      <app-retry-feedback [attemptId]="attemptId()" [mode]="feedback()" [resetKey]="feedbackKey()" nudge="Think about the item's features and compare them with each bucket. Try again!" solutionTitle="Why?" [solutionText]="'Answer: ' + item().category + '. ' + item().explanation" successMessage="Great sorting! ✨" (answerShown)="revealAnswer()">
+        <div correct-content><p><strong>Why?</strong> {{ item().explanation }}</p><button class="primary" type="button" (click)="next()">{{ index() === currentRound.items.length - 1 ? 'Finish round' : 'Next card →' }}</button></div>
+      </app-retry-feedback>
+    }
+  </section>
+  }
+</main>

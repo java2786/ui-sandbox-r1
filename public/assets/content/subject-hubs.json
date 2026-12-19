@@ -1,0 +1,626 @@
+{
+  "version": 1,
+  "id": "subject-hubs",
+  "subjects": [
+    {
+      "id": "english",
+      "title": "English adventures",
+      "description": "Explore letters, words, and grammar.",
+      "bands": [
+        {
+          "grade": "LKG",
+          "badge": "L",
+          "title": "LKG",
+          "includes": [
+            "Lowercase letters",
+            "Rhyming words",
+            "Colours and sounds"
+          ],
+          "topics": [
+            {
+              "id": "practice",
+              "label": "LKG",
+              "description": "Letters, words and grammar"
+            }
+          ]
+        },
+        {
+          "grade": "UKG",
+          "badge": "U",
+          "title": "UKG",
+          "includes": [
+            "CVC words",
+            "Sight words",
+            "Beginning sounds"
+          ],
+          "topics": [
+            {
+              "id": "practice",
+              "label": "UKG",
+              "description": "Letters, words and grammar"
+            }
+          ]
+        },
+        {
+          "grade": "Class 1",
+          "badge": "I",
+          "title": "Class 1",
+          "includes": [
+            "Synonyms",
+            "Nouns",
+            "Who, what and where"
+          ],
+          "topics": [
+            {
+              "id": "practice",
+              "label": "Class 1",
+              "description": "Letters, words and grammar"
+            }
+          ]
+        },
+        {
+          "grade": "Class 2",
+          "badge": "II",
+          "title": "Class 2",
+          "includes": [
+            "Alphabetical order",
+            "Articles",
+            "Contractions"
+          ],
+          "topics": [
+            {
+              "id": "practice",
+              "label": "Class 2",
+              "description": "Letters, words and grammar"
+            }
+          ]
+        },
+        {
+          "grade": "Class 3",
+          "badge": "III",
+          "title": "Class 3",
+          "includes": [
+            "Conjunctions",
+            "Prefixes",
+            "Nouns and verbs"
+          ],
+          "topics": [
+            {
+              "id": "practice",
+              "label": "Class 3",
+              "description": "Letters, words and grammar"
+            }
+          ]
+        },
+        {
+          "grade": "Class 4",
+          "badge": "IV",
+          "title": "Class 4",
+          "includes": [
+            "Conjunctions",
+            "Prefixes and suffixes",
+            "Sentence structure"
+          ],
+          "topics": [
+            {
+              "id": "practice",
+              "label": "Class 4",
+              "description": "Letters, words and grammar"
+            }
+          ]
+        },
+        {
+          "grade": "Class 5",
+          "badge": "V",
+          "title": "Class 5",
+          "includes": [
+            "Complex sentences",
+            "Prefixes and roots",
+            "Parts of speech"
+          ],
+          "topics": [
+            {
+              "id": "practice",
+              "label": "Class 5",
+              "description": "Letters, words and grammar"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math",
+      "title": "Maths adventures",
+      "description": "Explore stories and numbers.",
+      "bands": [
+        {
+          "grade": "LKG",
+          "badge": "L",
+          "title": "LKG",
+          "includes": [
+            "Count mangoes",
+            "Add apples"
+          ],
+          "topics": [
+            {
+              "id": "count",
+              "label": "Count mangoes",
+              "description": "Count mangoes"
+            },
+            {
+              "id": "add",
+              "label": "Add apples",
+              "description": "Add apples"
+            }
+          ]
+        },
+        {
+          "grade": "UKG",
+          "badge": "U",
+          "title": "UKG",
+          "includes": [
+            "Count mangoes",
+            "Add apples",
+            "Birds taking flight"
+          ],
+          "topics": [
+            {
+              "id": "count",
+              "label": "Count mangoes",
+              "description": "Count mangoes"
+            },
+            {
+              "id": "add",
+              "label": "Add apples",
+              "description": "Add apples"
+            },
+            {
+              "id": "subtract",
+              "label": "Birds taking flight",
+              "description": "Birds taking flight"
+            }
+          ]
+        },
+        {
+          "grade": "Class 1",
+          "badge": "I",
+          "title": "Class 1",
+          "includes": [
+            "Birds taking flight",
+            "Shopping with rupees",
+            "Cricket runs"
+          ],
+          "topics": [
+            {
+              "id": "subtract",
+              "label": "Birds taking flight",
+              "description": "Birds taking flight"
+            },
+            {
+              "id": "shopping",
+              "label": "Shopping with rupees",
+              "description": "Shopping with rupees"
+            },
+            {
+              "id": "cricket",
+              "label": "Cricket runs",
+              "description": "Cricket runs"
+            }
+          ]
+        },
+        {
+          "grade": "Class 2",
+          "badge": "II",
+          "title": "Class 2",
+          "includes": [
+            "Birds taking flight",
+            "Shopping with rupees",
+            "Cricket runs",
+            "Equal groups",
+            "Pocket money"
+          ],
+          "topics": [
+            {
+              "id": "subtract",
+              "label": "Birds taking flight",
+              "description": "Birds taking flight"
+            },
+            {
+              "id": "shopping",
+              "label": "Shopping with rupees",
+              "description": "Shopping with rupees"
+            },
+            {
+              "id": "cricket",
+              "label": "Cricket runs",
+              "description": "Cricket runs"
+            },
+            {
+              "id": "multiply",
+              "label": "Equal groups",
+              "description": "Equal groups"
+            },
+            {
+              "id": "two-step",
+              "label": "Pocket money",
+              "description": "Pocket money"
+            }
+          ]
+        },
+        {
+          "grade": "Class 3",
+          "badge": "III",
+          "title": "Class 3",
+          "includes": [
+            "Shopping with rupees",
+            "Cricket runs",
+            "Equal groups",
+            "Sharing pencils",
+            "Pocket money"
+          ],
+          "topics": [
+            {
+              "id": "shopping",
+              "label": "Shopping with rupees",
+              "description": "Shopping with rupees"
+            },
+            {
+              "id": "cricket",
+              "label": "Cricket runs",
+              "description": "Cricket runs"
+            },
+            {
+              "id": "multiply",
+              "label": "Equal groups",
+              "description": "Equal groups"
+            },
+            {
+              "id": "division",
+              "label": "Sharing pencils",
+              "description": "Sharing pencils"
+            },
+            {
+              "id": "two-step",
+              "label": "Pocket money",
+              "description": "Pocket money"
+            }
+          ]
+        },
+        {
+          "grade": "Class 4",
+          "badge": "IV",
+          "title": "Class 4",
+          "includes": [
+            "Biscuit prices",
+            "Birds on two trees",
+            "Share mangoes",
+            "Train time"
+          ],
+          "topics": [
+            {
+              "id": "unit-price",
+              "label": "Biscuit prices",
+              "description": "Biscuit prices"
+            },
+            {
+              "id": "double",
+              "label": "Birds on two trees",
+              "description": "Birds on two trees"
+            },
+            {
+              "id": "fraction",
+              "label": "Share mangoes",
+              "description": "Share mangoes"
+            },
+            {
+              "id": "time",
+              "label": "Train time",
+              "description": "Train time"
+            }
+          ]
+        },
+        {
+          "grade": "Class 5",
+          "badge": "V",
+          "title": "Class 5",
+          "includes": [
+            "Biscuit prices",
+            "Birds on two trees",
+            "Share mangoes",
+            "Train time"
+          ],
+          "topics": [
+            {
+              "id": "unit-price",
+              "label": "Biscuit prices",
+              "description": "Biscuit prices"
+            },
+            {
+              "id": "double",
+              "label": "Birds on two trees",
+              "description": "Birds on two trees"
+            },
+            {
+              "id": "fraction",
+              "label": "Share mangoes",
+              "description": "Share mangoes"
+            },
+            {
+              "id": "time",
+              "label": "Train time",
+              "description": "Train time"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "logic",
+      "title": "Logic adventures",
+      "description": "Practise patterns and puzzles.",
+      "bands": [
+        {
+          "grade": "LKG",
+          "badge": "L",
+          "title": "LKG",
+          "includes": [
+            "3 × 3 puzzles",
+            "Rows and columns",
+            "Number patterns"
+          ],
+          "topics": [
+            {
+              "id": "3",
+              "label": "3 × 3 Sudoku",
+              "description": "Number patterns and puzzles"
+            }
+          ]
+        },
+        {
+          "grade": "UKG",
+          "badge": "U",
+          "title": "UKG",
+          "includes": [
+            "4 × 4 puzzles",
+            "Rows and columns",
+            "Number patterns"
+          ],
+          "topics": [
+            {
+              "id": "4",
+              "label": "4 × 4 Sudoku",
+              "description": "Number patterns and puzzles"
+            }
+          ]
+        },
+        {
+          "grade": "Class 1",
+          "badge": "I",
+          "title": "Class 1",
+          "includes": [
+            "4 × 4 puzzles",
+            "Rows and columns",
+            "Number patterns"
+          ],
+          "topics": [
+            {
+              "id": "4",
+              "label": "4 × 4 Sudoku",
+              "description": "Number patterns and puzzles"
+            }
+          ]
+        },
+        {
+          "grade": "Class 2",
+          "badge": "II",
+          "title": "Class 2",
+          "includes": [
+            "4 × 4 puzzles",
+            "Rows and columns",
+            "Number patterns"
+          ],
+          "topics": [
+            {
+              "id": "4",
+              "label": "4 × 4 Sudoku",
+              "description": "Number patterns and puzzles"
+            }
+          ]
+        },
+        {
+          "grade": "Class 3",
+          "badge": "III",
+          "title": "Class 3",
+          "includes": [
+            "4 × 4 puzzles",
+            "Rows and columns",
+            "Number patterns"
+          ],
+          "topics": [
+            {
+              "id": "4",
+              "label": "4 × 4 Sudoku",
+              "description": "Number patterns and puzzles"
+            }
+          ]
+        },
+        {
+          "grade": "Class 4",
+          "badge": "IV",
+          "title": "Class 4",
+          "includes": [
+            "6 × 6 puzzles",
+            "Rows and columns",
+            "Number patterns"
+          ],
+          "topics": [
+            {
+              "id": "6",
+              "label": "6 × 6 Sudoku",
+              "description": "Number patterns and puzzles"
+            }
+          ]
+        },
+        {
+          "grade": "Class 5",
+          "badge": "V",
+          "title": "Class 5",
+          "includes": [
+            "6 × 6 puzzles",
+            "Rows and columns",
+            "Number patterns"
+          ],
+          "topics": [
+            {
+              "id": "6",
+              "label": "6 × 6 Sudoku",
+              "description": "Number patterns and puzzles"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "science",
+      "title": "Science adventures",
+      "description": "Discover and sort the world around you.",
+      "bands": [
+        {
+          "grade": "LKG",
+          "badge": "L",
+          "title": "LKG",
+          "includes": [
+            "Living or Non-Living?"
+          ],
+          "topics": [
+            {
+              "id": "living",
+              "label": "Living or Non-Living?",
+              "description": "Does it grow and need food or water?"
+            }
+          ]
+        },
+        {
+          "grade": "UKG",
+          "badge": "U",
+          "title": "UKG",
+          "includes": [
+            "Living or Non-Living?"
+          ],
+          "topics": [
+            {
+              "id": "living",
+              "label": "Living or Non-Living?",
+              "description": "Does it grow and need food or water?"
+            }
+          ]
+        },
+        {
+          "grade": "Class 1",
+          "badge": "I",
+          "title": "Class 1",
+          "includes": [
+            "Living or Non-Living?",
+            "Everyday Food or Treat?"
+          ],
+          "topics": [
+            {
+              "id": "living",
+              "label": "Living or Non-Living?",
+              "description": "Does it grow and need food or water?"
+            },
+            {
+              "id": "food",
+              "label": "Everyday Food or Treat?",
+              "description": "Which bucket fits this food best?"
+            }
+          ]
+        },
+        {
+          "grade": "Class 2",
+          "badge": "II",
+          "title": "Class 2",
+          "includes": [
+            "Living or Non-Living?",
+            "Everyday Food or Treat?"
+          ],
+          "topics": [
+            {
+              "id": "living",
+              "label": "Living or Non-Living?",
+              "description": "Does it grow and need food or water?"
+            },
+            {
+              "id": "food",
+              "label": "Everyday Food or Treat?",
+              "description": "Which bucket fits this food best?"
+            }
+          ]
+        },
+        {
+          "grade": "Class 3",
+          "badge": "III",
+          "title": "Class 3",
+          "includes": [
+            "States of Matter",
+            "Plant Parts"
+          ],
+          "topics": [
+            {
+              "id": "states",
+              "label": "States of Matter",
+              "description": "Is it a solid, liquid, or gas?"
+            },
+            {
+              "id": "plants",
+              "label": "Plant Parts",
+              "description": "Which part of a plant is this?"
+            }
+          ]
+        },
+        {
+          "grade": "Class 4",
+          "badge": "IV",
+          "title": "Class 4",
+          "includes": [
+            "States of Matter",
+            "Plant Parts"
+          ],
+          "topics": [
+            {
+              "id": "states",
+              "label": "States of Matter",
+              "description": "Is it a solid, liquid, or gas?"
+            },
+            {
+              "id": "plants",
+              "label": "Plant Parts",
+              "description": "Which part of a plant is this?"
+            }
+          ]
+        },
+        {
+          "grade": "Class 5",
+          "badge": "V",
+          "title": "Class 5",
+          "includes": [
+            "States of Matter",
+            "Plant Parts"
+          ],
+          "topics": [
+            {
+              "id": "states",
+              "label": "States of Matter",
+              "description": "Is it a solid, liquid, or gas?"
+            },
+            {
+              "id": "plants",
+              "label": "Plant Parts",
+              "description": "Which part of a plant is this?"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

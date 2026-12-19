@@ -1,0 +1,14 @@
+<main><a routerLink="/logic">← Back to Logic</a><div class="heading"><p class="eyebrow">LOGIC ADVENTURE · {{ progress.selectedGrade() }}</p><h1>Mini Sudoku <span aria-hidden="true">🧩</span></h1><p>Fill each row, column, and box with every number once.</p></div>
+  <section class="puzzle-card" aria-label="Sudoku puzzle">
+    <div class="size-control"><strong>Choose your grid</strong><div class="size-buttons" role="group" aria-label="Grid size">@for (option of sizes; track option) { <button type="button" [class.active]="size() === option" [attr.aria-pressed]="size() === option" (click)="setSize(option)">{{ option }} × {{ option }}</button> }</div></div>
+    <p class="box-help">@if (size() === 3) { Each box is one row of 3 squares. } @else if (size() === 4) { Each box is 2 × 2 squares. } @else { Each box is 2 × 3 squares. }</p>
+    <div class="board" role="group" [attr.aria-label]="size() + ' by ' + size() + ' Sudoku board'" [style.--size]="size()">
+      @for (row of board(); track $index; let r = $index) { @for (value of row; track $index; let c = $index) {
+        <button type="button" class="cell" [class.given]="givens()[r][c]" [class.selected]="selected()?.[0] === r && selected()?.[1] === c" [class.conflict]="conflicts().has(r + ',' + c)" [class.box-right]="boxRight(c)" [class.box-bottom]="boxBottom(r)" [attr.aria-label]="label(r, c, value)" [attr.aria-pressed]="!givens()[r][c] && selected()?.[0] === r && selected()?.[1] === c" (click)="select(r, c)">{{ value || '' }}</button>
+      } }
+    </div>
+    <p class="pad-label">Pick a number for your square</p><div class="number-pad" role="group" aria-label="Number pad">@for (digit of digits(); track digit) { <button type="button" [attr.aria-label]="'Enter number ' + digit" [disabled]="won()" (click)="enter(digit)">{{ digit }}</button> }<button type="button" aria-label="Erase selected square" [disabled]="won()" (click)="enter(0)">Erase</button></div>
+    <div class="actions"><button type="button" (click)="hint()">💡 Hint</button><button type="button" class="primary" [disabled]="won()" (click)="check()">Check</button><button type="button" (click)="newPuzzle()">New puzzle</button></div>
+    <p class="message" role="status">{{ message() }}</p>
+  </section>
+</main>
