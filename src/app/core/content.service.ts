@@ -26,7 +26,7 @@ export class ContentService {
     if (pending) return pending;
     this.loadingState.update(current => new Set([...current, name]));
     this.errorState.update(current => ({ ...current, [name]: undefined }));
-    const request = firstValueFrom(this.http.get<unknown>(`/assets/content/${name}.json`)).then(value => {
+    const request = firstValueFrom(this.http.get<unknown>(`assets/content/${name}.json`)).then(value => {
       if (name === 'subject-hubs') {
         if (!isSubjectHubsPack(value)) throw new Error('Invalid content pack');
       } else if (name === 'english-curriculum') {

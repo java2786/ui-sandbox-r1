@@ -1,4 +1,4 @@
-name: Phase 1 CI
+name: Phase 1 CI and Pages deployment
 
 on:
   pull_request:
@@ -8,14 +8,15 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 jobs:
   verify:
     name: Unit tests and production build
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: read
     steps:
       - name: Check out repository
         uses: actions/checkout@v7
@@ -32,8 +33,30 @@ jobs:
       - name: Run unit tests
         run: npx ng test --watch=false
 
+      - name: Configure GitHub Pages
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        id: pages
+        uses: actions/configure-pages@v6
+
       - name: Build production app
-        run: npx ng build
+        env:
+          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+        run: |
+          if [[ -n "$PAGES_BASE_PATH" ]]; then
+            npx ng build --base-href "${PAGES_BASE_PATH}/"
+          else
+            npx ng build
+          fi
+
+      - name: Add single-page app fallback for GitHub Pages
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: cp dist/kids-learn-play/browser/index.html dist/kids-learn-play/browser/404.html
+
+      - name: Upload GitHub Pages artifact
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist/kids-learn-play/browser/
 
       - name: Upload build output
         if: always()
@@ -52,3 +75,21 @@ jobs:
             test-results/
             playwright-report/
           if-no-files-found: ignore
+
+  deploy:
+    name: Deploy to GitHub Pages
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy Pages artifact
+        id: deployment
+        uses: actions/deploy-pages@v5
