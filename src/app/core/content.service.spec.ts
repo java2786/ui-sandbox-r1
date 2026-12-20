@@ -6,6 +6,7 @@ import english from '../../../public/assets/content/english-curriculum.json';
 import science from '../../../public/assets/content/phase1-science.json';
 import math from '../../../public/assets/content/phase1-math-templates.json';
 import shopkeeper from '../../../public/assets/content/phase2-shopkeeper.json';
+import clock from '../../../public/assets/content/phase2-clock-master.json';
 import { ContentService } from './content.service';
 
 describe('ContentService', () => {
@@ -120,5 +121,29 @@ describe('Shopkeeper Cash content loading', () => {
     expect(retryService.errors()['phase2-shopkeeper']).toBeTruthy();
     const retry = retryService.load('phase2-shopkeeper'); retryHttp.expectOne('assets/content/phase2-shopkeeper.json').flush(shopkeeper);
     await expect(retry).resolves.toEqual(shopkeeper); retryHttp.verify();
+  });
+});
+
+describe('Clock Master content loading', () => {
+  it('validates and caches the Phase 2 clock pack', async () => {
+    TestBed.configureTestingModule({ providers: [provideHttpClient(), provideHttpClientTesting()] });
+    const service = TestBed.inject(ContentService); const http = TestBed.inject(HttpTestingController);
+    const request = service.load('phase2-clock-master');
+    http.expectOne('assets/content/phase2-clock-master.json').flush(clock);
+    expect((await request).grades).toHaveLength(7);
+    expect(await service.load('phase2-clock-master')).toEqual(clock);
+    http.expectNone('assets/content/phase2-clock-master.json'); http.verify();
+  });
+
+  it('rejects malformed time data and permits retry', async () => {
+    TestBed.configureTestingModule({ providers: [provideHttpClient(), provideHttpClientTesting()] });
+    const service = TestBed.inject(ContentService); const http = TestBed.inject(HttpTestingController);
+    const invalid = service.load('phase2-clock-master');
+    http.expectOne('assets/content/phase2-clock-master.json').flush({ ...clock, grades: [] });
+    await expect(invalid).rejects.toThrow('Invalid content pack');
+    expect(service.errors()['phase2-clock-master']).toBeTruthy();
+    const retry = service.load('phase2-clock-master');
+    http.expectOne('assets/content/phase2-clock-master.json').flush(clock);
+    await expect(retry).resolves.toEqual(clock); http.verify();
   });
 });

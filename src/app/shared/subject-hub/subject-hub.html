@@ -4,6 +4,7 @@
   @else if (hub(); as current) {
     <div class="heading"><p class="eyebrow">CHOOSE YOUR ADVENTURE</p><h1>{{ current.title }} <span aria-hidden="true">✨</span></h1><p>{{ current.description }}</p></div>
     <div class="filters" role="group" aria-label="Filter classes"><button type="button" [class.active]="!selectedOnly()" [attr.aria-pressed]="!selectedOnly()" (click)="selectedOnly.set(false)">All classes</button><button type="button" [class.active]="selectedOnly()" [attr.aria-pressed]="selectedOnly()" (click)="selectedOnly.set(true)">My class: {{ progress.selectedGrade() }}</button></div>
+    @if (current.id === 'math') { <a class="related-adventure" routerLink="/clock-master" [queryParams]="{ grade: progress.selectedGrade() }">Try Clock &amp; Time Master <span aria-hidden="true">→</span></a> }
     <div class="bands">@for (band of visibleBands(); track band.grade) { <article class="band"><span class="badge" aria-hidden="true">{{ band.badge }}</span><div class="band-content"><h2>{{ band.title }}</h2><p><strong>Includes:</strong> {{ band.includes.join(' | ') }}</p><a class="button" [routerLink]="link(current.id, band.grade)" [queryParams]="query(current.id, band.grade)" (click)="select(band.grade)">Practise {{ band.title }} <span aria-hidden="true">→</span></a></div></article> }</div>
   }
 </main>

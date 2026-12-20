@@ -4,7 +4,7 @@ import { formatOrdinal } from './format-ordinal';
 export const GRADES = ['LKG', 'UKG', 'Class 1', 'Class 2', 'Class 3', 'Class 4', 'Class 5'] as const;
 export type Grade = (typeof GRADES)[number];
 
-export const MODULE_KEYS = ['math-quest', 'science-lab', 'sudoku', 'english', 'shopkeeper'] as const;
+export const MODULE_KEYS = ['math-quest', 'science-lab', 'sudoku', 'english', 'shopkeeper', 'clock-master'] as const;
 export type ModuleKey = (typeof MODULE_KEYS)[number];
 export interface ModuleMetrics { attempts: number; completed: number; firstTry: number; secondTry: number; multiTry: number; revealedCompletions: number; answerReveals: number; starsEarned: number; }
 export interface ActivityLogEntry { gameKey: ModuleKey; grade: Grade; topic: string; attempts: number; answerRevealed: boolean; starsEarned: number; }

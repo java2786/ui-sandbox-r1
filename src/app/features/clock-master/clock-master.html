@@ -1,0 +1,73 @@
+<main>
+  <a class="back" routerLink="/math">← Back to Maths</a>
+  <header class="heading">
+    <p class="eyebrow">CLOCK &amp; TIME · {{ progress.selectedGrade() }}</p>
+    <h1>Clock &amp; Time Master <span aria-hidden="true">⏰</span></h1>
+    <p>Move the hands, follow a journey, and make sense of the day.</p>
+    <app-read-aloud [text]="challenge()?.prompt ?? 'Welcome to Clock and Time Master.'" />
+  </header>
+
+  @if (content.loading().has('phase2-clock-master')) {
+    <p class="status" role="status">Opening the clock workshop…</p>
+  } @else if (content.errors()['phase2-clock-master']) {
+    <div class="error" role="alert"><p>We couldn’t load this time round. Please try again.</p><button class="primary" type="button" (click)="load()">Try again</button></div>
+  } @else if (round(); as currentRound) {
+    <section class="clock-card" aria-labelledby="round-title">
+      <div class="round-heading"><div><p class="eyebrow">YOUR TIME ROUND</p><h2 id="round-title">{{ currentRound.title }}</h2></div><p class="counter">@if (finished()) { ROUND COMPLETE } @else { CHALLENGE {{ index() + 1 }} OF {{ currentRound.challenges.length }} }</p></div>
+      @if (finished()) {
+        <div class="completion" role="status"><span aria-hidden="true">🎉</span><h3>Time round complete!</h3><p>You earned <strong>+{{ earnedStars() }} stars</strong> while practising time.</p><button class="primary" type="button" (click)="beginRound()">Play this round again</button></div>
+      } @else if (challenge(); as task) {
+        <article class="challenge" aria-live="polite">
+          <p class="counter">{{ task.mode === 'scene-sort' ? 'TIME OF DAY' : task.mode === 'elapsed' ? 'JOURNEY TIME' : task.mode === 'convert' ? 'SCHEDULE TIME' : 'SET THE CLOCK' }}</p>
+          @if (task.mode === 'scene-sort') {
+            @if (task.scene; as scene) { <div class="scene" aria-label="Time-of-day scene"><span class="scene-art" aria-hidden="true">{{ scene.icon }}</span><p>{{ scene.description }}</p></div> }
+          } @else if (task.mode === 'elapsed') {
+            <p class="journey-start">Journey starts at <strong>{{ timeAnswerLabel(task.startMinutes!) }}</strong> and lasts <strong>{{ task.durationMinutes }} minutes</strong>.</p>
+          } @else if (task.mode === 'convert') {
+            <p class="schedule-source">Source schedule: <strong>{{ sourceTimeLabel(task) }}</strong></p>
+          }
+          <h3>{{ task.prompt }}</h3>
+        </article>
+
+        @if (task.mode === 'scene-sort') {
+          <section class="scene-choices" aria-labelledby="scene-title"><h3 id="scene-title">Choose a time of day</h3><div class="parts" role="group" aria-label="Time of day choices">
+            @for (part of dayParts; track part) { <button type="button" [disabled]="feedback() === 'correct'" [attr.aria-pressed]="selectedScene() === part" (click)="chooseScene(part)"><span aria-hidden="true">{{ part === 'Morning' ? '🌅' : part === 'Afternoon' ? '☀️' : part === 'Evening' ? '🌇' : '🌙' }}</span>{{ part }}</button> }
+          </div></section>
+        } @else {
+          <section class="clock-workbench" aria-labelledby="clock-face-title">
+            @if (task.mode === 'elapsed') { <p class="start-time">Start time: <strong>{{ timeAnswerLabel(task.startMinutes!) }}</strong></p> }
+            <svg class="clock-face" viewBox="0 0 200 200" role="img" [attr.aria-label]="'Interactive analog clock, currently set to ' + timeLabel()">
+              <circle cx="100" cy="100" r="92" class="clock-ring" />
+              <circle cx="100" cy="100" r="3" class="clock-center" />
+              @for (number of clockLabels; track number.label) { <text [attr.x]="number.x" [attr.y]="number.y" class="clock-number">{{ number.label }}</text> }
+              <line x1="100" y1="100" [attr.x2]="handPoints().hour.x" [attr.y2]="handPoints().hour.y" class="hour-hand" />
+              <line x1="100" y1="100" [attr.x2]="handPoints().minute.x" [attr.y2]="handPoints().minute.y" class="minute-hand" />
+            </svg>
+            <p class="clock-readout" aria-live="polite">Clock time: <strong>{{ timeLabel() }}</strong></p>
+            <div class="hand-controls">
+              <div class="control-group" role="group" aria-label="Move the hour hand">
+                <h3>Hour hand</h3><button type="button" [disabled]="feedback() === 'correct'" aria-label="Move hour hand back one hour" (click)="moveHour(-1)">− Hour</button>
+                <output aria-live="polite">{{ hourControlValue() === 0 ? 12 : hourControlValue() }}</output>
+                <button type="button" [disabled]="feedback() === 'correct'" aria-label="Move hour hand forward one hour" (click)="moveHour(1)">+ Hour</button>
+              </div>
+              @if (task.stepMinutes !== 60) {
+                <div class="control-group" role="group" aria-label="Move the minute hand">
+                  <h3>Minute hand</h3><button type="button" [disabled]="feedback() === 'correct'" [attr.aria-label]="'Move minute hand back ' + task.stepMinutes + ' minutes'" (click)="moveMinute(-1)">− {{ task.stepMinutes }} min</button>
+                  <output aria-live="polite">{{ minuteControlValue() }} min</output>
+                  <button type="button" [disabled]="feedback() === 'correct'" [attr.aria-label]="'Move minute hand forward ' + task.stepMinutes + ' minutes'" (click)="moveMinute(1)">+ {{ task.stepMinutes }} min</button>
+                </div>
+              }
+            </div>
+          </section>
+        }
+
+        <button class="primary check" type="button" [disabled]="feedback() === 'correct'" (click)="checkAnswer()">Check time</button>
+        <app-retry-feedback [attemptId]="attemptId()" [mode]="feedback()" [resetKey]="feedbackKey()" [nudge]="task.hint" solutionTitle="Why?" [solutionText]="solutionText()" [successMessage]="'That’s right! ' + lastReward()" (answerShown)="revealAnswer()">
+          <div correct-content><p><strong>Why?</strong> {{ task.explanation }}</p><p class="earned">{{ lastReward() }}</p><button class="primary" type="button" (click)="nextChallenge()">{{ index() === currentRound.challenges.length - 1 ? 'Finish round' : 'Next challenge →' }}</button></div>
+        </app-retry-feedback>
+      }
+    </section>
+  } @else {
+    <p class="status" role="status">No time round is available for this class yet.</p>
+  }
+</main>

@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "id": "phase2-clock-master",
+  "grades": [
+    {
+      "grade": "LKG",
+      "title": "What time of day?",
+      "challenges": [
+        { "id": "lkg-school-morning", "mode": "scene-sort", "prompt": "When might this scene happen?", "hint": "Think about when families usually get ready for the day.", "explanation": "Children often get ready for school in the morning.", "scene": { "icon": "🎒🌤️", "description": "A child packs a school bag as the sun rises.", "timeOfDay": "Morning" } },
+        { "id": "lkg-lunch-afternoon", "mode": "scene-sort", "prompt": "When might this scene happen?", "hint": "Think about the bright part of the day after morning.", "explanation": "Lunch and a high sun often happen in the afternoon.", "scene": { "icon": "🍱☀️", "description": "A family sits down for lunch under a bright sun.", "timeOfDay": "Afternoon" } },
+        { "id": "lkg-sunset-evening", "mode": "scene-sort", "prompt": "When might this scene happen?", "hint": "Notice what the sky looks like as the day winds down.", "explanation": "A sunset is seen in the evening.", "scene": { "icon": "🪁🌇", "description": "Friends fly a kite while the sky turns orange.", "timeOfDay": "Evening" } },
+        { "id": "lkg-bedtime-night", "mode": "scene-sort", "prompt": "When might this scene happen?", "hint": "Look for clues in the sky and the quiet activity.", "explanation": "Stars and bedtime are clues that it is night.", "scene": { "icon": "🌙⭐", "description": "A child looks out at stars before bedtime.", "timeOfDay": "Night" } },
+        { "id": "lkg-evening-walk", "mode": "scene-sort", "prompt": "When might this scene happen?", "hint": "Think of a time when the sun is low and people go for a walk.", "explanation": "A walk under a low sun often happens in the evening.", "scene": { "icon": "🚶🌆", "description": "A family walks as the sun sits low in the sky.", "timeOfDay": "Evening" } }
+      ]
+    },
+    {
+      "grade": "UKG",
+      "title": "Set the hour hand",
+      "challenges": [
+        { "id": "ukg-six-oclock", "mode": "set-time", "prompt": "Set the clock to six o’clock.", "hint": "At o’clock, the long minute hand points straight up.", "explanation": "At six o’clock, the short hand points to six and the minute hand points to twelve.", "targetMinutes": 360, "stepMinutes": 60 },
+        { "id": "ukg-nine-oclock", "mode": "set-time", "prompt": "Set the clock to nine o’clock.", "hint": "Keep the long hand at twelve, then move the short hand.", "explanation": "At nine o’clock, the short hand points to nine.", "targetMinutes": 540, "stepMinutes": 60 },
+        { "id": "ukg-twelve-oclock", "mode": "set-time", "prompt": "Set the clock to twelve o’clock.", "hint": "At twelve, both hands meet at the top.", "explanation": "At twelve o’clock both hands point to twelve.", "targetMinutes": 720, "stepMinutes": 60 },
+        { "id": "ukg-three-oclock", "mode": "set-time", "prompt": "Set the clock to three o’clock.", "hint": "The minute hand stays at twelve for an o’clock time.", "explanation": "The short hand points to three at three o’clock.", "targetMinutes": 180, "stepMinutes": 60 },
+        { "id": "ukg-seven-oclock", "mode": "set-time", "prompt": "Set the clock to seven o’clock.", "hint": "Move the short hand around the number ring.", "explanation": "At seven o’clock the short hand points to seven.", "targetMinutes": 420, "stepMinutes": 60 }
+      ]
+    },
+    {
+      "grade": "Class 1",
+      "title": "O’clock and half-past",
+      "challenges": [
+        { "id": "class1-half-past-eight", "mode": "set-time", "prompt": "Set the clock to half past eight.", "hint": "Half past means the long hand has travelled halfway around.", "explanation": "At half past, the minute hand points to six.", "targetMinutes": 510, "stepMinutes": 30 },
+        { "id": "class1-one-oclock", "mode": "set-time", "prompt": "Set the clock to one o’clock.", "hint": "For o’clock, the minute hand points to twelve.", "explanation": "The short hand points to one at one o’clock.", "targetMinutes": 60, "stepMinutes": 30 },
+        { "id": "class1-half-past-four", "mode": "set-time", "prompt": "Set the clock to half past four.", "hint": "Move the long hand halfway around the clock face.", "explanation": "At half past four, the short hand is between four and five.", "targetMinutes": 270, "stepMinutes": 30 },
+        { "id": "class1-ten-oclock", "mode": "set-time", "prompt": "Set the clock to ten o’clock.", "hint": "Keep the minute hand straight up and move the short hand.", "explanation": "The short hand points to ten at ten o’clock.", "targetMinutes": 600, "stepMinutes": 30 },
+        { "id": "class1-half-past-two", "mode": "set-time", "prompt": "Set the clock to half past two.", "hint": "Half past places the long hand opposite twelve.", "explanation": "At half past two, the short hand sits between two and three.", "targetMinutes": 150, "stepMinutes": 30 }
+      ]
+    },
+    {
+      "grade": "Class 2",
+      "title": "Quarter-past and quarter-to",
+      "challenges": [
+        { "id": "class2-quarter-past-nine", "mode": "set-time", "prompt": "Set the clock to quarter past nine.", "hint": "A quarter turn is one of four equal parts of the clock face.", "explanation": "Quarter past means fifteen minutes have passed after the hour.", "targetMinutes": 555, "stepMinutes": 15 },
+        { "id": "class2-quarter-to-five", "mode": "set-time", "prompt": "Set the clock to quarter to five.", "hint": "The long hand is three numbers before twelve.", "explanation": "Quarter to five is fifteen minutes before five.", "targetMinutes": 285, "stepMinutes": 15 },
+        { "id": "class2-quarter-past-one", "mode": "set-time", "prompt": "Set the clock to quarter past one.", "hint": "Move the minute hand one quarter turn from twelve.", "explanation": "Quarter past one is fifteen minutes after one.", "targetMinutes": 75, "stepMinutes": 15 },
+        { "id": "class2-quarter-to-eight", "mode": "set-time", "prompt": "Set the clock to quarter to eight.", "hint": "Find the quarter mark just before the next hour.", "explanation": "Quarter to eight is fifteen minutes before eight.", "targetMinutes": 465, "stepMinutes": 15 },
+        { "id": "class2-quarter-past-six", "mode": "set-time", "prompt": "Set the clock to quarter past six.", "hint": "The minute hand moves one quarter of the way around.", "explanation": "Quarter past six is fifteen minutes after six.", "targetMinutes": 375, "stepMinutes": 15 }
+      ]
+    },
+    {
+      "grade": "Class 3",
+      "title": "Read times to five minutes",
+      "challenges": [
+        { "id": "class3-seven-twenty-five", "mode": "set-time", "prompt": "Set the clock to 7:25.", "hint": "Each number step on the minute track is five minutes.", "explanation": "The minute hand points to five for twenty-five minutes.", "targetMinutes": 445, "stepMinutes": 5 },
+        { "id": "class3-eleven-forty", "mode": "set-time", "prompt": "Set the clock to 11:40.", "hint": "Count the minute marks clockwise in five-minute jumps.", "explanation": "Forty minutes places the long hand at the eight.", "targetMinutes": 700, "stepMinutes": 5 },
+        { "id": "class3-three-fifty-five", "mode": "set-time", "prompt": "Set the clock to 3:55.", "hint": "The long hand is close to twelve, just before the next hour.", "explanation": "Fifty-five minutes places the minute hand at eleven.", "targetMinutes": 235, "stepMinutes": 5 },
+        { "id": "class3-one-ten", "mode": "set-time", "prompt": "Set the clock to 1:10.", "hint": "Move two number spaces from twelve on the minute track.", "explanation": "Ten minutes is two five-minute steps after the hour.", "targetMinutes": 70, "stepMinutes": 5 },
+        { "id": "class3-eight-thirty-five", "mode": "set-time", "prompt": "Set the clock to 8:35.", "hint": "Count seven five-minute steps from twelve.", "explanation": "Thirty-five minutes places the long hand at seven.", "targetMinutes": 515, "stepMinutes": 5 }
+      ]
+    },
+    {
+      "grade": "Class 4",
+      "title": "Elapsed time journeys",
+      "challenges": [
+        { "id": "class4-school-bus", "mode": "elapsed", "prompt": "A school bus leaves at 7:20 and travels for 45 minutes. Set its arrival time.", "hint": "Move forward to the next hour, then count the minutes left.", "explanation": "Elapsed time is the travel time added to the departure time.", "startMinutes": 440, "durationMinutes": 45, "targetMinutes": 485, "stepMinutes": 5 },
+        { "id": "class4-train-morning", "mode": "elapsed", "prompt": "A train leaves at 8:10 and takes 50 minutes. Set its arrival time.", "hint": "Count on from the departure time in easy jumps.", "explanation": "The arrival time is the departure plus the journey duration.", "startMinutes": 490, "durationMinutes": 50, "targetMinutes": 540, "stepMinutes": 5 },
+        { "id": "class4-bus-afternoon", "mode": "elapsed", "prompt": "A bus starts at 2:35 and travels for 40 minutes. Set the arrival time.", "hint": "Use the remaining minutes to reach the next hour first.", "explanation": "Adding the journey duration gives the bus arrival time.", "startMinutes": 875, "durationMinutes": 40, "targetMinutes": 915, "stepMinutes": 5 },
+        { "id": "class4-train-platform", "mode": "elapsed", "prompt": "A train leaves at 10:25 and the trip lasts 1 hour 15 minutes. Set arrival.", "hint": "Add the hour, then move the minute hand forward.", "explanation": "The train arrives one hour and fifteen minutes after it leaves.", "startMinutes": 625, "durationMinutes": 75, "targetMinutes": 700, "stepMinutes": 5 },
+        { "id": "class4-school-van", "mode": "elapsed", "prompt": "A school van leaves at 12:40 and takes 35 minutes. Set arrival.", "hint": "Cross the hour mark before finishing the remaining minutes.", "explanation": "The trip ends thirty-five minutes after the van leaves.", "startMinutes": 760, "durationMinutes": 35, "targetMinutes": 795, "stepMinutes": 5 }
+      ]
+    },
+    {
+      "grade": "Class 5",
+      "title": "Schedules in 12-hour and 24-hour time",
+      "challenges": [
+        { "id": "class5-train-evening", "mode": "convert", "prompt": "A train schedule shows 17:30. Set the matching time and period on the clock.", "hint": "Compare the hour with twelve to decide which half of the day it belongs to.", "explanation": "17:30 in 24-hour time is 5:30 PM in 12-hour time.", "sourceMinutes": 1050, "sourceFormat": "24-hour", "targetMinutes": 1050, "stepMinutes": 5 },
+        { "id": "class5-school-morning", "mode": "convert", "prompt": "School begins at 7:15 AM. Set the equivalent schedule time.", "hint": "Morning belongs to the first half of the 24-hour day.", "explanation": "7:15 AM is written as 07:15 in 24-hour time.", "sourceMinutes": 435, "sourceFormat": "12-hour", "targetMinutes": 435, "stepMinutes": 5 },
+        { "id": "class5-bus-noon", "mode": "convert", "prompt": "A bus leaves at 12:20 PM. Set the matching schedule time.", "hint": "Noon is the point where the afternoon begins.", "explanation": "12:20 PM stays 12:20 in 24-hour time.", "sourceMinutes": 740, "sourceFormat": "12-hour", "targetMinutes": 740, "stepMinutes": 5 },
+        { "id": "class5-train-night", "mode": "convert", "prompt": "A train departs at 21:45. Set the matching time and period.", "hint": "For evening times, compare the hour with twelve to find the 12-hour clock hour.", "explanation": "21:45 in 24-hour time is 9:45 PM in 12-hour time.", "sourceMinutes": 1305, "sourceFormat": "24-hour", "targetMinutes": 1305, "stepMinutes": 5 },
+        { "id": "class5-school-afternoon", "mode": "convert", "prompt": "An activity starts at 3:05 PM. Set its matching 24-hour schedule time.", "hint": "Afternoon hours continue past twelve in a 24-hour schedule.", "explanation": "3:05 PM is written as 15:05 in 24-hour time.", "sourceMinutes": 905, "sourceFormat": "12-hour", "targetMinutes": 905, "stepMinutes": 5 }
+      ]
+    }
+  ]
+}

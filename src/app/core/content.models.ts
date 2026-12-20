@@ -118,3 +118,54 @@ export function isShopkeeperPack(value: unknown): value is ShopkeeperPack {
   }))) return false;
   return distinct(rounds.map(round => (round as ShopkeeperGradeRound).grade)) && distinct(rounds.flatMap(round => (round as ShopkeeperGradeRound).challenges.map(challenge => challenge.id)));
 }
+
+export type ClockMode = 'scene-sort' | 'set-time' | 'elapsed' | 'convert';
+export type TimeOfDay = 'Morning' | 'Afternoon' | 'Evening' | 'Night';
+export interface ClockScene { icon: string; description: string; timeOfDay: TimeOfDay; }
+export interface ClockChallenge {
+  id: string;
+  mode: ClockMode;
+  prompt: string;
+  hint: string;
+  explanation: string;
+  targetMinutes?: number;
+  stepMinutes?: number;
+  startMinutes?: number;
+  durationMinutes?: number;
+  sourceMinutes?: number;
+  sourceFormat?: '12-hour' | '24-hour';
+  scene?: ClockScene;
+}
+export interface ClockGradeRound { grade: Grade; title: string; challenges: ClockChallenge[]; }
+export interface ClockMasterPack { version: 1; id: 'phase2-clock-master'; grades: ClockGradeRound[]; }
+
+const minutes = (value: unknown): value is number => typeof value === 'number' && Number.isSafeInteger(value) && value >= 0 && value < 1440;
+const durations = (value: unknown): value is number => typeof value === 'number' && Number.isSafeInteger(value) && value > 0 && value <= 1440;
+const stepForGrade: Readonly<Record<Grade, number>> = { LKG: 0, UKG: 60, 'Class 1': 30, 'Class 2': 15, 'Class 3': 5, 'Class 4': 5, 'Class 5': 5 };
+const modesForGrade: Readonly<Record<Grade, ClockMode>> = { LKG: 'scene-sort', UKG: 'set-time', 'Class 1': 'set-time', 'Class 2': 'set-time', 'Class 3': 'set-time', 'Class 4': 'elapsed', 'Class 5': 'convert' };
+const DAY_PARTS: readonly TimeOfDay[] = ['Morning', 'Afternoon', 'Evening', 'Night'];
+
+export function isClockMasterPack(value: unknown): value is ClockMasterPack {
+  if (!object(value) || value['version'] !== 1 || value['id'] !== 'phase2-clock-master' || !Array.isArray(value['grades']) || value['grades'].length !== GRADES.length) return false;
+  const rounds: unknown[] = value['grades'];
+  const validRound = (round: unknown): round is ClockGradeRound => {
+    if (!object(round) || !GRADES.includes(round['grade'] as Grade) || !text(round['title']) || !Array.isArray(round['challenges']) || round['challenges'].length < 5 || round['challenges'].length > 8) return false;
+    const grade = round['grade'] as Grade;
+    const expectedMode = modesForGrade[grade];
+    return round['challenges'].every((challenge: unknown): challenge is ClockChallenge => {
+      if (!object(challenge) || !text(challenge['id']) || challenge['mode'] !== expectedMode || !text(challenge['prompt']) || !text(challenge['hint']) || !text(challenge['explanation'])) return false;
+      if (expectedMode === 'scene-sort') {
+        const scene = challenge['scene'];
+        return object(scene) && text(scene['icon']) && text(scene['description']) && DAY_PARTS.includes(scene['timeOfDay'] as TimeOfDay) && Object.keys(challenge).every(key => ['id', 'mode', 'prompt', 'hint', 'explanation', 'scene'].includes(key));
+      }
+      if (challenge['scene'] !== undefined || !minutes(challenge['targetMinutes']) || challenge['stepMinutes'] !== stepForGrade[grade]) return false;
+      if (expectedMode === 'set-time') return challenge['startMinutes'] === undefined && challenge['durationMinutes'] === undefined && challenge['sourceMinutes'] === undefined && challenge['sourceFormat'] === undefined;
+      if (expectedMode === 'elapsed') {
+        if (!minutes(challenge['startMinutes']) || !durations(challenge['durationMinutes']) || challenge['sourceMinutes'] !== undefined || challenge['sourceFormat'] !== undefined) return false;
+        return (challenge['startMinutes'] + challenge['durationMinutes']) % 1440 === challenge['targetMinutes'];
+      }
+      return minutes(challenge['sourceMinutes']) && challenge['sourceMinutes'] === challenge['targetMinutes'] && (challenge['sourceFormat'] === '12-hour' || challenge['sourceFormat'] === '24-hour') && challenge['startMinutes'] === undefined && challenge['durationMinutes'] === undefined;
+    });
+  };
+  return rounds.every(validRound) && distinct(rounds.map(round => (round as ClockGradeRound).grade)) && distinct(rounds.flatMap(round => (round as ClockGradeRound).challenges.map(challenge => challenge.id)));
+}

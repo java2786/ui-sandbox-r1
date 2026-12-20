@@ -3,14 +3,17 @@ import { provideRouter } from '@angular/router';
 import { Home } from './home';
 
 describe('Home dashboard', () => {
-  it('shows the Phase 1 adventures and unlocked Shopkeeper Cash without an inline parent summary', async () => {
+  it('shows Phase 1 adventures and unlocked Phase 2 games without an inline parent summary', async () => {
     await TestBed.configureTestingModule({ imports: [Home], providers: [provideRouter([])] }).compileComponents();
     const fixture = TestBed.createComponent(Home); await fixture.whenStable();
     const element = fixture.nativeElement as HTMLElement;
     expect(element.querySelector('.parent-summary')).toBeNull();
     for (const title of ['English Adventures', 'Word Problem Quest', 'Mini Sudoku', 'Science Sorter']) expect(element.textContent).toContain(title);
     expect(element.textContent).toContain('Shopkeeper Cash');
+    expect(element.textContent).toContain('Clock & Time Master');
     const shopkeeperLink = Array.from(element.querySelectorAll<HTMLAnchorElement>('.game-card')).find(link => link.textContent?.includes('Shopkeeper Cash'));
     expect(shopkeeperLink?.getAttribute('href')).toContain('/shopkeeper?grade=LKG');
+    const clockLink = Array.from(element.querySelectorAll<HTMLAnchorElement>('.game-card')).find(link => link.textContent?.includes('Clock & Time Master'));
+    expect(clockLink?.getAttribute('href')).toContain('/clock-master?grade=LKG');
   });
 });
