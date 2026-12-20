@@ -1,0 +1,54 @@
+<main>
+  <a class="back" routerLink="/logic">← Back to Logic</a>
+  <header class="heading">
+    <p class="eyebrow">LOGIC · {{ progress.selectedGrade() }}</p>
+    <h1>Pattern &amp; Logic Train <span aria-hidden="true">🚂</span></h1>
+    <p>Spot the rule and choose the carriage that keeps the train going.</p>
+    <app-read-aloud [text]="challenge()?.prompt ?? 'Welcome to Pattern and Logic Train.'" />
+  </header>
+
+  @if (content.loading().has('phase2-pattern-train')) {
+    <p class="status" role="status">Building your pattern train…</p>
+  } @else if (content.errors()['phase2-pattern-train']) {
+    <div class="error" role="alert"><p>We couldn’t load this train round. Please try again.</p><button class="primary" type="button" (click)="load()">Try again</button></div>
+  } @else if (round(); as currentRound) {
+    <section class="train-card" aria-labelledby="round-title">
+      <div class="round-heading"><div><p class="eyebrow">YOUR PATTERN ROUND</p><h2 id="round-title">{{ currentRound.title }}</h2></div><p class="counter">@if (finished()) { ROUND COMPLETE } @else { CHALLENGE {{ index() + 1 }} OF {{ currentRound.challenges.length }} }</p></div>
+      @if (finished()) {
+        <div class="completion" role="status"><span aria-hidden="true">🎉</span><h3>Train round complete!</h3><p>You earned <strong>+{{ earnedStars() }} stars</strong> while practising patterns.</p><button class="primary" type="button" (click)="beginRound()">Play this round again</button></div>
+      } @else if (challenge(); as task) {
+        <article class="challenge" aria-live="polite">
+          <p class="counter">FIND THE MISSING CARRIAGE</p>
+          <h3>{{ task.prompt }}</h3>
+          <div class="train-track" role="group" aria-label="Pattern train sequence">
+            @for (carriage of task.sequence; track $index; let position = $index) {
+              <div class="track-slot" [class.rule-highlight]="highlightCarriage(task, position)" [attr.aria-label]="position === task.missingIndex ? 'Missing carriage' : 'Carriage ' + displayCarriage(task, carriage ?? '')">
+                @if (position === task.missingIndex) { <span class="missing">?</span> }
+                @else { <span [class.numeric]="isNumericCarriage(carriage ?? '')">{{ displayCarriage(task, carriage ?? '') }}</span> }
+              </div>
+              @if (!$last) { <span class="coupler" aria-hidden="true">◆</span> }
+            }
+          </div>
+          <p class="track-label">The pattern rule is the track that connects each carriage.</p>
+        </article>
+
+        <section class="choice-area" aria-labelledby="choice-title">
+          <h3 id="choice-title">Choose the next carriage</h3>
+          <div class="choices" role="group" aria-label="Carriage choices">
+            @for (choice of task.choices; track choice) {
+              <button type="button" class="carriage-choice" [disabled]="feedback() === 'correct'" [attr.aria-pressed]="selectedCarriage() === choice" (click)="chooseCarriage(choice)">
+                <span class="choice-wheel" aria-hidden="true">●</span><span>{{ displayCarriage(task, choice) }}</span><span class="choice-wheel" aria-hidden="true">●</span>
+              </button>
+            }
+          </div>
+        </section>
+        <button class="primary check" type="button" [disabled]="feedback() === 'correct' || selectedCarriage() === null" (click)="checkPattern()">Check pattern</button>
+        <app-retry-feedback [attemptId]="attemptId()" [mode]="feedback()" [resetKey]="feedbackKey()" [nudge]="task.hint" solutionTitle="Why?" [solutionText]="solutionText()" [successMessage]="'Pattern complete! ' + lastReward()" (answerShown)="revealAnswer()">
+          <div correct-content><p><strong>Why?</strong> {{ task.explanation }}</p><p class="earned">{{ lastReward() }}</p><button class="primary" type="button" (click)="nextChallenge()">{{ index() === currentRound.challenges.length - 1 ? 'Finish round' : 'Next challenge →' }}</button></div>
+        </app-retry-feedback>
+      }
+    </section>
+  } @else {
+    <p class="status" role="status">No pattern round is available for this class yet.</p>
+  }
+</main>

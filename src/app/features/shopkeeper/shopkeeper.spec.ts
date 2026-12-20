@@ -23,7 +23,7 @@ describe('Shopkeeper Cash', () => {
     const root = fixture.nativeElement as HTMLElement;
     const progress = TestBed.inject(ProgressService);
     const feedback = () => root.querySelector('app-retry-feedback')!;
-    const addOne = () => root.querySelector<HTMLButtonElement>('[aria-label="Add ₹1 coin to tray"]')!.click();
+    const addOne = () => Array.from(root.querySelectorAll<HTMLButtonElement>('.money')).find(button => button.textContent?.includes('1coin'))!.click();
 
     expect(root.textContent).toContain('CHALLENGE 1 OF 5');
     expect(root.textContent).toContain('A biscuit costs ₹2');
@@ -55,8 +55,8 @@ describe('Shopkeeper Cash', () => {
     const root = fixture.nativeElement as HTMLElement;
     const progress = TestBed.inject(ProgressService);
     root.querySelector<HTMLButtonElement>('.check')!.click(); await fixture.whenStable();
-    root.querySelector<HTMLButtonElement>('[aria-label="Add ₹1 coin to tray"]')!.click();
-    root.querySelector<HTMLButtonElement>('[aria-label="Add ₹1 coin to tray"]')!.click();
+    Array.from(root.querySelectorAll<HTMLButtonElement>('.money')).find(button => button.textContent?.includes('1coin'))!.click();
+    Array.from(root.querySelectorAll<HTMLButtonElement>('.money')).find(button => button.textContent?.includes('1coin'))!.click();
     fixture.detectChanges();
     expect(root.querySelector('.check')).not.toBeNull();
     root.querySelector<HTMLButtonElement>('.check')!.click(); await fixture.whenStable();
@@ -70,7 +70,7 @@ describe('Shopkeeper Cash', () => {
     const progress = TestBed.inject(ProgressService);
     root.querySelector<HTMLButtonElement>('.check')!.click(); await fixture.whenStable();
     root.querySelector<HTMLButtonElement>('app-retry-feedback button')!.click(); await fixture.whenStable();
-    root.querySelector<HTMLButtonElement>('[aria-label="Add ₹1 coin to tray"]')!.click();
+    Array.from(root.querySelectorAll<HTMLButtonElement>('.money')).find(button => button.textContent?.includes('1coin'))!.click();
     progress.selectGrade('Class 2'); await fixture.whenStable();
 
     expect(root.textContent).toContain('Class 2');

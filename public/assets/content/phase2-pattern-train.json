@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "id": "phase2-pattern-train",
+  "grades": [
+    {
+      "grade": "LKG",
+      "title": "Build an AB train",
+      "challenges": [
+        { "id": "lkg-color-ab", "prompt": "Which carriage keeps the red-blue colour train going?", "hint": "Look at the colours in the first two carriages, then spot what comes around again.", "explanation": "The red and blue carriages repeat in the same order.", "sequence": ["🔴", "🔵", "🔴", null, "🔴", "🔵"], "missingIndex": 3, "choices": ["🔴", "🔵", "🟡"], "answer": "🔵", "rule": { "kind": "repeat", "period": 2 } },
+        { "id": "lkg-shape-ab", "prompt": "Choose the next shape for this train.", "hint": "Watch the circle and square take turns.", "explanation": "The circle-square pair repeats along the train.", "sequence": ["🔴", "🔷", "🔴", null, "🔴", "🔷"], "missingIndex": 3, "choices": ["🔷", "🔺", "🔴"], "answer": "🔷", "rule": { "kind": "repeat", "period": 2 } },
+        { "id": "lkg-yellow-green", "prompt": "Complete the yellow-green carriage pattern.", "hint": "Find the two-colour part that keeps repeating.", "explanation": "Yellow then green repeats from carriage to carriage.", "sequence": ["🟡", "🟢", "🟡", null, "🟡", "🟢"], "missingIndex": 3, "choices": ["🟢", "🟡", "🔵"], "answer": "🟢", "rule": { "kind": "repeat", "period": 2 } },
+        { "id": "lkg-star-moon", "prompt": "Which carriage belongs after the star?", "hint": "Look at the first two pictures and follow their order.", "explanation": "The star and moon repeat as a pair.", "sequence": ["⭐", "🌙", "⭐", null, "⭐", "🌙"], "missingIndex": 3, "choices": ["🌙", "⭐", "☀️"], "answer": "🌙", "rule": { "kind": "repeat", "period": 2 } },
+        { "id": "lkg-triangle-circle", "prompt": "Finish the triangle-circle train.", "hint": "The shape after each triangle is the same.", "explanation": "Triangle then circle is the repeating pair.", "sequence": ["🔺", "🔵", "🔺", null, "🔺", "🔵"], "missingIndex": 3, "choices": ["🔵", "🔺", "🟩"], "answer": "🔵", "rule": { "kind": "repeat", "period": 2 } }
+      ]
+    },
+    {
+      "grade": "UKG",
+      "title": "Spot ABB and ABC patterns",
+      "challenges": [
+        { "id": "ukg-abb-shapes", "prompt": "Complete the ABB shape pattern.", "hint": "Look for one carriage followed by a matching pair.", "explanation": "The circle-square-square group repeats.", "sequence": ["🔴", "🔷", "🔷", "🔴", "🔷", null], "missingIndex": 5, "choices": ["🔷", "🔴", "🔺"], "answer": "🔷", "rule": { "kind": "repeat", "period": 3 } },
+        { "id": "ukg-abc-fruit", "prompt": "Which fruit carriage finishes this ABC pattern?", "hint": "Follow the three pictures in order before the pattern begins again.", "explanation": "Mango, apple, banana is the repeating group.", "sequence": ["🥭", "🍎", "🍌", "🥭", "🍎", null], "missingIndex": 5, "choices": ["🍌", "🥭", "🍎"], "answer": "🍌", "rule": { "kind": "repeat", "period": 3 } },
+        { "id": "ukg-abb-colors", "prompt": "Find the last colour in this ABB train.", "hint": "After the first colour, check which colour appears twice.", "explanation": "Blue comes twice after each yellow carriage.", "sequence": ["🟡", "🔵", "🔵", "🟡", "🔵", null], "missingIndex": 5, "choices": ["🔵", "🟡", "🟢"], "answer": "🔵", "rule": { "kind": "repeat", "period": 3 } },
+        { "id": "ukg-abc-vehicles", "prompt": "Complete the three-vehicle pattern.", "hint": "Listen to the order of the three different pictures.", "explanation": "The train, bus, bicycle group repeats in order.", "sequence": ["🚂", "🚌", "🚲", "🚂", "🚌", null], "missingIndex": 5, "choices": ["🚲", "🚂", "🚌"], "answer": "🚲", "rule": { "kind": "repeat", "period": 3 } },
+        { "id": "ukg-abb-stars", "prompt": "Which carriage completes the star pattern?", "hint": "Look for a single star followed by a pair of moons.", "explanation": "One star and two moons make the repeating group.", "sequence": ["⭐", "🌙", "🌙", "⭐", "🌙", null], "missingIndex": 5, "choices": ["🌙", "⭐", "☀️"], "answer": "🌙", "rule": { "kind": "repeat", "period": 3 } }
+      ]
+    },
+    {
+      "grade": "Class 1",
+      "title": "Skip-count along the track",
+      "challenges": [
+        { "id": "class1-count-twos", "prompt": "Fill the missing carriage as the train counts by twos.", "hint": "Each carriage moves forward by the same small jump.", "explanation": "This train adds two at every carriage.", "sequence": ["2", "4", null, "8", "10"], "missingIndex": 2, "choices": ["6", "5", "7"], "answer": "6", "rule": { "kind": "step", "step": 2 } },
+        { "id": "class1-count-fives", "prompt": "Keep this train counting by fives.", "hint": "The number jump stays the same each time.", "explanation": "Counting by fives adds five to each carriage.", "sequence": ["5", "10", "15", null, "25"], "missingIndex": 3, "choices": ["20", "19", "30"], "answer": "20", "rule": { "kind": "step", "step": 5 } },
+        { "id": "class1-count-tens", "prompt": "What number carriage comes next? Count by tens.", "hint": "Look at how much the first two numbers changed.", "explanation": "Each carriage is ten more than the one before.", "sequence": ["10", "20", null, "40", "50"], "missingIndex": 2, "choices": ["30", "25", "35"], "answer": "30", "rule": { "kind": "step", "step": 10 } },
+        { "id": "class1-count-twos-back", "prompt": "Complete the train moving back by twos.", "hint": "The numbers get smaller by equal jumps.", "explanation": "Each carriage subtracts two from the previous number.", "sequence": ["18", "16", null, "12", "10"], "missingIndex": 2, "choices": ["14", "15", "11"], "answer": "14", "rule": { "kind": "step", "step": -2 } },
+        { "id": "class1-count-fives-more", "prompt": "Keep the fives train moving forward.", "hint": "Count the same amount from one carriage to the next.", "explanation": "The sequence goes up in jumps of five.", "sequence": ["15", "20", null, "30", "35"], "missingIndex": 2, "choices": ["25", "24", "26"], "answer": "25", "rule": { "kind": "step", "step": 5 } }
+      ]
+    },
+    {
+      "grade": "Class 2",
+      "title": "Odd, even, and missing numbers",
+      "challenges": [
+        { "id": "class2-even-carriages", "prompt": "Choose the missing even-number carriage.", "hint": "Even numbers can be paired with no one left over.", "explanation": "The even numbers rise by two each time.", "sequence": ["2", "4", null, "8", "10"], "missingIndex": 2, "choices": ["6", "7", "9"], "answer": "6", "rule": { "kind": "parity", "startParity": "even", "step": 2 } },
+        { "id": "class2-odd-carriages", "prompt": "Which odd number belongs in the gap?", "hint": "Odd numbers leave one unpaired when grouped in twos.", "explanation": "The odd-number train adds two each time.", "sequence": ["1", "3", null, "7", "9"], "missingIndex": 2, "choices": ["5", "6", "8"], "answer": "5", "rule": { "kind": "parity", "startParity": "odd", "step": 2 } },
+        { "id": "class2-missing-by-twos", "prompt": "Fill the missing number in this carriage line.", "hint": "Compare the gap between the first two number carriages.", "explanation": "The sequence keeps the same two-number jump.", "sequence": ["12", "14", null, "18", "20"], "missingIndex": 2, "choices": ["16", "15", "17"], "answer": "16", "rule": { "kind": "step", "step": 2 } },
+        { "id": "class2-even-backwards", "prompt": "Complete the even-number train going backwards.", "hint": "The carriages are even and get smaller in equal jumps.", "explanation": "The train counts back by two through even numbers.", "sequence": ["16", "14", null, "10", "8"], "missingIndex": 2, "choices": ["12", "11", "13"], "answer": "12", "rule": { "kind": "parity", "startParity": "even", "step": -2 } },
+        { "id": "class2-odd-backwards", "prompt": "Add the missing odd carriage to the train.", "hint": "Check the number family, then follow the steady jump.", "explanation": "The odd numbers decrease by two each time.", "sequence": ["15", "13", null, "9", "7"], "missingIndex": 2, "choices": ["11", "10", "12"], "answer": "11", "rule": { "kind": "step", "step": -2 } }
+      ]
+    },
+    {
+      "grade": "Class 3",
+      "title": "Growing number patterns",
+      "challenges": [
+        { "id": "class3-growing-one", "prompt": "The number jumps are growing. Complete the train.", "hint": "Compare the jumps: each new jump is a little bigger.", "explanation": "The jumps grow by one: plus one, plus two, plus three, then plus four.", "sequence": ["2", "3", "5", "8", null], "missingIndex": 4, "choices": ["12", "11", "13"], "answer": "12", "rule": { "kind": "growing-step", "initialStep": 1, "stepGrowth": 1 } },
+        { "id": "class3-growing-three", "prompt": "Follow the growing jumps to fill the carriage.", "hint": "The amount added increases by one at each step.", "explanation": "The train adds three, then four, then five, then six.", "sequence": ["1", "4", "8", "13", null], "missingIndex": 4, "choices": ["19", "18", "20"], "answer": "19", "rule": { "kind": "growing-step", "initialStep": 3, "stepGrowth": 1 } },
+        { "id": "class3-growing-two", "prompt": "Keep the growing pattern going.", "hint": "Look at the size of each jump, not only the numbers.", "explanation": "The jumps grow from two to three to four to five.", "sequence": ["10", "12", "15", "19", null], "missingIndex": 4, "choices": ["24", "23", "25"], "answer": "24", "rule": { "kind": "growing-step", "initialStep": 2, "stepGrowth": 1 } },
+        { "id": "class3-growing-four", "prompt": "Find the next carriage in this growing sequence.", "hint": "The first jump is four, and later jumps grow evenly.", "explanation": "The train adds four, then five, then six, then seven.", "sequence": ["3", "7", "12", "18", null], "missingIndex": 4, "choices": ["25", "24", "26"], "answer": "25", "rule": { "kind": "growing-step", "initialStep": 4, "stepGrowth": 1 } },
+        { "id": "class3-growing-two-step", "prompt": "Complete the pattern with growing steps of two.", "hint": "Each jump grows by two more than the previous jump.", "explanation": "The jumps are two, four, six, and eight.", "sequence": ["1", "3", "7", "13", null], "missingIndex": 4, "choices": ["21", "20", "22"], "answer": "21", "rule": { "kind": "growing-step", "initialStep": 2, "stepGrowth": 2 } }
+      ]
+    },
+    {
+      "grade": "Class 4",
+      "title": "Multi-step sequence puzzles",
+      "challenges": [
+        { "id": "class4-alternate-three-six", "prompt": "This train uses two different jumps. Fill the gap.", "hint": "Notice how the small jump and large jump take turns.", "explanation": "The train alternates adding three and adding six.", "sequence": ["2", "5", "11", "14", "20", null], "missingIndex": 5, "choices": ["23", "22", "26"], "answer": "23", "rule": { "kind": "alternating-step", "steps": [3, 6] } },
+        { "id": "class4-alternate-down", "prompt": "Follow the alternating backwards jumps.", "hint": "The train uses one smaller drop and one larger drop in turns.", "explanation": "The sequence alternates subtracting four and subtracting two.", "sequence": ["30", "26", "24", "20", "18", null], "missingIndex": 5, "choices": ["14", "15", "16"], "answer": "14", "rule": { "kind": "alternating-step", "steps": [-4, -2] } },
+        { "id": "class4-alternate-tens", "prompt": "A number train alternates two jumps. What comes next?", "hint": "Compare the first two jumps and look for their repeating order.", "explanation": "The jumps alternate between plus ten and plus five.", "sequence": ["5", "15", "20", "30", "35", null], "missingIndex": 5, "choices": ["45", "40", "50"], "answer": "45", "rule": { "kind": "alternating-step", "steps": [10, 5] } },
+        { "id": "class4-alternate-three-four", "prompt": "Solve the carriage sequence with alternating jumps.", "hint": "The step size changes, then returns to the earlier size.", "explanation": "The pattern adds four, then three, over and over.", "sequence": ["1", "5", "8", "12", "15", null], "missingIndex": 5, "choices": ["19", "18", "20"], "answer": "19", "rule": { "kind": "alternating-step", "steps": [4, 3] } },
+        { "id": "class4-alternate-two-five", "prompt": "Complete this two-rule number train.", "hint": "Watch for the repeating pair of jump sizes.", "explanation": "The train alternates adding two and adding five.", "sequence": ["10", "12", "17", "19", "24", null], "missingIndex": 5, "choices": ["26", "27", "29"], "answer": "26", "rule": { "kind": "alternating-step", "steps": [2, 5] } }
+      ]
+    },
+    {
+      "grade": "Class 5",
+      "title": "Multi-rule logic and turns",
+      "challenges": [
+        { "id": "class5-turns", "prompt": "A train turns 45°, then 90°, then repeats those turn sizes. Complete the angle track.", "hint": "The turn sizes take turns between a smaller and larger rotation.", "explanation": "The angle pattern alternates a 45° turn and a 90° turn.", "sequence": ["0", "45", "135", "180", "270", null], "missingIndex": 5, "choices": ["315", "300", "360"], "answer": "315", "rule": { "kind": "turn", "steps": [45, 90] } },
+        { "id": "class5-interleave", "prompt": "A logic train alternates two number rules. Fill the gap.", "hint": "The increase changes after every carriage, then repeats.", "explanation": "The train adds two, then four, in a repeating cycle.", "sequence": ["1", "3", "7", "9", "13", null], "missingIndex": 5, "choices": ["15", "17", "16"], "answer": "15", "rule": { "kind": "alternating-step", "steps": [2, 4] } },
+        { "id": "class5-turns-right", "prompt": "Follow the turn sequence around the track.", "hint": "Watch how the turn size changes from one carriage to the next.", "explanation": "The train takes a 90° turn, then a 45° turn, and repeats.", "sequence": ["0", "90", "135", "225", "270", null], "missingIndex": 5, "choices": ["360", "315", "300"], "answer": "360", "rule": { "kind": "turn", "steps": [90, 45] } },
+        { "id": "class5-two-rules-down", "prompt": "Use both repeating rules to complete the sequence.", "hint": "The train first moves back a little, then further back.", "explanation": "The number train alternates subtracting three and subtracting six.", "sequence": ["40", "37", "31", "28", "22", null], "missingIndex": 5, "choices": ["19", "16", "20"], "answer": "19", "rule": { "kind": "alternating-step", "steps": [-3, -6] } },
+        { "id": "class5-turns-small", "prompt": "Complete the repeated turn pattern.", "hint": "The train makes a quarter turn, then a smaller turn.", "explanation": "The turn sizes alternate between 90° and 45°.", "sequence": ["0", "90", "135", "225", "270", null], "missingIndex": 5, "choices": ["360", "315", "300"], "answer": "360", "rule": { "kind": "turn", "steps": [90, 45] } }
+      ]
+    }
+  ]
+}

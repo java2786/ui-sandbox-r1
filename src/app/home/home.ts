@@ -18,9 +18,9 @@ export class Home {
     { icon: '🌱', subject: 'SCIENCE', title: 'Science Sorter', description: 'Sort, discover, and learn about the world around you.', path: '/science', color: 'mint' },
     { icon: '🛍️', subject: 'MATHS', title: 'Shopkeeper Cash', description: 'Build bills with Indian coins and notes.', path: '/shopkeeper', color: 'peach' },
     { icon: '⏰', subject: 'TIME', title: 'Clock & Time Master', description: 'Set the clock, read the hands, and explore time.', path: '/clock-master', color: 'mint' },
+    { icon: '🚂', subject: 'LOGIC', title: 'Pattern & Logic Train', description: 'Complete the carriage pattern and discover the rule.', path: '/pattern-train', color: 'lavender' },
   ];
   protected readonly previews = [
-    { icon: '🚂', title: 'Pattern & Logic Train', description: 'Find out what comes next.' },
     { icon: '🍕', title: 'Fraction Pizza / Roti', description: 'Explore parts of a whole.' },
   ];
 }

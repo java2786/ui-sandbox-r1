@@ -7,6 +7,7 @@ import science from '../../../public/assets/content/phase1-science.json';
 import math from '../../../public/assets/content/phase1-math-templates.json';
 import shopkeeper from '../../../public/assets/content/phase2-shopkeeper.json';
 import clock from '../../../public/assets/content/phase2-clock-master.json';
+import patternTrain from '../../../public/assets/content/phase2-pattern-train.json';
 import { ContentService } from './content.service';
 
 describe('ContentService', () => {
@@ -145,5 +146,31 @@ describe('Clock Master content loading', () => {
     const retry = service.load('phase2-clock-master');
     http.expectOne('assets/content/phase2-clock-master.json').flush(clock);
     await expect(retry).resolves.toEqual(clock); http.verify();
+  });
+});
+
+describe('Pattern Train content loading', () => {
+  it('validates and caches all grade rounds from the Phase 2 pack', async () => {
+    TestBed.configureTestingModule({ providers: [provideHttpClient(), provideHttpClientTesting()] });
+    const service = TestBed.inject(ContentService); const http = TestBed.inject(HttpTestingController);
+    const request = service.load('phase2-pattern-train');
+    http.expectOne('assets/content/phase2-pattern-train.json').flush(patternTrain);
+    expect((await request).grades).toHaveLength(7);
+    expect(await service.load('phase2-pattern-train')).toEqual(patternTrain);
+    http.expectNone('assets/content/phase2-pattern-train.json'); http.verify();
+  });
+
+  it('rejects a sequence whose answer breaks its rule and permits retry', async () => {
+    TestBed.configureTestingModule({ providers: [provideHttpClient(), provideHttpClientTesting()] });
+    const service = TestBed.inject(ContentService); const http = TestBed.inject(HttpTestingController);
+    const malformed = structuredClone(patternTrain);
+    malformed.grades[2].challenges[0].answer = '7';
+    const request = service.load('phase2-pattern-train');
+    http.expectOne('assets/content/phase2-pattern-train.json').flush(malformed);
+    await expect(request).rejects.toThrow('Invalid content pack');
+    expect(service.errors()['phase2-pattern-train']).toBeTruthy();
+    const retry = service.load('phase2-pattern-train');
+    http.expectOne('assets/content/phase2-pattern-train.json').flush(patternTrain);
+    await expect(retry).resolves.toEqual(patternTrain); http.verify();
   });
 });

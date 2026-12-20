@@ -1,11 +1,11 @@
 import { HttpClient } from '@angular/common/http';
 import { Service, inject, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
-import { ClockMasterPack, EnglishCurriculum, isClockMasterPack, isEnglishCurriculum, isQuestionPack, isShopkeeperPack, isSubjectHubsPack, QuestionPack, ShopkeeperPack, SubjectHubsPack } from './content.models';
+import { ClockMasterPack, EnglishCurriculum, isClockMasterPack, isEnglishCurriculum, isPatternTrainPack, isQuestionPack, isShopkeeperPack, isSubjectHubsPack, PatternTrainPack, QuestionPack, ShopkeeperPack, SubjectHubsPack } from './content.models';
 import { GRADES } from './progress.service';
 
-export type PackName = 'phase1-science' | 'phase1-math-templates' | 'english-curriculum' | 'subject-hubs' | 'phase2-shopkeeper' | 'phase2-clock-master';
-type ContentPack = QuestionPack | EnglishCurriculum | SubjectHubsPack | ShopkeeperPack | ClockMasterPack;
+export type PackName = 'phase1-science' | 'phase1-math-templates' | 'english-curriculum' | 'subject-hubs' | 'phase2-shopkeeper' | 'phase2-clock-master' | 'phase2-pattern-train';
+type ContentPack = QuestionPack | EnglishCurriculum | SubjectHubsPack | ShopkeeperPack | ClockMasterPack | PatternTrainPack;
 @Service()
 export class ContentService {
   private readonly http = inject(HttpClient);
@@ -20,6 +20,7 @@ export class ContentService {
   load(name: 'english-curriculum'): Promise<EnglishCurriculum>;
   load(name: 'phase2-shopkeeper'): Promise<ShopkeeperPack>;
   load(name: 'phase2-clock-master'): Promise<ClockMasterPack>;
+  load(name: 'phase2-pattern-train'): Promise<PatternTrainPack>;
   load(name: 'phase1-science' | 'phase1-math-templates'): Promise<QuestionPack>;
   load(name: PackName): Promise<ContentPack> {
     const cached = this.cache.get(name);
@@ -37,6 +38,8 @@ export class ContentService {
         if (!isShopkeeperPack(value)) throw new Error('Invalid content pack');
       } else if (name === 'phase2-clock-master') {
         if (!isClockMasterPack(value)) throw new Error('Invalid content pack');
+      } else if (name === 'phase2-pattern-train') {
+        if (!isPatternTrainPack(value)) throw new Error('Invalid content pack');
       } else if (!isQuestionPack(value) || value.id !== name || value.questions.some(question => name === 'phase1-science' ? question.type !== 'drag-sort' : question.type !== 'numeric-template') || hasMissingGrades(value)) throw new Error('Invalid content pack');
       this.cache.set(name, value); return value;
     }).catch((error: unknown) => {

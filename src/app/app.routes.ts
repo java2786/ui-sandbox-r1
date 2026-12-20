@@ -14,5 +14,6 @@ export const routes: Routes = [
   { path: 'science-lab', loadComponent: () => import('./features/science-lab/science-lab').then((m) => m.ScienceLab), title: 'Science Sorter' },
   { path: 'shopkeeper', loadComponent: () => import('./features/shopkeeper/shopkeeper').then(m => m.Shopkeeper), title: 'Shopkeeper Cash' },
   { path: 'clock-master', loadComponent: () => import('./features/clock-master/clock-master').then(m => m.ClockMaster), title: 'Clock & Time Master' },
+  { path: 'pattern-train', loadComponent: () => import('./features/pattern-train/pattern-train').then(m => m.PatternTrain), title: 'Pattern & Logic Train' },
   { path: '**', redirectTo: '' },
 ];

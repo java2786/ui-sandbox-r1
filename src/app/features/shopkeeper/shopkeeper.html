@@ -33,7 +33,7 @@
           <p>Tap each one to place it on the counter.</p>
           <div class="denominations" role="group" aria-label="Indian rupee coins and notes">
             @for (amount of denominations(); track amount) {
-              <button type="button" class="money" [class.note]="amount >= 10" [disabled]="feedback() === 'correct'" [attr.aria-label]="'Add ' + denominationName(amount) + ' to tray'" (click)="addMoney(amount)"><span aria-hidden="true">₹</span>{{ amount }}<small>{{ amount < 10 ? 'coin' : 'note' }}</small></button>
+              <button type="button" class="money" [class.note]="amount >= 10" [disabled]="feedback() === 'correct'" (click)="addMoney(amount)"><span aria-hidden="true">₹</span>{{ amount }}<small>{{ amount < 10 ? 'coin' : 'note' }}</small></button>
             }
           </div>
         </section>

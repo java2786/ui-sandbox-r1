@@ -1,4 +1,5 @@
 import { Grade, GRADES } from './progress.service';
+import { verifyCompletedPattern } from './pattern-rules';
 
 export type NumericTemplateId = 'count' | 'add' | 'subtract' | 'shopping' | 'cricket' | 'multiply' | 'division' | 'two-step' | 'unit-price' | 'double' | 'fraction' | 'time';
 const NUMERIC_IDS: readonly string[] = ['count', 'add', 'subtract', 'shopping', 'cricket', 'multiply', 'division', 'two-step', 'unit-price', 'double', 'fraction', 'time'];
@@ -168,4 +169,60 @@ export function isClockMasterPack(value: unknown): value is ClockMasterPack {
     });
   };
   return rounds.every(validRound) && distinct(rounds.map(round => (round as ClockGradeRound).grade)) && distinct(rounds.flatMap(round => (round as ClockGradeRound).challenges.map(challenge => challenge.id)));
+}
+
+export type PatternRule =
+  | { kind: 'repeat'; period: number }
+  | { kind: 'step'; step: number }
+  | { kind: 'parity'; startParity: 'odd' | 'even'; step: 2 | -2 }
+  | { kind: 'growing-step'; initialStep: number; stepGrowth: number }
+  | { kind: 'alternating-step'; steps: number[] }
+  | { kind: 'turn'; steps: number[] };
+export interface PatternChallenge {
+  id: string;
+  prompt: string;
+  hint: string;
+  explanation: string;
+  sequence: (string | null)[];
+  missingIndex: number;
+  choices: string[];
+  answer: string;
+  rule: PatternRule;
+}
+export interface PatternGradeRound { grade: Grade; title: string; challenges: PatternChallenge[]; }
+export interface PatternTrainPack { version: 1; id: 'phase2-pattern-train'; grades: PatternGradeRound[]; }
+
+const patternKindsByGrade: Readonly<Record<Grade, readonly PatternRule['kind'][]>> = {
+  LKG: ['repeat'], UKG: ['repeat'], 'Class 1': ['step'], 'Class 2': ['step', 'parity'],
+  'Class 3': ['growing-step'], 'Class 4': ['alternating-step'], 'Class 5': ['alternating-step', 'turn'],
+};
+function isPatternRule(value: unknown, grade: Grade): value is PatternRule {
+  if (!object(value) || !patternKindsByGrade[grade].includes(value['kind'] as PatternRule['kind'])) return false;
+  const integer = (item: unknown): item is number => typeof item === 'number' && Number.isSafeInteger(item);
+  if (value['kind'] === 'repeat') { const period = value['period']; return integer(period) && period > 0 && period <= 4; }
+  if (value['kind'] === 'step') { const step = value['step']; return integer(step) && step !== 0; }
+  if (value['kind'] === 'parity') return (value['startParity'] === 'odd' || value['startParity'] === 'even') && (value['step'] === 2 || value['step'] === -2);
+  if (value['kind'] === 'growing-step') { const initialStep = value['initialStep']; const stepGrowth = value['stepGrowth']; return integer(initialStep) && initialStep > 0 && integer(stepGrowth) && stepGrowth > 0; }
+  const steps = value['steps'];
+  return Array.isArray(steps) && steps.length >= 2 && steps.length <= 3 && steps.every(integer) && steps.every(step => step !== 0) && (value['kind'] !== 'turn' || steps.every(step => step > 0 && step % 45 === 0));
+}
+
+export function isPatternTrainPack(value: unknown): value is PatternTrainPack {
+  if (!object(value) || value['version'] !== 1 || value['id'] !== 'phase2-pattern-train' || !Array.isArray(value['grades']) || value['grades'].length !== GRADES.length) return false;
+  const rounds: unknown[] = value['grades'];
+  const validRound = (round: unknown): round is PatternGradeRound => {
+    if (!object(round) || !GRADES.includes(round['grade'] as Grade) || !text(round['title']) || !Array.isArray(round['challenges']) || round['challenges'].length < 5 || round['challenges'].length > 8) return false;
+    const grade = round['grade'] as Grade;
+    return round['challenges'].every((challenge: unknown): challenge is PatternChallenge => {
+      if (!object(challenge) || !text(challenge['id']) || !text(challenge['prompt']) || !text(challenge['hint']) || !text(challenge['explanation']) || !Array.isArray(challenge['sequence']) || challenge['sequence'].length < 4 || challenge['sequence'].length > 8 || !Number.isSafeInteger(challenge['missingIndex']) || !Array.isArray(challenge['choices']) || challenge['choices'].length < 2 || challenge['choices'].length > 4 || !strings(challenge['choices']) || !text(challenge['answer']) || !isPatternRule(challenge['rule'], grade)) return false;
+      const missingIndex = challenge['missingIndex'];
+      const sequence = challenge['sequence'];
+      if (typeof missingIndex !== 'number' || missingIndex < 0 || missingIndex >= sequence.length || sequence.filter((carriage: unknown) => carriage === null).length !== 1 || sequence[missingIndex] !== null || !sequence.every((carriage: unknown, index: number) => index === missingIndex ? carriage === null : text(carriage))) return false;
+      const choices = challenge['choices'] as string[];
+      const sequenceValues = challenge['sequence'] as (string | null)[];
+      const answer = challenge['answer'] as string;
+      return distinct(choices) && choices.includes(answer) && verifyCompletedPattern(sequenceValues, missingIndex, answer, challenge['rule'] as PatternRule);
+    });
+  };
+  return rounds.every(validRound) && distinct(rounds.map(round => (round as PatternGradeRound).grade)) && distinct(rounds.flatMap(round => (round as PatternGradeRound).challenges.map(challenge => challenge.id)));
 }

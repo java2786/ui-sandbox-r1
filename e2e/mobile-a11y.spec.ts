@@ -6,6 +6,7 @@ test.use({ viewport: { width: 375, height: 812 } });
 const readySelectors: Record<string, string> = {
   '/': '#games-title', '/math': '.heading h1', '/logic': '.heading h1', '/science': '.heading h1',
   '/math-quest': '.quest-card h2', '/sudoku': '.board[role="group"]', '/science-lab': '.item-card h3',
+  '/shopkeeper': '.challenge h3', '/clock-master': '.challenge h3', '/pattern-train': '.challenge h3',
 };
 
 for (const route of Object.keys(readySelectors)) {
