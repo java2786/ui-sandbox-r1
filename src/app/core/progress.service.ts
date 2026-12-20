@@ -1,10 +1,11 @@
 import { Service, computed, signal } from '@angular/core';
 import { formatOrdinal } from './format-ordinal';
+import { normalizeModuleMetrics } from './mastery';
 
 export const GRADES = ['LKG', 'UKG', 'Class 1', 'Class 2', 'Class 3', 'Class 4', 'Class 5'] as const;
 export type Grade = (typeof GRADES)[number];
 
-export const MODULE_KEYS = ['math-quest', 'science-lab', 'sudoku', 'english', 'shopkeeper', 'clock-master', 'pattern-train'] as const;
+export const MODULE_KEYS = ['math-quest', 'science-lab', 'sudoku', 'english', 'shopkeeper', 'clock-master', 'pattern-train', 'word-builder', 'fractions'] as const;
 export type ModuleKey = (typeof MODULE_KEYS)[number];
 export interface ModuleMetrics { attempts: number; completed: number; firstTry: number; secondTry: number; multiTry: number; revealedCompletions: number; answerReveals: number; starsEarned: number; }
 export interface ActivityLogEntry { gameKey: ModuleKey; grade: Grade; topic: string; attempts: number; answerRevealed: boolean; starsEarned: number; }
@@ -56,10 +57,7 @@ function readProgress(): Progress {
     if (data['modules'] && typeof data['modules'] === 'object' && !Array.isArray(data['modules'])) {
       const stored = data['modules'] as Record<string, unknown>;
       for (const key of MODULE_KEYS) {
-        const entry = stored[key];
-        if (!entry || typeof entry !== 'object' || Array.isArray(entry)) continue;
-        const raw = entry as Record<string, unknown>;
-        for (const field of Object.keys(modules[key]) as (keyof ModuleMetrics)[]) modules[key][field] = isCount(raw[field]) ? raw[field] : 0;
+        modules[key] = normalizeModuleMetrics(stored[key]);
       }
     }
     const activityLog = Array.isArray(data['activityLog']) ? data['activityLog'].filter((entry): entry is ActivityLogEntry => {

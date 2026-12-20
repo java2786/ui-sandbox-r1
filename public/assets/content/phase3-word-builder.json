@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "id": "phase3-word-builder",
+  "grades": [
+    {
+      "grade": "LKG",
+      "title": "Picture Letter Train",
+      "challenges": [
+        { "id": "lkg-apple-a", "kind": "picture-letter", "prompt": "Tap the first letter for this picture.", "hint": "Say the picture name slowly and listen to its first sound.", "explanation": "Apple begins with the letter A.", "picture": { "name": "apple", "icon": "🍎" }, "tiles": ["A", "B", "M"], "answer": ["A"], "separator": "" },
+        { "id": "lkg-ball-b", "kind": "picture-letter", "prompt": "Which letter starts this picture name?", "hint": "Listen for the sound at the beginning of the picture name.", "explanation": "Ball begins with the letter B.", "picture": { "name": "ball", "icon": "🏀" }, "tiles": ["D", "B", "P"], "answer": ["B"], "separator": "" },
+        { "id": "lkg-cat-c", "kind": "picture-letter", "prompt": "Tap the first letter for this picture.", "hint": "Stretch the first sound in the picture name.", "explanation": "Cat begins with the letter C.", "picture": { "name": "cat", "icon": "🐱" }, "tiles": ["C", "K", "T"], "answer": ["C"], "separator": "" },
+        { "id": "lkg-dog-d", "kind": "picture-letter", "prompt": "Which letter starts this picture name?", "hint": "Listen to the first sound you make when naming the picture.", "explanation": "Dog begins with the letter D.", "picture": { "name": "dog", "icon": "🐶" }, "tiles": ["G", "D", "O"], "answer": ["D"], "separator": "" },
+        { "id": "lkg-mango-m", "kind": "picture-letter", "prompt": "Tap the first letter for this fruit.", "hint": "Say the fruit name and notice the sound at the start.", "explanation": "Mango begins with the letter M.", "picture": { "name": "mango", "icon": "🥭" }, "tiles": ["N", "M", "W"], "answer": ["M"], "separator": "" }
+      ]
+    },
+    {
+      "grade": "UKG",
+      "title": "CVC Word Workshop",
+      "challenges": [
+        { "id": "ukg-cat", "kind": "word-build", "prompt": "Build the word for a pet that says meow.", "hint": "Listen for the first sound, short middle vowel, and final sound.", "explanation": "C-a-t spells cat, a word with consonant-vowel-consonant sounds.", "tiles": ["c", "a", "t", "m"], "answer": ["c", "a", "t"], "separator": "" },
+        { "id": "ukg-sun", "kind": "word-build", "prompt": "Build the bright star we see in the daytime.", "hint": "The middle sound is a short u.", "explanation": "S-u-n spells sun.", "tiles": ["s", "u", "n", "p"], "answer": ["s", "u", "n"], "separator": "" },
+        { "id": "ukg-map", "kind": "word-build", "prompt": "Build the word for a picture that shows places.", "hint": "Find the three sounds: m, short a, and p.", "explanation": "M-a-p spells map.", "tiles": ["m", "a", "p", "t"], "answer": ["m", "a", "p"], "separator": "" },
+        { "id": "ukg-bed", "kind": "word-build", "prompt": "Build the word for a place to sleep.", "hint": "The middle vowel is a short e.", "explanation": "B-e-d spells bed.", "tiles": ["b", "e", "d", "g"], "answer": ["b", "e", "d"], "separator": "" },
+        { "id": "ukg-pin", "kind": "word-build", "prompt": "Build the word for a small sharp fastener.", "hint": "Listen for p, short i, then n.", "explanation": "P-i-n spells pin.", "tiles": ["p", "i", "n", "r"], "answer": ["p", "i", "n"], "separator": "" }
+      ]
+    },
+    {
+      "grade": "Class 1",
+      "title": "Blends and Opposites",
+      "challenges": [
+        { "id": "class1-ship-blend", "kind": "word-build", "prompt": "Build the word for a boat that travels on water.", "hint": "Its first sound blends s and h together.", "explanation": "The letters s and h blend to begin the word ship.", "tiles": ["s", "h", "i", "p", "t"], "answer": ["s", "h", "i", "p"], "separator": "" },
+        { "id": "class1-frog-blend", "kind": "word-build", "prompt": "Build the hopping animal's name.", "hint": "Listen for the two-letter blend at the beginning.", "explanation": "F and r blend together in the word frog.", "tiles": ["f", "r", "o", "g", "l"], "answer": ["f", "r", "o", "g"], "separator": "" },
+        { "id": "class1-stop-blend", "kind": "word-build", "prompt": "Build the word that means do not go on.", "hint": "The first sound blends s and t.", "explanation": "S and t blend at the start of stop.", "tiles": ["s", "t", "o", "p", "m"], "answer": ["s", "t", "o", "p"], "separator": "" },
+        { "id": "class1-hot-opposite", "kind": "word-build", "prompt": "Build the opposite of cold.", "hint": "Think of a warm cup of chai.", "explanation": "Hot is the opposite of cold.", "tiles": ["h", "o", "t", "c"], "answer": ["h", "o", "t"], "separator": "" },
+        { "id": "class1-up-opposite", "kind": "word-build", "prompt": "Build the opposite of down.", "hint": "Look toward the sky to picture this direction.", "explanation": "Up is the opposite of down.", "tiles": ["u", "p", "d"], "answer": ["u", "p"], "separator": "" }
+      ]
+    },
+    {
+      "grade": "Class 2",
+      "title": "Plurals and Synonyms",
+      "challenges": [
+        { "id": "class2-cats-plural", "kind": "word-build", "prompt": "Make the plural of cat by adding the right tile.", "hint": "More than one cat usually needs an s at the end.", "explanation": "Adding s to cat makes cats.", "tiles": ["c", "a", "t", "s", "e"], "answer": ["c", "a", "t", "s"], "separator": "" },
+        { "id": "class2-dogs-plural", "kind": "word-build", "prompt": "Build the plural of dog.", "hint": "Keep the word and add the usual plural ending.", "explanation": "Adding s to dog makes dogs.", "tiles": ["d", "o", "g", "s", "b"], "answer": ["d", "o", "g", "s"], "separator": "" },
+        { "id": "class2-large-synonym", "kind": "word-build", "prompt": "Build a synonym for big.", "hint": "Choose a word that can describe a large elephant.", "explanation": "Large is a synonym for big.", "tiles": ["l", "a", "r", "g", "e", "t"], "answer": ["l", "a", "r", "g", "e"], "separator": "" },
+        { "id": "class2-quick-synonym", "kind": "word-build", "prompt": "Build a synonym for fast.", "hint": "Choose a word that describes a speedy runner.", "explanation": "Quick is a synonym for fast.", "tiles": ["q", "u", "i", "c", "k", "s"], "answer": ["q", "u", "i", "c", "k"], "separator": "" },
+        { "id": "class2-happy-synonym", "kind": "word-build", "prompt": "Build a synonym for glad.", "hint": "Think of the feeling after a fun game with friends.", "explanation": "Happy is a synonym for glad.", "tiles": ["h", "a", "p", "p", "y", "g"], "answer": ["h", "a", "p", "p", "y"], "separator": "" }
+      ]
+    },
+    {
+      "grade": "Class 3",
+      "title": "Parts of Speech Sentence Builder",
+      "challenges": [
+        { "id": "class3-noun-verb", "kind": "word-order", "prompt": "Put the noun first, then the action word.", "hint": "A person or animal can come before an action.", "explanation": "The child is the noun and reads is the verb.", "tiles": ["reads", "The", "child", "."], "answer": ["The", "child", "reads", "."], "separator": " " },
+        { "id": "class3-adjective-noun", "kind": "word-order", "prompt": "Build a sentence with a describing word before its noun.", "hint": "An adjective tells us more about a noun.", "explanation": "Green describes the noun parrot.", "tiles": ["green", "A", "parrot", "sings", "."], "answer": ["A", "green", "parrot", "sings", "."], "separator": " " },
+        { "id": "class3-verb-sentence", "kind": "word-order", "prompt": "Put these words in a sentence: the girl / jumps.", "hint": "Start with the person, then add the action.", "explanation": "Girl is the noun and jumps is the verb.", "tiles": ["jumps", "The", "girl", "."], "answer": ["The", "girl", "jumps", "."], "separator": " " },
+        { "id": "class3-noun-adjective", "kind": "word-order", "prompt": "Build a sentence with a noun and a describing word.", "hint": "Put the describing word next to the thing it describes.", "explanation": "Sweet describes the noun mango.", "tiles": ["mango", "The", "sweet", "ripened", "."], "answer": ["The", "sweet", "mango", "ripened", "."], "separator": " " },
+        { "id": "class3-noun-verb-2", "kind": "word-order", "prompt": "Build a sentence about an animal and its action.", "hint": "Name the animal first, then show what it does.", "explanation": "Bird is the noun and flies is the verb.", "tiles": ["flies", "A", "bird", "high", "."], "answer": ["A", "bird", "flies", "high", "."], "separator": " " }
+      ]
+    },
+    {
+      "grade": "Class 4",
+      "title": "Jumbled Sentences and Idioms",
+      "challenges": [
+        { "id": "class4-piece-cake", "kind": "word-order", "prompt": "Build the idiom that means something is very easy.", "hint": "This saying compares an easy task with a sweet treat.", "explanation": "A piece of cake is an idiom for something very easy.", "tiles": ["cake", "A", "piece", "of", "sweet"], "answer": ["A", "piece", "of", "cake"], "separator": " " },
+        { "id": "class4-raining-cats", "kind": "word-order", "prompt": "Build the idiom for very heavy rain.", "hint": "The saying names two kinds of pets falling from the sky.", "explanation": "Raining cats and dogs means raining very heavily.", "tiles": ["dogs", "Raining", "and", "cats", "outside"], "answer": ["Raining", "cats", "and", "dogs"], "separator": " " },
+        { "id": "class4-sun-rises", "kind": "word-order", "prompt": "Put the jumbled words into a sentence.", "hint": "Start with what rises, then say where it rises.", "explanation": "The sentence places the sun before its action and location.", "tiles": ["east", "The", "rises", "sun", "."], "answer": ["The", "sun", "rises", "east", "."], "separator": " " },
+        { "id": "class4-early-bird", "kind": "word-order", "prompt": "Build the saying about starting early.", "hint": "A bird that gets up early is said to catch something.", "explanation": "The early bird catches the worm is a saying about acting early.", "tiles": ["worm", "The", "bird", "early", "catches", "."], "answer": ["The", "early", "bird", "catches", "worm", "."], "separator": " " },
+        { "id": "class4-we-read", "kind": "word-order", "prompt": "Put these words in a clear sentence.", "hint": "Begin with who is doing the action.", "explanation": "The subject we comes before the verb read.", "tiles": ["books", "We", "read", "together", "."], "answer": ["We", "read", "books", "together", "."], "separator": " " }
+      ]
+    },
+    {
+      "grade": "Class 5",
+      "title": "Idioms and Sentence Workshop",
+      "challenges": [
+        { "id": "class5-break-ice", "kind": "word-order", "prompt": "Build the idiom that means helping people feel comfortable.", "hint": "The phrase uses an action and something cold and solid.", "explanation": "Break the ice means to help a conversation feel comfortable.", "tiles": ["ice", "the", "Break", "conversation", "."], "answer": ["Break", "the", "ice"], "separator": " " },
+        { "id": "class5-on-cloud-nine", "kind": "word-order", "prompt": "Build the idiom that means feeling very happy.", "hint": "The phrase imagines being high above the ground.", "explanation": "On cloud nine means feeling very happy.", "tiles": ["nine", "On", "cloud", "nine", "happy"], "answer": ["On", "cloud", "nine"], "separator": " " },
+        { "id": "class5-jumbled-library", "kind": "word-order", "prompt": "Put the jumbled words into a sentence.", "hint": "Start with the children, then tell what they did after school.", "explanation": "The subject comes before the action and time phrase.", "tiles": ["library", "The", "visited", "children", "the", "after", "school", "."], "answer": ["The", "children", "visited", "the", "library", "after", "school", "."], "separator": " " },
+        { "id": "class5-jumbled-cricket", "kind": "word-order", "prompt": "Build a sentence about a cricket match.", "hint": "Name the team first, then place the action and its object.", "explanation": "The team is the subject, scored is the verb, and runs is the object.", "tiles": ["runs", "Our", "scored", "team", "many", "."], "answer": ["Our", "team", "scored", "many", "runs", "."], "separator": " " },
+        { "id": "class5-call-day", "kind": "word-order", "prompt": "Build the idiom that means stop working for today.", "hint": "This phrase uses a tool that can put out a candle.", "explanation": "Call it a day means finish working for now.", "tiles": ["day", "a", "Call", "it", "work", "."], "answer": ["Call", "it", "a", "day"], "separator": " " }
+      ]
+    }
+  ]
+}

@@ -121,4 +121,16 @@ describe('per-subject metrics', () => {
     restored.resetProgress();
     expect(new ProgressService().activityLog()).toEqual([]);
   });
+  it('records Word Builder attempts, reveal, reward, grade and topic for Parents', () => {
+    const progress = new ProgressService();
+    progress.selectGrade('Class 2');
+    progress.recordAttempt('word-builder');
+    progress.recordAnswerReveal('word-builder');
+    expect(progress.awardForAttempts(10, 1, { gameKey: 'word-builder', grade: 'Class 2', topic: 'class2-large-synonym', answerRevealed: true })).toBe(0);
+    const restored = new ProgressService();
+    expect(restored.moduleMetrics()['word-builder']).toMatchObject({ attempts: 1, completed: 1, revealedCompletions: 1, answerReveals: 1, starsEarned: 0 });
+    expect(restored.activityLog()).toContainEqual({ gameKey: 'word-builder', grade: 'Class 2', topic: 'class2-large-synonym', attempts: 1, answerRevealed: true, starsEarned: 0 });
+    restored.resetProgress();
+    expect(new ProgressService().moduleMetrics()['word-builder'].completed).toBe(0);
+  });
 });

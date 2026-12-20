@@ -67,6 +67,106 @@ export function isEnglishCurriculum(value: unknown): value is EnglishCurriculum 
   return distinct(bands.map(band => (band as EnglishGradeBand).grade));
 }
 
+export type WordBuilderKind = 'picture-letter' | 'word-build' | 'word-order';
+export interface WordBuilderChallenge {
+  id: string;
+  kind: WordBuilderKind;
+  prompt: string;
+  hint: string;
+  explanation: string;
+  tiles: string[];
+  answer: string[];
+  separator: '' | ' ';
+  picture?: { name: string; icon: string };
+}
+export interface WordBuilderGradeRound { grade: Grade; title: string; challenges: WordBuilderChallenge[]; }
+export interface WordBuilderPack { version: 1; id: 'phase3-word-builder'; grades: WordBuilderGradeRound[]; }
+
+const wordBuilderKinds: Readonly<Record<Grade, readonly WordBuilderKind[]>> = {
+  LKG: ['picture-letter'], UKG: ['word-build'], 'Class 1': ['word-build'], 'Class 2': ['word-build'],
+  'Class 3': ['word-build', 'word-order'], 'Class 4': ['word-order'], 'Class 5': ['word-order'],
+};
+function isWordBuilderChallenge(value: unknown, grade: Grade): value is WordBuilderChallenge {
+  if (!object(value) || !text(value['id']) || !wordBuilderKinds[grade].includes(value['kind'] as WordBuilderKind) || !text(value['prompt']) || !text(value['hint']) || !text(value['explanation']) || !strings(value['tiles']) || !strings(value['answer']) || (value['separator'] !== '' && value['separator'] !== ' ')) return false;
+  const kind = value['kind'] as WordBuilderKind;
+  if (kind === 'picture-letter') {
+    const picture = value['picture'];
+    if (!object(picture) || !text(picture['name']) || !text(picture['icon']) || value['separator'] !== '' || value['answer'].length !== 1 || !/^[A-Za-z]$/.test(value['answer'][0])) return false;
+  } else if (value['picture'] !== undefined || (kind === 'word-build' && value['separator'] !== '') || (kind === 'word-order' && value['separator'] !== ' ')) return false;
+  const unused = [...value['tiles'] as string[]];
+  return (value['answer'] as string[]).every(tile => { const found = unused.indexOf(tile); if (found < 0) return false; unused.splice(found, 1); return true; });
+}
+export function isWordBuilderPack(value: unknown): value is WordBuilderPack {
+  if (!object(value) || value['version'] !== 1 || value['id'] !== 'phase3-word-builder' || !Array.isArray(value['grades']) || value['grades'].length !== GRADES.length) return false;
+  const rounds: unknown[] = value['grades'];
+  const validRound = (round: unknown): round is WordBuilderGradeRound => {
+    if (!object(round) || !GRADES.includes(round['grade'] as Grade) || !text(round['title']) || !Array.isArray(round['challenges']) || round['challenges'].length < 5 || round['challenges'].length > 8) return false;
+    const grade = round['grade'] as Grade;
+    return round['challenges'].every((challenge: unknown) => isWordBuilderChallenge(challenge, grade));
+  };
+  return rounds.every(validRound) && distinct(rounds.map(round => (round as WordBuilderGradeRound).grade)) && distinct(rounds.flatMap(round => (round as WordBuilderGradeRound).challenges.map(challenge => challenge.id)));
+}
+
+export type FractionVisualTheme = 'roti' | 'pizza' | 'grid' | 'group' | 'park-area' | 'building-floors' | 'student-groups';
+export type FractionChallengeMode = 'shade' | 'compare' | 'add' | 'equivalent';
+export interface FractionAmount { numerator: number; denominator: number; }
+export interface FractionVisual { role: 'target' | 'left' | 'right' | 'reference'; numerator: number; denominator: number; interactive: boolean; }
+export interface FractionChallenge {
+  id: string;
+  mode: FractionChallengeMode;
+  visualTheme: FractionVisualTheme;
+  prompt: string;
+  hint: string;
+  explanation: string;
+  visuals: FractionVisual[];
+  answer: number | 'left' | 'right' | 'equal';
+}
+export interface FractionGradeRound { grade: Grade; title: string; challenges: FractionChallenge[]; }
+export interface FractionsPack { version: 1; id: 'phase3-fractions'; grades: FractionGradeRound[]; }
+
+const themes: readonly FractionVisualTheme[] = ['roti', 'pizza', 'grid', 'group', 'park-area', 'building-floors', 'student-groups'];
+const fractionModesByGrade: Readonly<Record<Grade, readonly FractionChallengeMode[]>> = {
+  LKG: ['shade'], UKG: ['shade'], 'Class 1': ['shade'], 'Class 2': ['shade'],
+  'Class 3': ['compare'], 'Class 4': ['add'], 'Class 5': ['equivalent'],
+};
+const fractionNumber = (value: unknown): value is number => typeof value === 'number' && Number.isSafeInteger(value);
+function validVisual(value: unknown): value is FractionVisual {
+  return object(value) && ['target', 'left', 'right', 'reference'].includes(String(value['role']))
+    && fractionNumber(value['numerator']) && fractionNumber(value['denominator'])
+    && value['denominator'] > 0 && value['denominator'] <= 12 && value['numerator'] >= 0
+    && value['numerator'] <= value['denominator'] && typeof value['interactive'] === 'boolean';
+}
+function isFractionChallenge(value: unknown, grade: Grade): value is FractionChallenge {
+  if (!object(value) || !text(value['id']) || !fractionModesByGrade[grade].includes(value['mode'] as FractionChallengeMode)
+    || !themes.includes(value['visualTheme'] as FractionVisualTheme) || !text(value['prompt']) || !text(value['hint']) || !text(value['explanation'])
+    || !Array.isArray(value['visuals']) || !value['visuals'].every(validVisual)) return false;
+  const mode = value['mode'] as FractionChallengeMode;
+  const visuals = value['visuals'] as FractionVisual[];
+  const target = visuals.find(visual => visual.role === 'target');
+  if (mode === 'shade') return visuals.length === 1 && target?.interactive === true && target.numerator === 0 && fractionNumber(value['answer']) && value['answer'] > 0 && value['answer'] <= target.denominator;
+  if (mode === 'add') return visuals.length === 1 && target?.interactive === true && target.numerator > 0 && fractionNumber(value['answer']) && value['answer'] > 0 && target.numerator + value['answer'] <= target.denominator;
+  if (mode === 'equivalent') {
+    const reference = visuals.find(visual => visual.role === 'reference');
+    return visuals.length === 2 && reference?.interactive === false && target?.interactive === true && target.numerator === 0
+      && fractionNumber(value['answer']) && value['answer'] > 0 && value['answer'] <= target.denominator
+      && reference.numerator * target.denominator === value['answer'] * reference.denominator;
+  }
+  const left = visuals.find(visual => visual.role === 'left'); const right = visuals.find(visual => visual.role === 'right');
+  if (visuals.length !== 2 || left?.interactive !== false || right?.interactive !== false || typeof value['answer'] !== 'string') return false;
+  const comparison = left.numerator * right.denominator - right.numerator * left.denominator;
+  return comparison === 0 ? value['answer'] === 'equal' : comparison > 0 ? value['answer'] === 'left' : value['answer'] === 'right';
+}
+export function isFractionsPack(value: unknown): value is FractionsPack {
+  if (!object(value) || value['version'] !== 1 || value['id'] !== 'phase3-fractions' || !Array.isArray(value['grades']) || value['grades'].length !== GRADES.length) return false;
+  const rounds: unknown[] = value['grades'];
+  const validRound = (round: unknown): round is FractionGradeRound => {
+    if (!object(round) || !GRADES.includes(round['grade'] as Grade) || !text(round['title']) || !Array.isArray(round['challenges']) || round['challenges'].length < 5 || round['challenges'].length > 8) return false;
+    const grade = round['grade'] as Grade;
+    return round['challenges'].every((challenge: unknown) => isFractionChallenge(challenge, grade));
+  };
+  return rounds.every(validRound) && distinct(rounds.map(round => (round as FractionGradeRound).grade)) && distinct(rounds.flatMap(round => (round as FractionGradeRound).challenges.map(challenge => challenge.id)));
+}
+
 export type SubjectId = 'english' | 'math' | 'logic' | 'science';
 export interface SubjectTopic { id: string; label: string; description: string; }
 export interface SubjectBand { grade: Grade; badge: string; title: string; includes: string[]; topics: SubjectTopic[]; }

@@ -1,0 +1,43 @@
+:host { display: block; color: var(--ink-primary); }
+main { max-width: 900px; margin: auto; padding: 1.25rem 1rem 4rem; }
+.back { display: inline-flex; min-height: 44px; align-items: center; color: var(--accent-primary); font-weight: 750; }
+.heading { margin: 1rem 0 1.25rem; }
+.eyebrow { margin: .2rem 0; color: var(--accent-primary); font-size: .72rem; font-weight: 900; letter-spacing: .1em; }
+h1 { margin: .35rem 0; font-size: clamp(2rem, 7vw, 3.2rem); letter-spacing: -.04em; }
+h2 { margin: .25rem 0; font-size: clamp(1.35rem, 4vw, 1.8rem); }
+h3, h4 { margin: .4rem 0; }
+p { line-height: 1.5; }
+.game-card { padding: clamp(1rem, 4vw, 1.6rem); border: 1px solid var(--border-default); border-radius: var(--radius-card); background: var(--surface-default); box-shadow: 0 12px 34px #37295010; }
+.round-heading { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); flex-wrap: wrap; }
+.counter { color: var(--accent-primary); font-size: .75rem; font-weight: 900; letter-spacing: .07em; }
+.challenge { margin: 1rem 0; padding: 1rem; border-radius: var(--radius-soft); background: var(--surface-muted, #f2f7ff); }
+.challenge h3 { margin: .65rem 0; font-size: 1.15rem; }
+.visuals { display: flex; justify-content: center; align-items: flex-start; flex-wrap: wrap; gap: 1rem; }
+.visual-panel { width: min(100%, 270px); text-align: center; }
+.fraction-shape { display: block; width: min(100%, 230px); aspect-ratio: 1; margin: .3rem auto; overflow: visible; }
+.fraction-shape path { fill: #fff8e7; stroke: #65556f; stroke-width: 2.5; vector-effect: non-scaling-stroke; transition: fill .15s ease, transform .15s ease; transform-origin: center; }
+.fraction-shape path.shaded { fill: #eea84b; }
+.theme-roti .fraction-shape path.shaded { fill: #e7a34b; }
+.theme-pizza .fraction-shape path.shaded { fill: #e47755; }
+.theme-grid .fraction-shape path.shaded, .theme-park-area .fraction-shape path.shaded, .theme-building-floors .fraction-shape path.shaded { fill: #78ad8c; }
+.theme-group .fraction-shape path.shaded, .theme-student-groups .fraction-shape path.shaded { fill: #8e79bd; }
+.fraction-shape path.tap-slice { cursor: pointer; }
+.fraction-shape path.tap-slice:hover { transform: scale(.97); }
+.fraction-shape path.tap-slice:focus-visible { outline: none; stroke: var(--focus-ring-color); stroke-width: 5; }
+.comparison { display: flex; justify-content: center; flex-wrap: wrap; gap: .6rem; margin: .8rem 0; }
+.comparison button, .primary { min-height: 48px; padding: .7rem 1rem; border: 1px solid var(--border-default); border-radius: var(--radius-control); color: var(--ink-primary); background: var(--surface-default); font: inherit; font-weight: 750; cursor: pointer; touch-action: manipulation; }
+.comparison button.chosen { border-color: var(--accent-primary); background: #eee8f8; }
+.primary { border: 0; color: var(--surface-default); background: var(--accent-primary); }
+.primary:disabled { opacity: .55; cursor: default; }
+.check { width: 100%; }
+.selection { text-align: center; font-weight: 750; }
+.notice { min-height: 1.5rem; color: #69402f; }
+app-retry-feedback { display: block; margin-top: 1rem; }
+.earned { font-weight: 800; }
+.completion { padding: 2rem 1rem; text-align: center; }
+.completion > span { font-size: 3rem; }
+.error { padding: 1rem; border-radius: var(--radius-soft); background: #fff3f0; }
+.status { min-height: 1.5rem; padding: .25rem 0; }
+button:focus-visible, a:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); }
+@media (prefers-reduced-motion: reduce) { .fraction-shape path { transition: none; } }
+@media (max-width: 460px) { main { padding-inline: .75rem; }.game-card { padding: .8rem; }.comparison button { flex: 1 1 100%; } }

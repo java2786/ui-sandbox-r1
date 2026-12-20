@@ -1,0 +1,53 @@
+<main>
+  <a class="back" routerLink="/english">← Back to English</a>
+  <header class="heading">
+    <p class="eyebrow">WORDS &amp; SPELLING · {{ progress.selectedGrade() }}</p>
+    <h1>Word Builder <span aria-hidden="true">🧩</span></h1>
+    <p>Tap the tiles to spell words and put sentences in order.</p>
+    <app-read-aloud [text]="challenge()?.prompt ?? 'Welcome to Word Builder.'" />
+  </header>
+
+  @if (content.loading().has('phase3-word-builder')) {
+    <p class="status" role="status">Setting up your word workshop…</p>
+  } @else if (content.errors()['phase3-word-builder']) {
+    <div class="error" role="alert"><p>We couldn’t load this word round. Please try again.</p><button class="primary" type="button" (click)="load()">Try again</button></div>
+  } @else if (round(); as currentRound) {
+    <section class="builder-card" aria-labelledby="round-title">
+      <div class="round-heading"><div><p class="eyebrow">YOUR WORD ROUND</p><h2 id="round-title">{{ currentRound.title }}</h2></div><p class="counter">@if (finished()) { ROUND COMPLETE } @else { CHALLENGE {{ index() + 1 }} OF {{ currentRound.challenges.length }} }</p></div>
+      @if (finished()) {
+        <div class="completion" role="status"><span aria-hidden="true">🎉</span><h3>Word round complete!</h3><p>You earned <strong>+{{ earnedStars() }} stars</strong> while building words.</p><button class="primary" type="button" (click)="beginRound()">Play this round again</button></div>
+      } @else if (challenge(); as task) {
+        <article class="challenge" aria-live="polite">
+          <p class="counter">{{ task.kind === 'picture-letter' ? 'PICTURE LETTER' : task.kind === 'word-order' ? 'WORD ORDER' : 'SPELLING TILES' }}</p>
+          <h3>{{ task.prompt }}</h3>
+          @if (task.picture; as picture) {
+            <div class="picture" [attr.aria-label]="pictureDescription(task)"><span class="picture-icon" aria-hidden="true">{{ picture.icon }}</span><span>{{ picture.name }}</span></div>
+          }
+        </article>
+
+        <section class="answer-area" aria-labelledby="answer-title">
+          <h3 id="answer-title">Your answer</h3>
+          <p class="answer" aria-live="polite" aria-atomic="true">{{ builtText() || 'Tap tiles below to build your answer' }}</p>
+          <div class="answer-actions"><button type="button" [disabled]="!selectedTiles().length || feedback() === 'correct'" (click)="undoTile()">Undo last tile</button><button type="button" [disabled]="!selectedTiles().length || feedback() === 'correct'" (click)="clearTiles()">Clear answer</button></div>
+        </section>
+
+        <section class="tile-area" aria-labelledby="tile-title">
+          <h3 id="tile-title">Choose tiles in order</h3>
+          <div class="tiles" role="group" aria-label="Available word tiles">
+            @for (option of tileOptions(); track option.index; let tilePosition = $index) {
+              <button class="tile" type="button" [disabled]="selectedTiles().includes(option.index) || feedback() === 'correct'" [attr.aria-label]="'Add tile ' + option.label + ', option ' + (tilePosition + 1)" (click)="addTile(option.index)">{{ option.label }}</button>
+            }
+          </div>
+        </section>
+
+        <p class="notice" role="status">{{ notice() }}</p>
+        <button class="primary check" type="button" [disabled]="feedback() === 'correct'" (click)="checkAnswer()">Check answer</button>
+        <app-retry-feedback [mode]="feedback()" [attemptId]="attemptId()" [resetKey]="feedbackKey()" [nudge]="task.hint" solutionTitle="Why?" [solutionText]="solutionText()" [successMessage]="'Wonderful work! ' + lastReward()" (answerShown)="revealAnswer()">
+          <div correct-content><p><strong>Why?</strong> {{ task.explanation }}</p><p class="earned">{{ lastReward() }}</p><button class="primary" type="button" (click)="nextChallenge()">{{ index() === currentRound.challenges.length - 1 ? 'Finish round' : 'Next challenge →' }}</button></div>
+        </app-retry-feedback>
+      }
+    </section>
+  } @else {
+    <p class="status" role="status">No word round is available for this class yet.</p>
+  }
+</main>

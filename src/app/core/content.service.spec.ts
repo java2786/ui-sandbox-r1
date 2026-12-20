@@ -8,6 +8,8 @@ import math from '../../../public/assets/content/phase1-math-templates.json';
 import shopkeeper from '../../../public/assets/content/phase2-shopkeeper.json';
 import clock from '../../../public/assets/content/phase2-clock-master.json';
 import patternTrain from '../../../public/assets/content/phase2-pattern-train.json';
+import wordBuilder from '../../../public/assets/content/phase3-word-builder.json';
+import fractions from '../../../public/assets/content/phase3-fractions.json';
 import { ContentService } from './content.service';
 
 describe('ContentService', () => {
@@ -172,5 +174,51 @@ describe('Pattern Train content loading', () => {
     const retry = service.load('phase2-pattern-train');
     http.expectOne('assets/content/phase2-pattern-train.json').flush(patternTrain);
     await expect(retry).resolves.toEqual(patternTrain); http.verify();
+  });
+});
+
+describe('Word Builder content loading', () => {
+  it('validates and caches all grade rounds from the Phase 3 pack', async () => {
+    TestBed.configureTestingModule({ providers: [provideHttpClient(), provideHttpClientTesting()] });
+    const service = TestBed.inject(ContentService); const http = TestBed.inject(HttpTestingController);
+    const request = service.load('phase3-word-builder');
+    http.expectOne('assets/content/phase3-word-builder.json').flush(wordBuilder);
+    expect((await request).grades).toHaveLength(7);
+    expect(await service.load('phase3-word-builder')).toEqual(wordBuilder);
+    http.expectNone('assets/content/phase3-word-builder.json'); http.verify();
+  });
+
+  it('rejects malformed tiles and permits a retry', async () => {
+    TestBed.configureTestingModule({ providers: [provideHttpClient(), provideHttpClientTesting()] });
+    const service = TestBed.inject(ContentService); const http = TestBed.inject(HttpTestingController);
+    const malformed = structuredClone(wordBuilder);
+    malformed.grades[1].challenges[0].answer = ['x', 'y', 'z'];
+    const invalid = service.load('phase3-word-builder');
+    http.expectOne('assets/content/phase3-word-builder.json').flush(malformed);
+    await expect(invalid).rejects.toThrow('Invalid content pack');
+    expect(service.errors()['phase3-word-builder']).toBeTruthy();
+    const retry = service.load('phase3-word-builder');
+    http.expectOne('assets/content/phase3-word-builder.json').flush(wordBuilder);
+    await expect(retry).resolves.toEqual(wordBuilder); http.verify();
+  });
+});
+
+describe('Fractions content loading', () => {
+  it('validates and caches all grade rounds from the Phase 3 pack', async () => {
+    TestBed.configureTestingModule({ providers: [provideHttpClient(), provideHttpClientTesting()] });
+    const service = TestBed.inject(ContentService); const http = TestBed.inject(HttpTestingController);
+    const request = service.load('phase3-fractions'); http.expectOne('assets/content/phase3-fractions.json').flush(fractions);
+    expect((await request).grades).toHaveLength(7); expect(await service.load('phase3-fractions')).toEqual(fractions);
+    http.expectNone('assets/content/phase3-fractions.json'); http.verify();
+  });
+
+  it('rejects malformed fractions and allows a clean retry', async () => {
+    TestBed.configureTestingModule({ providers: [provideHttpClient(), provideHttpClientTesting()] });
+    const service = TestBed.inject(ContentService); const http = TestBed.inject(HttpTestingController);
+    const invalid = structuredClone(fractions); invalid.grades[0].challenges[0].visuals[0].denominator = 0;
+    const request = service.load('phase3-fractions'); http.expectOne('assets/content/phase3-fractions.json').flush(invalid);
+    await expect(request).rejects.toThrow('Invalid content pack'); expect(service.errors()['phase3-fractions']).toBeTruthy();
+    const retry = service.load('phase3-fractions'); http.expectOne('assets/content/phase3-fractions.json').flush(fractions);
+    await expect(retry).resolves.toEqual(fractions); http.verify();
   });
 });

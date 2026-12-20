@@ -13,14 +13,12 @@
     <div class="section-heading"><div><p class="eyebrow">READY, SET, EXPLORE!</p><h2 id="games-title">Choose an adventure</h2><p>Little challenges, big discoveries.</p></div><span class="class-label">For {{ progress.selectedGrade() }} ✨</span></div>
     <div class="game-grid">
       @for (game of games; track game.path) {
-        <a class="game-card" [class]="game.color" [routerLink]="game.path" [queryParams]="game.path === '/shopkeeper' || game.path === '/clock-master' || game.path === '/pattern-train' ? { grade: progress.selectedGrade() } : undefined">
+        <a class="game-card" [class]="game.color" [routerLink]="game.path" [queryParams]="game.path === '/shopkeeper' || game.path === '/clock-master' || game.path === '/pattern-train' || game.path === '/word-builder' || game.path === '/fractions' ? { grade: progress.selectedGrade() } : undefined">
           <span class="game-icon" aria-hidden="true">{{ game.icon }}</span><span class="subject">{{ game.subject }}</span><h3>{{ game.title }}</h3><p>{{ game.description }}</p><span class="card-action">Explore adventure <span aria-hidden="true">→</span></span>
         </a>
       }
     </div>
-  </section>
-  <section class="preview-section" aria-labelledby="preview-title"><div class="section-heading"><div><p class="eyebrow">MORE TO DISCOVER</p><h2 id="preview-title">The fun keeps growing</h2><p>More adventures are on their way.</p></div></div>
-    <div class="preview-grid">@for (game of previews; track game.title) { <article class="preview-card"><span class="preview-icon" aria-hidden="true">{{ game.icon }}</span><div><span class="badge">Coming soon</span><h3>{{ game.title }}</h3><p>{{ game.description }}</p></div></article> }</div>
+    <a class="rewards-entry" routerLink="/rewards"><span aria-hidden="true">🏅</span><span><strong>Rewards &amp; Badges</strong><small>See your mastery scores and earned badges.</small></span><span aria-hidden="true">→</span></a>
   </section>
 </main>
 <footer>Made for little learners with big imaginations <span aria-hidden="true">✦</span></footer>

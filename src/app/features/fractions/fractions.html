@@ -1,0 +1,43 @@
+<main>
+  <a class="back" routerLink="/math">← Back to Maths</a>
+  <header class="heading"><p class="eyebrow">VISUAL MATH · {{ progress.selectedGrade() }}</p><h1>Fractions <span aria-hidden="true">🥧</span></h1><p>Tap equal parts to share a whole fairly.</p></header>
+  @if (content.loading().has('phase3-fractions')) {
+    <p class="status" role="status">Getting the fraction pictures ready…</p>
+  } @else if (content.errors()['phase3-fractions']) {
+    <div class="error" role="alert"><p>We couldn’t load this fraction round. Please try again.</p><button class="primary" type="button" (click)="load()">Try again</button></div>
+  } @else if (round(); as currentRound) {
+    <section class="game-card" aria-labelledby="round-title">
+      <div class="round-heading"><div><p class="eyebrow">YOUR FRACTION ROUND</p><h2 id="round-title">{{ currentRound.title }}</h2></div><p class="counter">@if (finished()) { ROUND COMPLETE } @else { CHALLENGE {{ index() + 1 }} OF {{ currentRound.challenges.length }} }</p></div>
+      @if (finished()) {
+        <div class="completion" role="status"><span aria-hidden="true">🎉</span><h3>Fraction round complete!</h3><p>You earned <strong>+{{ earnedStars() }} stars</strong>.</p><button class="primary" type="button" (click)="beginRound()">Play this round again</button></div>
+      } @else if (challenge(); as task) {
+        <article class="challenge" aria-live="polite"><p class="counter">VISUAL FRACTION</p><h3>{{ task.prompt }}</h3></article>
+        <div class="visuals" [class]="'visuals theme-' + task.visualTheme">
+          @for (visual of task.visuals; track visual.role; let visualIndex = $index) {
+            <section class="visual-panel" [attr.aria-label]="visual.role === 'reference' ? 'Reference fraction' : visual.role === 'left' ? 'Left fraction' : visual.role === 'right' ? 'Right fraction' : 'Fraction to shade'">
+              @if (task.mode === 'compare') { <h4>{{ visual.numerator }}/{{ visual.denominator }}</h4> }
+              @else if (visual.role === 'reference') { <h4>Reference: {{ visual.numerator }}/{{ visual.denominator }}</h4> }
+              <svg class="fraction-shape" viewBox="0 0 200 200" role="group" [attr.aria-label]="visual.numerator + ' of ' + visual.denominator + ' parts shown'">
+                @for (part of slices(visual.denominator); track part) {
+                  <path [attr.d]="svgPath(part, visual.denominator, task.visualTheme)" [class.shaded]="visual.role === 'reference' ? part < visual.numerator : isPartSelected(task, part)" [class.tap-slice]="visual.interactive && isTargetInteractive(task, part)" [attr.role]="visual.interactive && isTargetInteractive(task, part) ? 'button' : null" [attr.tabindex]="visual.interactive && isTargetInteractive(task, part) ? 0 : null" [attr.aria-label]="visual.interactive && isTargetInteractive(task, part) ? 'Part ' + (part + 1) + ' of ' + visual.denominator : null" [attr.aria-pressed]="visual.interactive ? isPartSelected(task, part) : null" [attr.data-part-index]="part" (click)="togglePart(part, visual.role)" (keydown)="handleSliceKey($event, part, visual.role)" />
+                }
+              </svg>
+            </section>
+          }
+        </div>
+        @if (task.mode === 'compare') {
+          <div class="comparison" role="group" aria-label="Compare the fraction pictures">
+            <button type="button" [class.chosen]="comparison() === 'left'" [attr.aria-pressed]="comparison() === 'left'" (click)="chooseComparison('left')">Left share is larger</button>
+            <button type="button" [class.chosen]="comparison() === 'equal'" [attr.aria-pressed]="comparison() === 'equal'" (click)="chooseComparison('equal')">The shares are equal</button>
+            <button type="button" [class.chosen]="comparison() === 'right'" [attr.aria-pressed]="comparison() === 'right'" (click)="chooseComparison('right')">Right share is larger</button>
+          </div>
+        } @else { <p class="selection" aria-live="polite">{{ selectedParts().length }} part{{ selectedParts().length === 1 ? '' : 's' }} selected</p> }
+        <p class="notice" role="status">{{ notice() }}</p>
+        <button class="primary check" type="button" [disabled]="feedback() === 'correct'" (click)="checkAnswer()">Check answer</button>
+        <app-retry-feedback [mode]="feedback()" [attemptId]="attemptId()" [resetKey]="feedbackKey()" [nudge]="task.hint" solutionTitle="Why?" [solutionText]="solutionText()" [successMessage]="'Lovely sharing! ' + lastReward()" (answerShown)="revealAnswer()">
+          <div correct-content><p><strong>Why?</strong> {{ task.explanation }}</p><p class="earned">{{ lastReward() }}</p><button class="primary" type="button" (click)="nextChallenge()">{{ index() === currentRound.challenges.length - 1 ? 'Finish round' : 'Next challenge →' }}</button></div>
+        </app-retry-feedback>
+      }
+    </section>
+  } @else { <p class="status" role="status">No fraction round is available for this class yet.</p> }
+</main>

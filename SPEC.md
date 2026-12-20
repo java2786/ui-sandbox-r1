@@ -20,7 +20,7 @@ The English hub (`/english`) offers sample skill bands and practice for LKG thro
 
 ## Class-to-Game Skill Matrix (LKG to Class 5)
 
-> **Roadmap note:** This matrix describes the broader curriculum target, not a claim that every listed activity is currently playable. The Phase 1 section below records the frozen implementation and its current sample packs. Phase 2 and Phase 3 remain future scope.
+> **Roadmap note:** This matrix describes the broader curriculum target, not a claim that every listed activity is currently playable. The Phase 1 and Phase 2 sections below record their frozen implementations and current sample packs. Phase 3 remains future scope.
 
 | Game / Module | LKG | UKG | Class 1 | Class 2 | Class 3 | Class 4 | Class 5 |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -31,17 +31,17 @@ The English hub (`/english`) offers sample skill bands and practice for LKG thro
 | **5. Clock & Time Master** | Morning / Night | Full hours | O'clock & Half-past | Quarter-past / to | 5-min reading | Elapsed time (train/bus) | 12-hr vs 24-hr & schedules |
 | **6. Pattern & Logic Train** | AB color/shape | ABB / ABC patterns | Number skip (+2, +5) | Odd/Even & missing # | Growing patterns | Number puzzles / sequences | Multi-rule logic & angles |
 | **7. Word & Spelling Builder** | Match letter to picture | 3-letter CVC words | 4-letter & vowels | Blends & opposites | Singular/Plural & synonyms | Nouns/Verbs & spelling | Idioms, jumbled sentences |
-| **8. Fraction Pizza / Roti** | — | Whole vs. Half | Half & Quarter | Equal parts matching | Compare fractions | Add same-denominator | Equivalent fractions |
+| **8. Fractions (visual themes)** | — | Whole vs. Half | Half & Quarter | Equal parts matching | Compare fractions | Add same-denominator | Equivalent fractions |
 
 ---
 
 ## Phase 1: Frozen MVP (Implementation and Known Gaps)
 
-**Status:** The Phase 1 implementation is frozen for feature scope. It includes the Home Dashboard, progress tracking, three original games, English sample practice, shared subject hubs, and parent analytics. The sample question bank is intentionally incomplete; content expansion can continue without blocking Phase 2. The separate expanded Word & Spelling Builder remains Phase 3 scope.
+**Status:** The Phase 1 implementation is frozen for feature scope. It includes the Home Dashboard, progress tracking, three original games, English sample practice, shared subject hubs, and parent analytics. The sample question bank is intentionally incomplete; content expansion can continue without blocking Phase 2. The expanded Word & Spelling Builder was later implemented in Phase 3 below.
 
 ### Active routes and learner flow
 
-- `/` is the Home Dashboard. The four active adventure cards are English Adventures, Word Problem Quest, Mini Sudoku, and Science Sorter. Other displayed cards are non-playable “Coming Soon” previews.
+- At the Phase 1 freeze, `/` had four active adventure cards: English Adventures, Word Problem Quest, Mini Sudoku, and Science Sorter. The Phase 2 and Phase 3 sections below record the games and Rewards link added later.
 - `/english`, `/math`, `/logic`, and `/science` are shared Subject Hubs. Each offers `All classes` and `My class: <selectedGrade>` views, synchronizes the selected grade with `ProgressService`, previews topics as non-interactive content, and renders one primary `Practise <Class>` action per class card.
 - The hub practice actions lead to `/english/:grade`, `/math-quest?grade=...`, `/sudoku?grade=...`, and `/science-lab?grade=...`, respectively. The games retain their direct routes and accept the relevant optional grade/topic, grid, or round query parameters.
 - `/parents` is a dedicated, read-only analytics page with empty and populated states, accessible SVG summaries, a return link, and confirmed progress reset.
@@ -74,7 +74,7 @@ The English hub (`/english`) offers sample skill bands and practice for LKG thro
 - **Partial — Sudoku representation:** numeric Sudoku is implemented for every grade size, but LKG picture/color Sudoku and icon-based boards are not.
 - **Partial — adaptive difficulty:** the Math generator increases difficulty during a run; Science, English, and Sudoku use grade-filtered/static difficulty rather than a cross-game adaptive mastery system.
 - **Partial — automated browser verification:** E2E/mobile/AXE checks are present, but CI only runs Vitest and build checks. Browser checks remain a local phase-freeze step.
-- **Intentionally deferred from the Phase 1 baseline:** Shopkeeper Cash, Clock & Time Master, and Pattern & Logic Train were not playable in the frozen Phase 1 scope; they are now active in the frozen Phase 2 scope below. Fraction Pizza/Roti, expanded Word & Spelling Builder, and the full mastery/badge shelf remain Phase 3 scope.
+- **Intentionally deferred from the Phase 1 baseline:** Shopkeeper Cash, Clock & Time Master, and Pattern & Logic Train were not playable in the frozen Phase 1 scope; they are now active in the frozen Phase 2 scope below. Fractions, expanded Word & Spelling Builder, and the full mastery/badge shelf were deferred to Phase 3 and are implemented in the Phase 3 section below.
 
 ---
 
@@ -104,17 +104,26 @@ The English hub (`/english`) offers sample skill bands and practice for LKG thro
 
 ---
 
-## Phase 3: Language, Visual Math & Smart Progression (Build After Phase 2)
+## Phase 3: Language, Visual Math & Smart Progression (Frozen MVP)
 **Goal:** Round out subjects and add true IXL-style mastery feel.
 
-1. **Expanded Word & Spelling Builder (`/word-builder`, future)**
-   - Letter tiles for CVC words (UKG–Class 1), opposites/plurals (Classes 2–3), and parts of speech/jumbled sentences (Classes 4–5).
-2. **Fraction Pizza / Roti (`/fraction-roti`)**
-   - Visual interactive SVG roti/pizza slices where kids tap slices to match fractions (`1/2`, `1/4`, `3/4`, equivalent fractions).
+**Status:** Phase 3 is frozen for feature scope. `/word-builder`, `/fractions`, and `/rewards` are lazy-loaded routes. Word Builder and Fractions load their validated five-challenge-per-grade JSON packs through `ContentService`; Rewards derives meters, badges, and summaries from persisted `ProgressService` telemetry. Home links to all three activities; `/english` links to Word Builder and `/math` links to Fractions. Word Builder, Fractions, and Rewards data is included in `/parents` module telemetry.
+
+**Verification:** The local Phase 3 pass completed with `npx ng test --watch=false` (35 files, 214 tests), `npx ng build`, and `npx playwright test` (39 passed). The Playwright suite covers Phase 3 game flows, grade/card state resets, zero-star answer reveals, Parents telemetry, 375px overflow, and AXE checks for `/word-builder`, `/fractions`, and `/rewards`. GitHub Actions does not run browser tests, so Playwright remains a local freeze check.
+
+1. **Expanded Word & Spelling Builder (`/word-builder`)**
+   - Uses a deterministic shuffled tile bank with letter-to-picture, CVC words, blends/opposites, plurals/synonyms, parts of speech, idioms, and jumbled sentences. Runtime tile ordering avoids presenting the answer sequence first where the answer has three or more tiles.
+2. **Fractions (`/fractions`)**
+   - Visual interactive SVG themes (roti, pizza, grids, groups) where kids tap equal parts to match, compare, add, and build equivalent fractions (`1/2`, `1/4`, `3/4`). The `visualTheme` field keeps park-area, building-floor, and student-group themes compatible with the same route and component.
 3. **Smart Mastery Meter & Badge Shelf (`/rewards`)**
-   - Per-game accuracy score (0–100 SmartScore-style progress bar).
-   - Unlockable CSS-only badges (e.g., *Biscuit Counter*, *Sudoku Ninja*, *Science Detective*).
-   - Simple parent summary view showing total questions attempted, accuracy %, and weakest topic.
+   - Read-only per-module 0–100 SmartScore derived from first-try accuracy (60%), completions per attempt (25%), and unrevealed attempts (15%); empty modules show no activity and a zero score.
+   - CSS-only earned/locked badges for *Biscuit Counter*, *Sudoku Ninja*, *Science Detective*, *Word Wizard*, *Fraction Explorer*, *Time Keeper*, *Pattern Pro*, *50-Star Explorer*, and *100-Star Champion*. Module badges unlock at five completions; star badges unlock at 50 and 100 stars. States derive from existing persisted telemetry and stars.
+   - A compact parent summary shows total questions attempted, overall first-try accuracy, and the weakest recorded topic, with a clear empty state.
+
+### Phase 3 known gaps
+
+- **Sample-bank breadth:** Word Builder and Fractions currently have five challenges per grade. The packs meet the round-size requirement but do not provide broad IXL-style curriculum coverage; content expansion can continue after the feature freeze.
+- **Continuous browser checks:** Playwright, 375px overflow, and AXE checks passed locally for the three Phase 3 routes. GitHub Actions runs unit tests and build but does not install browsers or run Playwright.
 
 ### Arcade & Quick-Play Backlog
 - Reuse existing `public/assets/content/*.json` packs for arcade-style learning modes: **Balance Animals** (equality/weights/ratios), **Jump Frogs** (sequence/category lily-pad hopping), **Car Race** (answer-to-boost), and **Bird Fly** (ring/gate selector).

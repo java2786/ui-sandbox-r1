@@ -19,8 +19,7 @@ export class Home {
     { icon: '🛍️', subject: 'MATHS', title: 'Shopkeeper Cash', description: 'Build bills with Indian coins and notes.', path: '/shopkeeper', color: 'peach' },
     { icon: '⏰', subject: 'TIME', title: 'Clock & Time Master', description: 'Set the clock, read the hands, and explore time.', path: '/clock-master', color: 'mint' },
     { icon: '🚂', subject: 'LOGIC', title: 'Pattern & Logic Train', description: 'Complete the carriage pattern and discover the rule.', path: '/pattern-train', color: 'lavender' },
-  ];
-  protected readonly previews = [
-    { icon: '🍕', title: 'Fraction Pizza / Roti', description: 'Explore parts of a whole.' },
+    { icon: '🔤', subject: 'ENGLISH', title: 'Word & Spelling Builder', description: 'Build words and put ideas in order, one tile at a time.', path: '/word-builder', color: 'lavender' },
+    { icon: '🥧', subject: 'MATHS', title: 'Fractions', description: 'Share roti, pizza, grids, and groups into equal parts.', path: '/fractions', color: 'peach' },
   ];
 }

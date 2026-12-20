@@ -7,8 +7,10 @@
     @if (current.id === 'math') {
       <a class="related-adventure" routerLink="/shopkeeper" [queryParams]="{ grade: progress.selectedGrade() }">Try Shopkeeper Cash <span aria-hidden="true">→</span></a>
       <a class="related-adventure" routerLink="/clock-master" [queryParams]="{ grade: progress.selectedGrade() }">Try Clock &amp; Time Master <span aria-hidden="true">→</span></a>
+      <a class="related-adventure" routerLink="/fractions" [queryParams]="{ grade: progress.selectedGrade() }">Try Fractions <span aria-hidden="true">→</span></a>
     }
     @if (current.id === 'logic') { <a class="related-adventure" routerLink="/pattern-train" [queryParams]="{ grade: progress.selectedGrade() }">Try Pattern &amp; Logic Train <span aria-hidden="true">→</span></a> }
+    @if (current.id === 'english') { <a class="related-adventure" routerLink="/word-builder" [queryParams]="{ grade: progress.selectedGrade() }">Try Word &amp; Spelling Builder <span aria-hidden="true">→</span></a> }
     <div class="bands">@for (band of visibleBands(); track band.grade) { <article class="band"><span class="badge" aria-hidden="true">{{ band.badge }}</span><div class="band-content"><h2>{{ band.title }}</h2><p><strong>Includes:</strong> {{ band.includes.join(' | ') }}</p><a class="button" [routerLink]="link(current.id, band.grade)" [queryParams]="query(current.id, band.grade)" (click)="select(band.grade)">Practise {{ band.title }} <span aria-hidden="true">→</span></a></div></article> }</div>
   }
 </main>

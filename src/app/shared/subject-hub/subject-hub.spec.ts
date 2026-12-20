@@ -18,7 +18,7 @@ describe('Subject hub', () => {
     const root = fixture.nativeElement as HTMLElement;
     expect(root.querySelectorAll('article').length).toBe(1);
     expect(root.textContent).toContain('My class: Class 2');
-    expect(Array.from(root.querySelectorAll<HTMLAnchorElement>('.related-adventure')).map(link => link.getAttribute('href'))).toEqual(['/shopkeeper?grade=Class%202', '/clock-master?grade=Class%202']);
+    expect(Array.from(root.querySelectorAll<HTMLAnchorElement>('.related-adventure')).map(link => link.getAttribute('href'))).toEqual(['/shopkeeper?grade=Class%202', '/clock-master?grade=Class%202', '/fractions?grade=Class%202']);
     expect(Array.from(root.querySelectorAll('button')).find(b => b.textContent?.includes('My class'))?.getAttribute('aria-pressed')).toBe('true');
     Array.from(root.querySelectorAll('button')).find(b => b.textContent?.includes('All classes'))!.click(); await fixture.whenStable();
     expect(root.querySelectorAll('article').length).toBe(7);
@@ -53,6 +53,6 @@ describe('Subject hub', () => {
     expect(classCard.querySelector('.topics')).toBeNull();
     expect(classCard.querySelectorAll('.band-content p a')).toHaveLength(0);
     const related = Array.from(root.querySelectorAll<HTMLAnchorElement>('.related-adventure')).map(link => link.getAttribute('href'));
-    expect(related).toEqual(subject === 'math' ? ['/shopkeeper?grade=Class%204', '/clock-master?grade=Class%204'] : subject === 'logic' ? ['/pattern-train?grade=Class%204'] : []);
+    expect(related).toEqual(subject === 'math' ? ['/shopkeeper?grade=Class%204', '/clock-master?grade=Class%204', '/fractions?grade=Class%204'] : subject === 'logic' ? ['/pattern-train?grade=Class%204'] : subject === 'english' ? ['/word-builder?grade=Class%204'] : []);
   });
 });

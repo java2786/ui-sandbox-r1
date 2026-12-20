@@ -32,6 +32,10 @@ body { margin: 0; }
 button { min-height: 44px; font: inherit; }
 [role="button"], .tap-target { min-height: 44px; }
 .tap-target { min-width: 44px; }
+.rewards-entry { display: flex; width: fit-content; min-height: 56px; align-items: center; gap: .75rem; margin-top: 1rem; padding: .65rem 1rem; border: 1px solid var(--border-default); border-radius: var(--radius-control); color: var(--ink-primary); background: var(--surface-default); text-decoration: none; }
+.rewards-entry > span:first-child { font-size: 1.5rem; }
+.rewards-entry strong, .rewards-entry small { display: block; }
+.rewards-entry small { margin-top: .1rem; color: var(--ink-secondary); }
 :focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); }
 
 @media (prefers-reduced-motion: reduce) {

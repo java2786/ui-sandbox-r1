@@ -1,0 +1,32 @@
+<main>
+  <nav class="quick-links" aria-label="Rewards navigation"><a class="back" routerLink="/">← Back to adventures</a><a class="parent-link" routerLink="/parents">Parent progress summary</a></nav>
+  <header class="heading"><p class="eyebrow">YOUR PROGRESS · {{ progress.selectedGrade() }}</p><h1>Rewards &amp; Badges <span aria-hidden="true">🏆</span></h1><p>See the skills you’re building and celebrate every step.</p></header>
+
+  <section class="summary card" aria-labelledby="summary-title">
+    <div><p class="eyebrow">A QUICK LOOK FOR GROWN-UPS</p><h2 id="summary-title">Learning summary</h2></div>
+    @if (summary().totalAttempts === 0) {
+      <p class="empty" role="status">No activity yet. Finish a challenge to start your progress summary.</p>
+    } @else {
+      <dl class="summary-values"><div><dt>Questions attempted</dt><dd>{{ summary().totalAttempts }}</dd></div><div><dt>First-try accuracy</dt><dd>{{ summary().accuracyPercent }}%</dd></div><div><dt>Weakest topic</dt><dd>@if (summary().weakestTopic; as weakest) { {{ weakest.topic }} <span class="subtle">({{ labelFor(weakest.gameKey) }} · {{ weakest.score }} mastery)</span> } @else { Not enough completed topics yet }</dd></div></dl>
+      @if (summary().weakestTopic; as weakest) { <a class="next-link" [routerLink]="practicePath(weakest.gameKey)" [queryParams]="{ grade: progress.selectedGrade(), topic: weakest.topic }">Practise next: {{ weakest.topic }} <span aria-hidden="true">→</span></a> }
+    }
+  </section>
+
+  <section class="mastery-section" aria-labelledby="mastery-title"><div class="section-heading"><div><p class="eyebrow">SKILL GROWTH</p><h2 id="mastery-title">Smart Mastery Meter</h2><p>Scores blend first-try accuracy, completed challenges, and answer reveals.</p></div></div>
+    <div class="mastery-grid">@for (item of scores(); track item.key) {
+      <article class="mastery-card" tabindex="0" [attr.aria-label]="labelFor(item.key) + ': ' + (item.hasActivity ? item.score + ' out of 100 mastery' : 'No activity yet')">
+        <div class="card-heading"><h3>{{ labelFor(item.key) }}</h3><span class="score">{{ item.hasActivity ? item.score : '—' }}</span></div>
+        <div class="progress-track" role="progressbar" [attr.aria-label]="labelFor(item.key) + ' mastery'" [attr.aria-valuenow]="item.score" aria-valuemin="0" aria-valuemax="100"><span class="progress-fill" [style.width.%]="item.score"></span></div>
+        <p>{{ item.hasActivity ? item.score + ' out of 100' : 'No activity yet' }}</p>
+      </article>
+    }</div>
+  </section>
+
+  <section class="badge-section" aria-labelledby="badge-title"><div class="section-heading"><div><p class="eyebrow">CELEBRATE YOUR ADVENTURES</p><h2 id="badge-title">Badge Shelf</h2><p>Earned badges come from your saved learning progress.</p></div></div>
+    <div class="badge-grid">@for (badge of badges(); track badge.id) {
+      <article class="badge-card" tabindex="0" [class.earned]="badge.earned" [attr.aria-label]="badge.title + (badge.earned ? ', earned' : ', locked')">
+        <span class="badge-icon" aria-hidden="true">{{ badge.icon }}</span><div><h3>{{ badge.title }}</h3><strong class="badge-status">{{ badge.earned ? 'Earned' : 'Locked' }}</strong><p>{{ badge.earned ? 'Unlocked through your saved progress.' : badge.hint }}</p></div>
+      </article>
+    }</div>
+  </section>
+</main>

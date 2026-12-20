@@ -1,7 +1,7 @@
 import { ModuleKey, ModuleMetrics } from '../../core/progress.service';
 
 export const MODULE_LABELS: ReadonlyArray<{ key: ModuleKey; label: string }> = [
-  { key: 'math-quest', label: 'Math' }, { key: 'science-lab', label: 'Science' }, { key: 'sudoku', label: 'Sudoku' }, { key: 'english', label: 'English' }, { key: 'shopkeeper', label: 'Shopkeeper Cash' }, { key: 'clock-master', label: 'Clock & Time Master' }, { key: 'pattern-train', label: 'Pattern & Logic Train' },
+  { key: 'math-quest', label: 'Math' }, { key: 'science-lab', label: 'Science' }, { key: 'sudoku', label: 'Sudoku' }, { key: 'english', label: 'English' }, { key: 'shopkeeper', label: 'Shopkeeper Cash' }, { key: 'clock-master', label: 'Clock & Time Master' }, { key: 'pattern-train', label: 'Pattern & Logic Train' }, { key: 'word-builder', label: 'Word & Spelling Builder' }, { key: 'fractions', label: 'Fractions' },
 ];
 export interface SubjectSummary extends ModuleMetrics { key: ModuleKey; label: string; firstTryRate: number | null; }
 export function buildParentAnalytics(metrics: Record<ModuleKey, ModuleMetrics>) {
