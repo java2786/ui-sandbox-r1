@@ -1,5 +1,44 @@
-:root { font-family: 'Trebuchet MS', system-ui, sans-serif; color: #292b40; background: #fbfaf7; font-synthesis: none; }
+:root {
+  --surface-canvas: #fbfaf7;
+  --surface-default: #fff;
+  --surface-soft: #f8f6fb;
+  --ink-primary: #292b40;
+  --ink-secondary: #575766;
+  --accent-primary: #51418c;
+  --accent-strong: #5d4b9c;
+  --border-default: #e9e5e1;
+  --border-subtle: #ece9e1;
+  --focus-ring-color: #a04b1b;
+  --focus-ring-width: 3px;
+  --focus-ring-offset: 3px;
+  --radius-control: 10px;
+  --radius-soft: 12px;
+  --radius-card: 24px;
+  --radius-pill: 999px;
+  --space-1: .25rem;
+  --space-2: .5rem;
+  --space-3: .75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+
+  font-family: 'Trebuchet MS', system-ui, sans-serif;
+  color: var(--ink-primary);
+  background: var(--surface-canvas);
+  font-synthesis: none;
+}
 * { box-sizing: border-box; }
 body { margin: 0; }
-button { font: inherit; }
-:focus-visible { outline: 3px solid #a04b1b; outline-offset: 3px; }
+button { min-height: 44px; font: inherit; }
+[role="button"], .tap-target { min-height: 44px; }
+.tap-target { min-width: 44px; }
+:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}

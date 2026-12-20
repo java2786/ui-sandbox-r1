@@ -27,14 +27,14 @@
 @include reduced-pulse(retry-reduced-odd);
 @include reduced-pulse(retry-reduced-even);
 
-.feedback { border: 1px solid transparent; border-radius: 12px; padding: 1rem; margin: 1rem 0; line-height: 1.5; }
-.retry { background: var(--retry-background); border-color: var(--retry-border); color: #292b40; }
+.feedback { border: 1px solid transparent; border-radius: var(--radius-soft); padding: var(--space-4); margin: 1rem 0; line-height: 1.5; }
+.retry { background: var(--retry-background); border-color: var(--retry-border); color: var(--ink-primary); }
 .pulse-odd { animation: retry-pulse-odd 450ms ease-out; }
 .pulse-even { animation: retry-pulse-even 450ms ease-out; }
-.success { background: #e2f1e8; color: #292b40; }
+.success { background: #e2f1e8; color: var(--ink-primary); }
 .attempt-cue { color: #59400e; font-weight: 700; margin: .75rem 0 0; }
 .attempt-cue:empty { margin: 0; }
-button { min-height: 44px; padding: .7rem 1rem; border: 1px solid #8c7540; border-radius: 10px; background: #fff8df; color: #49390f; font: inherit; font-weight: 700; cursor: pointer; }
+button { min-height: 44px; padding: .7rem 1rem; border: 1px solid #8c7540; border-radius: var(--radius-control); background: #fff8df; color: #49390f; font: inherit; font-weight: 700; cursor: pointer; }
 ol { padding-left: 1.4rem; }
 h3 { margin-bottom: .5rem; }
 
