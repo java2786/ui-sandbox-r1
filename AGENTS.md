@@ -35,10 +35,16 @@ You are an expert in TypeScript, Angular, and scalable web application developme
 - Prefer `@Service()` over `@Injectable({ providedIn: 'root' })` for new singleton services (Angular v22+).
 - Use `inject()` instead of constructor injection.
 
+## Testing & Phase Freezes
+- Add Vitest unit tests alongside the feature they cover. Use pure TDD for core math and logic invariants.
+- Run Playwright end-to-end flows, 375px horizontal-overflow checks, and AXE accessibility checks at phase freezes.
+- Prefer role/label or `data-*` selectors over positional `.first()`/`.nth()` assumptions in E2E tests, and verify against JSON content packs.
+- GitHub Actions must use Node 24-compatible action majors; do not pin Node 20-era action majors.
+- Clear feedback, reveal, and active-attempt state immediately on card, round, or grade transitions.
+
 ## Accessibility & MVP Scope
 - All interactive games must use `RetryFeedback` for wrong-answer feedback so final answers stay hidden until the learner clicks 'Show answer'.
 - Follow WCAG AA minimums (clear contrast, accessible labels/ARIA attributes, keyboard/focus friendliness) and keep UI clear of AXE violations.
 - Use SCSS for styling with shared variables/custom properties, large touch-friendly buttons, and mobile-first layouts.
 - Persist MVP progress (stars, streak, selected grade) in `localStorage` with no backend or authentication yet.
 - Write unit tests for core game/scoring/validation services, and ask before installing extra npm packages.
-- Prefer role/label or data-attribute selectors over positional `.first()`/`.nth()` assumptions in E2E tests, and verify against JSON content packs.

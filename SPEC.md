@@ -20,6 +20,8 @@ The English hub (`/english`) offers sample skill bands and practice for LKG thro
 
 ## Class-to-Game Skill Matrix (LKG to Class 5)
 
+> **Roadmap note:** This matrix describes the broader curriculum target, not a claim that every listed activity is currently playable. The Phase 1 section below records the frozen implementation and its current sample packs. Phase 2 and Phase 3 remain future scope.
+
 | Game / Module | LKG | UKG | Class 1 | Class 2 | Class 3 | Class 4 | Class 5 |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **1. Word Problem Quest** | Visual count stories (1–5) | Add/Sub stories (1–10) | Add/Sub (₹1–₹20) | 2-step Add/Sub & simple × | ₹ shopping & basic ÷ | Multi-step, birds/ratio puzzles | Fractions, time, speed & multi-step |
@@ -33,43 +35,57 @@ The English hub (`/english`) offers sample skill bands and practice for LKG thro
 
 ---
 
-## Phase 1: Core MVP (Build & Verify First — ~4–5 Hours)
-**Goal:** Playable end-to-end demo with the Home Dashboard, Progress System, three flagship games, and the active English sample curriculum for all 7 grade levels (`LKG`–`Class 5`). The separate expanded Word & Spelling Builder remains in Phase 3.
+## Phase 1: Frozen MVP (Implementation and Known Gaps)
 
-1. **Home Dashboard (`/`)**
-   - Header showing live `Stars`, `Streak`, and `Reset Progress` (with confirm dialog).
-   - Grade selector pills: `LKG`, `UKG`, `Class 1`, `Class 2`, `Class 3`, `Class 4`, `Class 5`.
-   - Grid of game cards:
-     - Phase 1 games are **Active** and clickable.
-     - Phase 2 & 3 games appear as sleek **"Coming Soon"** locked preview cards (no broken routes).
-2. **Word Problem Game (`/math-quest`)**
-   - Dynamic template-based generator scaled by `selectedGrade`:
-     - LKG/UKG: Counting/sharing apples, birds, pencils.
-     - Classes 1–3: Indian rupee shopping (`₹`), pocket money, cricket runs.
-     - Classes 4–5: Unit price division (e.g., *Ram buys ₹60 of biscuits at ₹12 each*), double/ratio puzzles (e.g., *birds on two trees totaling 30*), and simple fraction/time stories.
-   - Wrong answer MUST show a **visual hint + step-by-step explanation** before moving to the next question.
-   - Right answer awards up to +10 stars (1st-try base, tiered by attempts) and increases streak.
-   - Unit tests verifying every template yields exact integer answers with zero negative/decimal bugs.
-3. **Mini Sudoku (`/sudoku`)**
-   - Scales by `selectedGrade`: `3×3` (LKG), `4×4` (UKG–Class 3), `6×6` (Class 4–5).
-   - Manual grid size toggle also available.
-   - Large clickable cells + on-screen number pad (touch-friendly).
-   - Live conflict highlighting (row, column, box), `Hint`, `Check`, and `New Puzzle` buttons.
-   - Awards up to +20 stars on completion (1st-try base, tiered by attempts).
-   - Unit tests for conflict detection and win validation.
-4. **Science Sorter (`/science-lab`)**
-   - Bucket-sorting cards filtered by `selectedGrade`:
-     - LKG/UKG: Living vs. Non-Living (simple everyday objects & animals).
-     - Classes 1–2: Healthy vs. Junk Food & Living vs. Non-Living.
-     - Classes 3–5: Solid, Liquid, or Gas & Plant Parts.
-   - Instant feedback with a 1-line **"Why?"** explanation for every card.
-   - Awards up to +15 stars per completed round (1st-try base, tiered by attempts).
-5. **Phase 1 Exit Criteria (Must Pass Before Phase 2)**
-   - `ng test` passes with zero failures.
-   - `ng build` passes with zero errors.
-   - All three flagship games and the English hub and practice work smoothly on desktop and 375px mobile width.
+**Status:** The Phase 1 implementation is frozen for feature scope. It includes the Home Dashboard, progress tracking, three original games, English sample practice, shared subject hubs, and parent analytics. The sample question bank is intentionally incomplete; content expansion can continue without blocking Phase 2. The separate expanded Word & Spelling Builder remains Phase 3 scope.
+
+### Active routes and learner flow
+
+- `/` is the Home Dashboard. The four active adventure cards are English Adventures, Word Problem Quest, Mini Sudoku, and Science Sorter. Other displayed cards are non-playable “Coming Soon” previews.
+- `/english`, `/math`, `/logic`, and `/science` are shared Subject Hubs. Each offers `All classes` and `My class: <selectedGrade>` views, synchronizes the selected grade with `ProgressService`, previews topics as non-interactive content, and renders one primary `Practise <Class>` action per class card.
+- The hub practice actions lead to `/english/:grade`, `/math-quest?grade=...`, `/sudoku?grade=...`, and `/science-lab?grade=...`, respectively. The games retain their direct routes and accept the relevant optional grade/topic, grid, or round query parameters.
+- `/parents` is a dedicated, read-only analytics page with empty and populated states, accessible SVG summaries, a return link, and confirmed progress reset.
+- The shared header’s brand mark links home. Header navigation has `Parents` but no standalone `Home` or `English` link; live stars, streak, and confirmed `Reset progress` remain available.
+
+### Progress, scoring, and shared feedback
+
+- `ProgressService` persists selected grade, stars, streak, attempt-quality totals, answer reveals, and per-module metrics in `localStorage`, with defaults/migration for existing saves. Parent analytics cannot reconstruct per-subject history from legacy saves that only contain aggregate progress.
+- First-try base rewards are up to **+10 Math**, **+20 Sudoku**, **+15 Science**, and **+10 English** stars. Reward tiers are 100% for one attempt, `Math.round(base × 0.6)` for two attempts, and `Math.max(1, Math.round(base × 0.3))` for three or more attempts. If the answer was revealed, the reward is **0**. Rewards are capped by each activity’s base amount.
+- Wrong-answer feedback uses shared `RetryFeedback`: the nudge does not disclose the answer, `Show answer` reveals the solution, and repeated attempts announce/pulse a new cue. Feedback, reveal, and active-attempt state reset on question/card, round, or grade transitions. Sudoku has no solution-reveal action; hints/checks contribute to its attempt count.
+- The 50-star and 100-star celebration badges are shown by the app. Optional read-aloud is off by default and safely unavailable where Web Speech is unsupported.
+
+### Active game and curriculum coverage
+
+- **Math (`/math-quest`):** integer questions are generated in TypeScript from JSON template parameters; the JSON includes 12 sample templates spanning counting, subtraction, Indian rupee shopping, cricket, multiplication/two-step stories, division, unit price, double/ratio, fraction, and time. Questions progress sequentially through the selected grade’s topics, with an optional topic filter. Difficulty increases after every three correct answers. Tests cover exact non-negative integer answers and required question/hint/steps fields.
+- **Sudoku (`/sudoku`):** defaults to 3×3 for LKG, 4×4 for UKG–Class 3, and 6×6 for Class 4–5; the learner can manually switch sizes. Each size has at least two seeded solved boards, difficulty masking, row/column/box conflict checks, hints, and win validation. Current boards are numeric; the matrix’s picture/color LKG mode is not implemented.
+- **Science (`/science-lab`):** JSON contains four grade-filtered rounds and 33 sample cards: Living vs. Non-Living (LKG–Class 2, 8 cards), Healthy vs. Junk Food (Class 1–2, 8), Solid/Liquid/Gas (Class 3–5, 9), and Plant Parts (Class 3–5, 8). Every card has a one-line explanation. A completed round awards up to +15 stars, tiered by attempts; revealing an answer makes that round’s reward zero.
+- **English (`/english`):** all seven grade bands have metadata and three sample playable activities each (MCQ, sorting, and tile-build), or 21 sample activities total. Skill summaries and practice content load from JSON; English practice uses shared feedback and attempt-based rewards.
+- **Parent analytics (`/parents`):** reports per-module attempts, completions, attempt tiers, reveals, and stars, plus recent/mastery summaries. It is read-only except for the confirmed reset action.
+
+### Content, accessibility, and verification
+
+- Static curriculum and hub metadata are loaded through `ContentService` from `public/assets/content/*.json`, cached in memory, and runtime-validated. The Phase 1 packs are `phase1-math-templates.json`, `phase1-science.json`, `english-curriculum.json`, and `subject-hubs.json`; loading failures provide an error/retry path. Schema/integrity coverage does not imply a production-sized question bank.
+- Unit tests (Vitest) cover core scoring, content validation/loading, and game invariants. Playwright specs cover primary flows, subject hubs, 375px overflow, and Axe accessibility checks. The CI workflow runs unit tests and build, and deploys Pages; it does **not** install browsers or run Playwright. Run Playwright locally as a Phase 1 freeze check.
+- The implementation targets touch-friendly controls, keyboard use, WCAG AA contrast, and no horizontal overflow at 375px. Read-aloud is optional as noted above.
+
+### Phase 1 audit gaps
+
+- **Partial — sample-bank breadth:** content is a validated sample set, not the full IXL-style skill coverage implied by the roadmap matrix. In particular, English has three activities per grade and Math has 12 parameterized templates. Expand packs incrementally; this does not block Phase 2.
+- **Partial — Sudoku representation:** numeric Sudoku is implemented for every grade size, but LKG picture/color Sudoku and icon-based boards are not.
+- **Partial — adaptive difficulty:** the Math generator increases difficulty during a run; Science, English, and Sudoku use grade-filtered/static difficulty rather than a cross-game adaptive mastery system.
+- **Partial — automated browser verification:** E2E/mobile/AXE checks are present, but CI only runs Vitest and build checks. Browser checks remain a local phase-freeze step.
+- **Intentionally deferred — later game scope:** Shopkeeper Cash, Clock & Time Master, Pattern & Logic Train, Fraction Pizza/Roti, expanded Word & Spelling Builder, and the full mastery/badge shelf are not playable Phase 1 modules. “Coming Soon” cards are previews only. Phase 2 and Phase 3 definitions below remain unchanged.
 
 ---
+
+## Learning-in-Play Design Rules (Mandatory for Phase 2+)
+
+- **Mechanic = Concept:** The core game action (dragging `₹` notes/coins, moving clock hands, extending train/lily-pad sequences, balancing weights) must directly teach the skill. Avoid plain MCQ forms disguised with a game theme.
+- **Short, Rewarding Rounds:** Target 5–8 challenges per round (~2–3 minutes) with clear tactile/visual feedback and zero walls of text.
+- **Spoiler-Free Recovery:** Every wrong attempt gives a visual nudge first, an optional `Show answer` reveal (0 stars), and a concise 1-line “Why?” explanation before advancing.
+- **No Panic Timers for Young Kids:** LKG–Class 2 must default to untimed/gentle-paced play so kids think instead of guessing randomly. Optional speed/streak bonuses apply only to older classes or head-to-head modes.
+- **Age-Scaled Scaffolding:** LKG–Class 1 rely heavily on visuals, tap/drag, and Read Aloud; Classes 2–3 mix visuals with short Indian-context stories; Classes 4–5 add multi-step reasoning.
+- **Parent Proof via ProgressService:** Every game logs grade, topic, attempts, and revealed state to `ProgressService` so `/parents` reflects real learning progress while kids stay focused on play.
 
 ## Phase 2: High-Engagement Everyday & Logic Games (Build After Phase 1)
 **Goal:** Expand the catalog from 3 games to 6 games, doubling kid retention.
@@ -97,3 +113,7 @@ The English hub (`/english`) offers sample skill bands and practice for LKG thro
    - Per-game accuracy score (0–100 SmartScore-style progress bar).
    - Unlockable CSS-only badges (e.g., *Biscuit Counter*, *Sudoku Ninja*, *Science Detective*).
    - Simple parent summary view showing total questions attempted, accuracy %, and weakest topic.
+
+### Arcade & Quick-Play Backlog
+- Reuse existing `public/assets/content/*.json` packs for arcade-style learning modes: **Balance Animals** (equality/weights/ratios), **Jump Frogs** (sequence/category lily-pad hopping), **Car Race** (answer-to-boost), and **Bird Fly** (ring/gate selector).
+- Optional future **same-device 2-player mode** (left/right split on tablet/desktop) for sibling or parent-kid play.
