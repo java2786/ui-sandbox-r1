@@ -1,0 +1,58 @@
+<main>
+  <a class="back" routerLink="/math">← Back to Maths</a>
+  <header class="heading">
+    <p class="eyebrow">SHOPKEEPER CASH · {{ progress.selectedGrade() }}</p>
+    <h1>Let’s run the shop! <span aria-hidden="true">🛍️</span></h1>
+    <p>Tap coins and notes to build the amount on your counter.</p>
+    <app-read-aloud [text]="challenge()?.prompt ?? 'Welcome to Shopkeeper Cash.'" />
+  </header>
+
+  @if (content.loading().has('phase2-shopkeeper')) {
+    <p class="status" role="status">Opening the shop…</p>
+  } @else if (content.errors()['phase2-shopkeeper']) {
+    <div class="error" role="alert"><p>We couldn’t open the shop round. Please try again.</p><button class="primary" type="button" (click)="load()">Try again</button></div>
+  } @else if (round(); as currentRound) {
+    <section class="shop-card" aria-labelledby="round-title">
+      <div class="round-heading"><div><p class="eyebrow">YOUR SHOP ROUND</p><h2 id="round-title">{{ currentRound.title }}</h2></div><p class="counter">@if (finished()) { ROUND COMPLETE } @else { CHALLENGE {{ index() + 1 }} OF {{ currentRound.challenges.length }} }</p></div>
+
+      @if (finished()) {
+        <div class="completion" role="status"><span aria-hidden="true">🎉</span><h3>Shop round complete!</h3><p>You earned <strong>+{{ earnedStars() }} stars</strong> across this round.</p><p>Every bill you built helped you practise real rupee amounts.</p><button class="primary" type="button" (click)="beginRound()">Play this round again</button></div>
+      } @else if (challenge(); as task) {
+        <article class="challenge" aria-live="polite">
+          <p class="counter">{{ task.mode === 'change' ? 'GIVE THE CUSTOMER CHANGE' : task.mode === 'budget' ? 'BUILD A BILL' : 'PAY THE EXACT AMOUNT' }}</p>
+          <div class="items" aria-label="Items in this shop challenge">
+            @for (item of task.items; track $index) { <div class="shop-item"><span aria-hidden="true">{{ item.icon }}</span><strong>{{ item.label }}</strong><span>{{ item.quantity }} × ₹{{ item.unitPrice }}</span></div> }
+          </div>
+          @if (task.tendered) { <p class="tendered">Customer paid: <strong>₹{{ task.tendered }}</strong></p> }
+          @if (task.budget) { <p class="budget">Your spending limit: <strong>₹{{ task.budget }}</strong></p> }
+          <h3>{{ task.prompt }}</h3>
+        </article>
+
+        <section class="money-bank" aria-labelledby="money-title">
+          <h3 id="money-title">Choose coins and notes</h3>
+          <p>Tap each one to place it on the counter.</p>
+          <div class="denominations" role="group" aria-label="Indian rupee coins and notes">
+            @for (amount of denominations(); track amount) {
+              <button type="button" class="money" [class.note]="amount >= 10" [disabled]="feedback() === 'correct'" [attr.aria-label]="'Add ' + denominationName(amount) + ' to tray'" (click)="addMoney(amount)"><span aria-hidden="true">₹</span>{{ amount }}<small>{{ amount < 10 ? 'coin' : 'note' }}</small></button>
+            }
+          </div>
+        </section>
+
+        <section class="tray" aria-labelledby="tray-title">
+          <div class="tray-heading"><div><h3 id="tray-title">Counter tray</h3><p>Selected payment: <strong aria-live="polite">₹{{ trayTotal() }}</strong></p></div><button class="clear" type="button" [disabled]="!selectedMoney().length || feedback() === 'correct'" (click)="clearTray()">Clear tray</button></div>
+          <div class="tray-money" role="group" aria-label="Money on the tray">
+            @for (amount of selectedMoney(); track $index) { <button type="button" class="tray-piece" [class.note]="amount >= 10" [disabled]="feedback() === 'correct'" [attr.aria-label]="'Remove ' + denominationName(amount) + ' from tray, position ' + ($index + 1)" (click)="removeMoney($index)">₹{{ amount }} <span aria-hidden="true">×</span></button> }
+            @if (!selectedMoney().length) { <span class="empty-tray">Your coins and notes will appear here.</span> }
+          </div>
+          <button class="primary check" type="button" [disabled]="feedback() === 'correct'" (click)="checkPayment()">Check payment</button>
+        </section>
+
+        <app-retry-feedback [attemptId]="attemptId()" [mode]="feedback()" [resetKey]="feedbackKey()" [nudge]="task.hint" solutionTitle="Why?" [solutionText]="solutionText() + ' ' + task.explanation" [successMessage]="'Nice work! ' + lastReward()" (answerShown)="revealAnswer()">
+          <div correct-content><p><strong>Why?</strong> {{ task.explanation }}</p><p class="earned">{{ lastReward() }}</p><button class="primary" type="button" (click)="nextChallenge()">{{ index() === currentRound.challenges.length - 1 ? 'Finish round' : 'Next challenge →' }}</button></div>
+        </app-retry-feedback>
+      }
+    </section>
+  } @else {
+    <p class="status" role="status">No shop round is available for this class yet.</p>
+  }
+</main>

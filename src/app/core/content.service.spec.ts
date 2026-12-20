@@ -5,6 +5,7 @@ import hubs from '../../../public/assets/content/subject-hubs.json';
 import english from '../../../public/assets/content/english-curriculum.json';
 import science from '../../../public/assets/content/phase1-science.json';
 import math from '../../../public/assets/content/phase1-math-templates.json';
+import shopkeeper from '../../../public/assets/content/phase2-shopkeeper.json';
 import { ContentService } from './content.service';
 
 describe('ContentService', () => {
@@ -97,5 +98,27 @@ describe('math content loading', () => {
     await expect(request).rejects.toThrow(); expect(service.errors()['phase1-math-templates']).toBeTruthy();
     const retry = service.load('phase1-math-templates'); http.expectOne('assets/content/phase1-math-templates.json').flush(math);
     await expect(retry).resolves.toEqual(math); http.verify();
+  });
+});
+
+describe('Shopkeeper Cash content loading', () => {
+  it('validates, caches, and retries the Phase 2 pack', async () => {
+    TestBed.configureTestingModule({ providers: [provideHttpClient(), provideHttpClientTesting()] });
+    const service = TestBed.inject(ContentService); const http = TestBed.inject(HttpTestingController);
+    const first = service.load('phase2-shopkeeper');
+    http.expectOne('assets/content/phase2-shopkeeper.json').flush(shopkeeper);
+    const loaded = await first;
+    expect(loaded.grades).toHaveLength(7);
+    expect(await service.load('phase2-shopkeeper')).toEqual(shopkeeper);
+    http.expectNone('assets/content/phase2-shopkeeper.json');
+
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({ providers: [provideHttpClient(), provideHttpClientTesting()] });
+    const retryService = TestBed.inject(ContentService); const retryHttp = TestBed.inject(HttpTestingController);
+    const invalid = retryService.load('phase2-shopkeeper'); retryHttp.expectOne('assets/content/phase2-shopkeeper.json').flush({ ...shopkeeper, grades: [] });
+    await expect(invalid).rejects.toThrow('Invalid content pack');
+    expect(retryService.errors()['phase2-shopkeeper']).toBeTruthy();
+    const retry = retryService.load('phase2-shopkeeper'); retryHttp.expectOne('assets/content/phase2-shopkeeper.json').flush(shopkeeper);
+    await expect(retry).resolves.toEqual(shopkeeper); retryHttp.verify();
   });
 });

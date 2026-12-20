@@ -4,9 +4,10 @@ import { formatOrdinal } from './format-ordinal';
 export const GRADES = ['LKG', 'UKG', 'Class 1', 'Class 2', 'Class 3', 'Class 4', 'Class 5'] as const;
 export type Grade = (typeof GRADES)[number];
 
-export const MODULE_KEYS = ['math-quest', 'science-lab', 'sudoku', 'english'] as const;
+export const MODULE_KEYS = ['math-quest', 'science-lab', 'sudoku', 'english', 'shopkeeper'] as const;
 export type ModuleKey = (typeof MODULE_KEYS)[number];
 export interface ModuleMetrics { attempts: number; completed: number; firstTry: number; secondTry: number; multiTry: number; revealedCompletions: number; answerReveals: number; starsEarned: number; }
+export interface ActivityLogEntry { gameKey: ModuleKey; grade: Grade; topic: string; attempts: number; answerRevealed: boolean; starsEarned: number; }
 const emptyMetrics = (): ModuleMetrics => ({ attempts: 0, completed: 0, firstTry: 0, secondTry: 0, multiTry: 0, revealedCompletions: 0, answerReveals: 0, starsEarned: 0 });
 const emptyModules = (): Record<ModuleKey, ModuleMetrics> => Object.fromEntries(MODULE_KEYS.map(key => [key, emptyMetrics()])) as Record<ModuleKey, ModuleMetrics>;
 
@@ -19,12 +20,13 @@ interface Progress {
   multiTryCount: number;
   revealedAnswerCount: number;
   modules: Record<ModuleKey, ModuleMetrics>;
+  activityLog: ActivityLogEntry[];
   completedBadges: string[];
   gameBestScores: Record<string, number>;
 }
 
 const STORAGE_KEY = 'kids-learn-play-progress';
-const defaults = (): Progress => ({ selectedGrade: 'LKG', stars: 0, streak: 0, firstTryCount: 0, secondTryCount: 0, multiTryCount: 0, revealedAnswerCount: 0, modules: emptyModules(), completedBadges: [], gameBestScores: {} });
+const defaults = (): Progress => ({ selectedGrade: 'LKG', stars: 0, streak: 0, firstTryCount: 0, secondTryCount: 0, multiTryCount: 0, revealedAnswerCount: 0, modules: emptyModules(), activityLog: [], completedBadges: [], gameBestScores: {} });
 const milestoneBadges = (stars: number): string[] => [
   ...(stars >= 50 ? ['Curious Explorer'] : []),
   ...(stars >= 100 ? ['Math & Science Star'] : []),
@@ -60,8 +62,14 @@ function readProgress(): Progress {
         for (const field of Object.keys(modules[key]) as (keyof ModuleMetrics)[]) modules[key][field] = isCount(raw[field]) ? raw[field] : 0;
       }
     }
+    const activityLog = Array.isArray(data['activityLog']) ? data['activityLog'].filter((entry): entry is ActivityLogEntry => {
+      if (!entry || typeof entry !== 'object' || Array.isArray(entry)) return false;
+      const item = entry as Record<string, unknown>;
+      return MODULE_KEYS.includes(item['gameKey'] as ModuleKey) && GRADES.includes(item['grade'] as Grade) && typeof item['topic'] === 'string' && item['topic'].trim().length > 0 && isCount(item['attempts']) && typeof item['answerRevealed'] === 'boolean' && isCount(item['starsEarned']);
+    }).slice(-100) : [];
     return {
       modules,
+      activityLog,
       selectedGrade: GRADES.find((grade) => grade === data['selectedGrade']) ?? 'LKG',
       stars: isCount(data['stars']) ? data['stars'] : 0,
       streak: isCount(data['streak']) ? data['streak'] : 0,
@@ -92,6 +100,7 @@ export class ProgressService {
   readonly revealedAnswerCount = computed(() => this.state().revealedAnswerCount);
   readonly completedBadges = computed(() => [...this.state().completedBadges]);
   readonly moduleMetrics = computed(() => Object.fromEntries(MODULE_KEYS.map(key => [key, { ...this.state().modules[key] }])) as Record<ModuleKey, ModuleMetrics>);
+  readonly activityLog = computed(() => [...this.state().activityLog]);
   readonly gameBestScores = computed(() => ({ ...this.state().gameBestScores }));
 
   selectGrade(grade: Grade): void { this.save({ ...this.state(), selectedGrade: grade }); }
@@ -101,7 +110,7 @@ export class ProgressService {
       this.save({ ...this.state(), stars, completedBadges: [...new Set([...this.state().completedBadges, ...milestoneBadges(stars)])] });
     }
   }
-  awardForAttempts(baseStars: number, attempts: number, options: { answerRevealed?: boolean; gameKey?: string } = {}): number {
+  awardForAttempts(baseStars: number, attempts: number, options: { answerRevealed?: boolean; gameKey?: string; grade?: Grade; topic?: string } = {}): number {
     if (!isCount(baseStars) || !isCount(attempts)) return 0;
     const reward = calculateStarReward(baseStars, attempts, options.answerRevealed);
     const current = this.state();
@@ -113,6 +122,7 @@ export class ProgressService {
       gameBestScores[options.gameKey] = Math.max(gameBestScores[options.gameKey] ?? 0, reward);
     }
     const modules = { ...current.modules };
+    let activityLog = current.activityLog;
     const moduleKey = MODULE_KEYS.find(key => key === options.gameKey);
     if (moduleKey) {
       const metric = { ...modules[moduleKey] };
@@ -121,8 +131,9 @@ export class ProgressService {
       metric[quality] = Math.min(Number.MAX_SAFE_INTEGER, metric[quality] + 1);
       metric.starsEarned = Math.min(Number.MAX_SAFE_INTEGER, metric.starsEarned + reward);
       modules[moduleKey] = metric;
+      activityLog = [...activityLog, { gameKey: moduleKey, grade: options.grade ?? current.selectedGrade, topic: options.topic?.trim() || moduleKey, attempts, answerRevealed: options.answerRevealed ?? false, starsEarned: reward }].slice(-100);
     }
-    this.save({ ...current, modules, stars, [field]: Math.min(Number.MAX_SAFE_INTEGER, current[field] + 1), gameBestScores, completedBadges: [...new Set([...current.completedBadges, ...milestoneBadges(stars)])] });
+    this.save({ ...current, modules, activityLog, stars, [field]: Math.min(Number.MAX_SAFE_INTEGER, current[field] + 1), gameBestScores, completedBadges: [...new Set([...current.completedBadges, ...milestoneBadges(stars)])] });
     return reward;
   }
   incrementStreak(): void {

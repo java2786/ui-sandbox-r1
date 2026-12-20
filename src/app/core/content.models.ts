@@ -80,3 +80,41 @@ export function isSubjectHubsPack(value: unknown): value is SubjectHubsPack {
     return distinct(s['bands'].map((b: SubjectBand) => b.grade));
   });
 }
+
+export type ShopkeeperMode = 'exact' | 'change' | 'budget';
+export interface ShopkeeperItem { label: string; icon: string; unitPrice: number; quantity: number; }
+export interface ShopkeeperChallenge {
+  id: string;
+  mode: ShopkeeperMode;
+  prompt: string;
+  hint: string;
+  explanation: string;
+  items: ShopkeeperItem[];
+  tendered?: number;
+  budget?: number;
+  discountPercent?: number;
+}
+export interface ShopkeeperGradeRound { grade: Grade; title: string; challenges: ShopkeeperChallenge[]; }
+export interface ShopkeeperPack { version: 1; id: 'phase2-shopkeeper'; denominations: number[]; grades: ShopkeeperGradeRound[]; }
+
+const CURRENCY_DENOMINATIONS = [1, 2, 5, 10, 20, 50, 100] as const;
+const money = (value: unknown): value is number => typeof value === 'number' && Number.isSafeInteger(value) && value >= 0 && value <= 100_000;
+export function isShopkeeperPack(value: unknown): value is ShopkeeperPack {
+  if (!object(value) || value['version'] !== 1 || value['id'] !== 'phase2-shopkeeper' || !Array.isArray(value['denominations']) || !Array.isArray(value['grades']) || value['grades'].length !== GRADES.length) return false;
+  const denominations: unknown[] = value['denominations'];
+  if (denominations.length !== CURRENCY_DENOMINATIONS.length || !denominations.every(money) || new Set(denominations).size !== denominations.length || CURRENCY_DENOMINATIONS.some(amount => !denominations.includes(amount))) return false;
+  const rounds: unknown[] = value['grades'];
+  if (!rounds.every(round => object(round) && (GRADES as readonly string[]).includes(String(round['grade'])) && text(round['title']) && Array.isArray(round['challenges']) && round['challenges'].length >= 5 && round['challenges'].length <= 8 && round['challenges'].every(challenge => {
+    if (!object(challenge) || !text(challenge['id']) || !['exact', 'change', 'budget'].includes(String(challenge['mode'])) || !text(challenge['prompt']) || !text(challenge['hint']) || !text(challenge['explanation']) || !Array.isArray(challenge['items']) || challenge['items'].length < 1 || !challenge['items'].every(item => object(item) && text(item['label']) && text(item['icon']) && money(item['unitPrice']) && item['unitPrice'] > 0 && money(item['quantity']) && item['quantity'] > 0)) return false;
+    const subtotal = (challenge['items'] as Record<string, unknown>[]).reduce((sum, item) => sum + (item['unitPrice'] as number) * (item['quantity'] as number), 0);
+    if (!money(subtotal) || subtotal === 0) return false;
+    if (challenge['discountPercent'] !== undefined && (!money(challenge['discountPercent']) || challenge['discountPercent'] > 90)) return false;
+    const discountPercent = (challenge['discountPercent'] as number | undefined) ?? 0;
+    const total = Math.round(subtotal * (100 - discountPercent) / 100);
+    if (challenge['mode'] === 'change') return money(challenge['tendered']) && (challenge['tendered'] as number) > total && challenge['budget'] === undefined;
+    if (challenge['tendered'] !== undefined) return false;
+    if (challenge['mode'] === 'budget') return money(challenge['budget']) && (challenge['budget'] as number) >= total;
+    return challenge['budget'] === undefined;
+  }))) return false;
+  return distinct(rounds.map(round => (round as ShopkeeperGradeRound).grade)) && distinct(rounds.flatMap(round => (round as ShopkeeperGradeRound).challenges.map(challenge => challenge.id)));
+}

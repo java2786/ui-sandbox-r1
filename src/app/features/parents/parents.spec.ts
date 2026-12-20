@@ -18,9 +18,11 @@ describe('Parents page', () => {
     progress.awardForAttempts(10, 1, { gameKey: 'english' }); await fixture.whenStable();
     expect(element.textContent).toContain('First try:'); expect(element.textContent).toContain('English');
     expect(element.querySelector('[role="img"][aria-label^="Completed activities"]')).not.toBeNull();
-    expect(element.querySelectorAll('.bar-row [role="img"]')).toHaveLength(8);
+    expect(element.querySelectorAll('.bar-row [role="img"]')).toHaveLength(10);
+    progress.awardForAttempts(10, 2, { gameKey: 'shopkeeper', grade: 'Class 4', topic: 'class4-change-bill' }); await fixture.whenStable();
+    expect(element.textContent).toContain('Shopkeeper Cash'); expect(element.textContent).toContain('Class 4 · Shopkeeper Cash · class4-change-bill · 2 attempts · no answer reveal · 6 stars');
     const confirm = vi.spyOn(window, 'confirm').mockReturnValue(false);
-    element.querySelector<HTMLButtonElement>('.reset')!.click(); expect(progress.stars()).toBe(10);
+    element.querySelector<HTMLButtonElement>('.reset')!.click(); expect(progress.stars()).toBe(16);
     confirm.mockReturnValue(true); element.querySelector<HTMLButtonElement>('.reset')!.click(); await fixture.whenStable();
     expect(progress.stars()).toBe(0); expect(element.textContent).toContain('Complete an activity');
   });

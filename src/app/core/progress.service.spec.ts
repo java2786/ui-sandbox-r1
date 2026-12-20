@@ -109,4 +109,16 @@ describe('per-subject metrics', () => {
     expect(progress.moduleMetrics()[gameKey]).toMatchObject({ attempts: 1, completed: 1, firstTry: 1, starsEarned: 20 });
     expect(progress.moduleMetrics()[gameKey === 'sudoku' ? 'science-lab' : 'sudoku'].completed).toBe(0);
   });
+  it('persists Shopkeeper metrics and grade, topic, attempts, and reveal state for Parents', () => {
+    const progress = new ProgressService();
+    progress.selectGrade('Class 4');
+    progress.recordAttempt('shopkeeper'); progress.recordAttempt('shopkeeper');
+    progress.recordAnswerReveal('shopkeeper');
+    progress.awardForAttempts(10, 2, { gameKey: 'shopkeeper', grade: 'Class 4', topic: 'class4-change-bill', answerRevealed: true });
+    const restored = new ProgressService();
+    expect(restored.moduleMetrics().shopkeeper).toMatchObject({ attempts: 2, completed: 1, revealedCompletions: 1, answerReveals: 1, starsEarned: 0 });
+    expect(restored.activityLog()).toContainEqual({ gameKey: 'shopkeeper', grade: 'Class 4', topic: 'class4-change-bill', attempts: 2, answerRevealed: true, starsEarned: 0 });
+    restored.resetProgress();
+    expect(new ProgressService().activityLog()).toEqual([]);
+  });
 });

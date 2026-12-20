@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "id": "phase2-shopkeeper",
+  "denominations": [1, 2, 5, 10, 20, 50, 100],
+  "grades": [
+    {
+      "grade": "LKG",
+      "title": "Pay the exact price",
+      "challenges": [
+        { "id": "lkg-biscuit", "mode": "exact", "prompt": "A biscuit costs ₹2. Put the exact coins on the tray.", "hint": "Count the rupees one at a time.", "explanation": "Two ₹1 coins make ₹2.", "items": [{ "label": "Biscuit packet", "icon": "🍪", "unitPrice": 2, "quantity": 1 }] },
+        { "id": "lkg-mango", "mode": "exact", "prompt": "A mango costs ₹5. Pay the shopkeeper.", "hint": "Compare the coin values with the price before choosing.", "explanation": "One ₹5 coin pays for the mango.", "items": [{ "label": "Mango", "icon": "🥭", "unitPrice": 5, "quantity": 1 }] },
+        { "id": "lkg-pencil", "mode": "exact", "prompt": "A pencil costs ₹3. Make the exact amount.", "hint": "Try combining a larger coin with a smaller coin.", "explanation": "₹2 and ₹1 together make ₹3.", "items": [{ "label": "Pencil", "icon": "✏️", "unitPrice": 3, "quantity": 1 }] },
+        { "id": "lkg-samosa", "mode": "exact", "prompt": "A samosa costs ₹4. Choose coins for its price.", "hint": "Try making equal groups of coins.", "explanation": "Two ₹2 coins make ₹4.", "items": [{ "label": "Samosa", "icon": "🥟", "unitPrice": 4, "quantity": 1 }] },
+        { "id": "lkg-cricket-ball", "mode": "exact", "prompt": "A small cricket ball costs ₹10. Pay exactly.", "hint": "Compare the note values with the price.", "explanation": "One ₹10 note pays exactly ₹10.", "items": [{ "label": "Cricket ball", "icon": "🏏", "unitPrice": 10, "quantity": 1 }] }
+      ]
+    },
+    {
+      "grade": "UKG",
+      "title": "Build the exact amount",
+      "challenges": [
+        { "id": "ukg-two-pencils", "mode": "exact", "prompt": "Two pencils cost ₹4 each. Pay for both.", "hint": "Find the total for two equal prices.", "explanation": "Two pencils at ₹4 each cost ₹8.", "items": [{ "label": "Pencil", "icon": "✏️", "unitPrice": 4, "quantity": 2 }] },
+        { "id": "ukg-mangoes", "mode": "exact", "prompt": "Two mangoes cost ₹5 each. Make the bill.", "hint": "Add the same price two times.", "explanation": "Two ₹5 mangoes cost ₹10.", "items": [{ "label": "Mango", "icon": "🥭", "unitPrice": 5, "quantity": 2 }] },
+        { "id": "ukg-book", "mode": "exact", "prompt": "This storybook costs ₹12. Pay the exact price.", "hint": "Build the note value first, then add the remaining rupees.", "explanation": "₹10 and ₹2 make ₹12.", "items": [{ "label": "Storybook", "icon": "📘", "unitPrice": 12, "quantity": 1 }] },
+        { "id": "ukg-samosas", "mode": "exact", "prompt": "Three samosas cost ₹3 each. Pay for the plate.", "hint": "Make equal groups, then put those groups together.", "explanation": "Three samosas cost ₹9 altogether.", "items": [{ "label": "Samosa", "icon": "🥟", "unitPrice": 3, "quantity": 3 }] },
+        { "id": "ukg-cricket-ball", "mode": "exact", "prompt": "A cricket ball costs ₹20. Match its price.", "hint": "Compare the available note values with the price.", "explanation": "One ₹20 note pays for the ball.", "items": [{ "label": "Cricket ball", "icon": "🏏", "unitPrice": 20, "quantity": 1 }] }
+      ]
+    },
+    {
+      "grade": "Class 1",
+      "title": "Pay the bill exactly",
+      "challenges": [
+        { "id": "class1-biscuit-bill", "mode": "exact", "prompt": "Three biscuit packets cost ₹5 each. Pay the bill.", "hint": "Add the price of each packet.", "explanation": "Three packets at ₹5 each cost ₹15.", "items": [{ "label": "Biscuit packet", "icon": "🍪", "unitPrice": 5, "quantity": 3 }] },
+        { "id": "class1-mango-bill", "mode": "exact", "prompt": "Four mangoes cost ₹4 each. Make the exact bill.", "hint": "Count four equal groups before adding them.", "explanation": "Four mangoes cost ₹16 altogether.", "items": [{ "label": "Mango", "icon": "🥭", "unitPrice": 4, "quantity": 4 }] },
+        { "id": "class1-pencil-bill", "mode": "exact", "prompt": "Two pencils cost ₹8 each. Pay for both.", "hint": "Double the price of one pencil.", "explanation": "Two pencils cost ₹16.", "items": [{ "label": "Pencil", "icon": "✏️", "unitPrice": 8, "quantity": 2 }] },
+        { "id": "class1-samosa-bill", "mode": "exact", "prompt": "Four samosas cost ₹5 each. Pay the vendor.", "hint": "Combine equal prices into groups, then add the groups.", "explanation": "Four samosas cost ₹20.", "items": [{ "label": "Samosa", "icon": "🥟", "unitPrice": 5, "quantity": 4 }] },
+        { "id": "class1-book-bill", "mode": "exact", "prompt": "A picture book costs ₹18. Build that amount.", "hint": "Start with a ten and count the rest.", "explanation": "₹10, ₹5, ₹2, and ₹1 make ₹18.", "items": [{ "label": "Picture book", "icon": "📗", "unitPrice": 18, "quantity": 1 }] }
+      ]
+    },
+    {
+      "grade": "Class 2",
+      "title": "Give back the right change",
+      "challenges": [
+        { "id": "class2-change-biscuits", "mode": "change", "prompt": "Biscuits cost ₹18. The customer pays ₹50. Put the change on the tray.", "hint": "Count up from the price until you reach the note given.", "explanation": "₹18 plus the change must equal ₹50.", "tendered": 50, "items": [{ "label": "Biscuit packets", "icon": "🍪", "unitPrice": 18, "quantity": 1 }] },
+        { "id": "class2-change-mangoes", "mode": "change", "prompt": "Mangoes cost ₹25. The customer pays ₹50. Return the change.", "hint": "Find how much more than the bill was paid.", "explanation": "₹25 and the change together make ₹50.", "tendered": 50, "items": [{ "label": "Mangoes", "icon": "🥭", "unitPrice": 25, "quantity": 1 }] },
+        { "id": "class2-change-books", "mode": "change", "prompt": "A book costs ₹32. The customer gives ₹50.", "hint": "Bridge from ₹32 to ₹50 in small jumps.", "explanation": "The returned coins bring the payment to ₹50.", "tendered": 50, "items": [{ "label": "Book", "icon": "📘", "unitPrice": 32, "quantity": 1 }] },
+        { "id": "class2-change-samosas", "mode": "change", "prompt": "A samosa plate costs ₹40. The customer pays ₹50.", "hint": "Compare the bill with the amount handed over.", "explanation": "Change is the difference between payment and bill.", "tendered": 50, "items": [{ "label": "Samosa plate", "icon": "🥟", "unitPrice": 40, "quantity": 1 }] },
+        { "id": "class2-change-cricket", "mode": "change", "prompt": "A cricket ball costs ₹35. The customer pays ₹50.", "hint": "Count from the price up to the note value.", "explanation": "The change and the ₹35 ball price add up to ₹50.", "tendered": 50, "items": [{ "label": "Cricket ball", "icon": "🏏", "unitPrice": 35, "quantity": 1 }] }
+      ]
+    },
+    {
+      "grade": "Class 3",
+      "title": "Change from a ₹100 note",
+      "challenges": [
+        { "id": "class3-change-book", "mode": "change", "prompt": "A book costs ₹46. The customer pays ₹100.", "hint": "Count from the bill to ₹100 using tens and ones.", "explanation": "Bill plus change must equal ₹100.", "tendered": 100, "items": [{ "label": "Book", "icon": "📕", "unitPrice": 46, "quantity": 1 }] },
+        { "id": "class3-change-ball", "mode": "change", "prompt": "A cricket ball costs ₹68. The customer gives ₹100.", "hint": "Break the gap into tens and ones.", "explanation": "The difference returns the payment to ₹100.", "tendered": 100, "items": [{ "label": "Cricket ball", "icon": "🏏", "unitPrice": 68, "quantity": 1 }] },
+        { "id": "class3-change-samosas", "mode": "change", "prompt": "Three samosas cost ₹15 each. The customer pays ₹100.", "hint": "First find the total price, then compare it with ₹100.", "explanation": "Three plates at ₹15 each make a ₹45 bill.", "tendered": 100, "items": [{ "label": "Samosa", "icon": "🥟", "unitPrice": 15, "quantity": 3 }] },
+        { "id": "class3-change-mangoes", "mode": "change", "prompt": "A basket of mangoes costs ₹75. The customer pays ₹100.", "hint": "Bridge from the bill to the next full hundred using smaller jumps.", "explanation": "The bill and returned change together equal ₹100.", "tendered": 100, "items": [{ "label": "Mango basket", "icon": "🥭", "unitPrice": 75, "quantity": 1 }] },
+        { "id": "class3-change-pencils", "mode": "change", "prompt": "Four pencils cost ₹12 each. The customer pays ₹100.", "hint": "Multiply the price by four before finding the difference.", "explanation": "Four pencils cost ₹48, so compare ₹48 with ₹100.", "tendered": 100, "items": [{ "label": "Pencil", "icon": "✏️", "unitPrice": 12, "quantity": 4 }] }
+      ]
+    },
+    {
+      "grade": "Class 4",
+      "title": "Make change from ₹200",
+      "challenges": [
+        { "id": "class4-change-bill", "mode": "change", "prompt": "A school book costs ₹86. The customer pays ₹200.", "hint": "Count up from the bill to the amount paid.", "explanation": "Price and change together equal ₹200.", "tendered": 200, "items": [{ "label": "School book", "icon": "📚", "unitPrice": 86, "quantity": 1 }] },
+        { "id": "class4-change-cricket", "mode": "change", "prompt": "A cricket ball and bat set costs ₹135. The customer pays ₹200.", "hint": "Find the gap between the bill and the note.", "explanation": "Subtracting the bill from ₹200 gives the returned amount.", "tendered": 200, "items": [{ "label": "Cricket set", "icon": "🏏", "unitPrice": 135, "quantity": 1 }] },
+        { "id": "class4-change-snacks", "mode": "change", "prompt": "Two snack boxes cost ₹48 each. The customer pays ₹200.", "hint": "Work out the two-item bill before finding the change.", "explanation": "Two boxes cost ₹96 altogether.", "tendered": 200, "items": [{ "label": "Snack box", "icon": "🍪", "unitPrice": 48, "quantity": 2 }] },
+        { "id": "class4-change-mangoes", "mode": "change", "prompt": "A mango basket costs ₹125. The customer pays ₹200.", "hint": "Use a hundred, then count the remaining gap.", "explanation": "The returned amount makes the total payment ₹200.", "tendered": 200, "items": [{ "label": "Mango basket", "icon": "🥭", "unitPrice": 125, "quantity": 1 }] },
+        { "id": "class4-change-samosas", "mode": "change", "prompt": "Five samosa plates cost ₹22 each. The customer gives ₹200.", "hint": "Multiply the plate price by five, then find the difference.", "explanation": "Five plates cost ₹110 before change is returned.", "tendered": 200, "items": [{ "label": "Samosa plate", "icon": "🥟", "unitPrice": 22, "quantity": 5 }] }
+      ]
+    },
+    {
+      "grade": "Class 5",
+      "title": "Add items and stay on budget",
+      "challenges": [
+        { "id": "class5-mixed-bill", "mode": "budget", "prompt": "Buy a book and two pencils. Make the bill and stay within ₹100.", "hint": "Find each item's cost, then add the item totals.", "explanation": "The total bill is the sum of every item price and quantity.", "budget": 100, "items": [{ "label": "Book", "icon": "📘", "unitPrice": 42, "quantity": 1 }, { "label": "Pencil", "icon": "✏️", "unitPrice": 8, "quantity": 2 }] },
+        { "id": "class5-discount-biscuits", "mode": "budget", "prompt": "Two biscuit boxes cost ₹40 each. A 10% discount is offered. Build the discounted bill.", "hint": "Work out the price before discount, then take one tenth away.", "explanation": "A 10% discount removes one tenth of the original bill.", "budget": 100, "discountPercent": 10, "items": [{ "label": "Biscuit box", "icon": "🍪", "unitPrice": 40, "quantity": 2 }] },
+        { "id": "class5-cricket-budget", "mode": "budget", "prompt": "A cricket ball costs ₹75 and a pencil costs ₹5. Make the bill within ₹100.", "hint": "Combine the prices before choosing notes and coins.", "explanation": "The bill includes both the cricket ball and pencil.", "budget": 100, "items": [{ "label": "Cricket ball", "icon": "🏏", "unitPrice": 75, "quantity": 1 }, { "label": "Pencil", "icon": "✏️", "unitPrice": 5, "quantity": 1 }] },
+        { "id": "class5-mango-discount", "mode": "budget", "prompt": "Three mangoes cost ₹20 each. Take 20% off and make the bill.", "hint": "Add the mangoes first; then find one fifth of that total.", "explanation": "A 20% discount is one fifth of the original total.", "budget": 100, "discountPercent": 20, "items": [{ "label": "Mango", "icon": "🥭", "unitPrice": 20, "quantity": 3 }] },
+        { "id": "class5-samosa-bill", "mode": "budget", "prompt": "Four samosas cost ₹12 each and a juice costs ₹12. Make the bill within ₹100.", "hint": "Multiply the samosa price by four, then add the juice.", "explanation": "The bill combines four samosas and one juice.", "budget": 100, "items": [{ "label": "Samosa", "icon": "🥟", "unitPrice": 12, "quantity": 4 }, { "label": "Juice", "icon": "🧃", "unitPrice": 12, "quantity": 1 }] }
+      ]
+    }
+  ]
+}

@@ -13,7 +13,7 @@
     <div class="section-heading"><div><p class="eyebrow">READY, SET, EXPLORE!</p><h2 id="games-title">Choose an adventure</h2><p>Little challenges, big discoveries.</p></div><span class="class-label">For {{ progress.selectedGrade() }} ✨</span></div>
     <div class="game-grid">
       @for (game of games; track game.path) {
-        <a class="game-card" [class]="game.color" [routerLink]="game.path">
+        <a class="game-card" [class]="game.color" [routerLink]="game.path" [queryParams]="game.path === '/shopkeeper' ? { grade: progress.selectedGrade() } : undefined">
           <span class="game-icon" aria-hidden="true">{{ game.icon }}</span><span class="subject">{{ game.subject }}</span><h3>{{ game.title }}</h3><p>{{ game.description }}</p><span class="card-action">Explore adventure <span aria-hidden="true">→</span></span>
         </a>
       }

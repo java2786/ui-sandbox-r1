@@ -1,11 +1,11 @@
 import { HttpClient } from '@angular/common/http';
 import { Service, inject, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
-import { EnglishCurriculum, isEnglishCurriculum, isQuestionPack, isSubjectHubsPack, QuestionPack, SubjectHubsPack } from './content.models';
+import { EnglishCurriculum, isEnglishCurriculum, isQuestionPack, isShopkeeperPack, isSubjectHubsPack, QuestionPack, ShopkeeperPack, SubjectHubsPack } from './content.models';
 import { GRADES } from './progress.service';
 
-export type PackName = 'phase1-science' | 'phase1-math-templates' | 'english-curriculum' | 'subject-hubs';
-type ContentPack = QuestionPack | EnglishCurriculum | SubjectHubsPack;
+export type PackName = 'phase1-science' | 'phase1-math-templates' | 'english-curriculum' | 'subject-hubs' | 'phase2-shopkeeper';
+type ContentPack = QuestionPack | EnglishCurriculum | SubjectHubsPack | ShopkeeperPack;
 @Service()
 export class ContentService {
   private readonly http = inject(HttpClient);
@@ -18,6 +18,7 @@ export class ContentService {
 
   load(name: 'subject-hubs'): Promise<SubjectHubsPack>;
   load(name: 'english-curriculum'): Promise<EnglishCurriculum>;
+  load(name: 'phase2-shopkeeper'): Promise<ShopkeeperPack>;
   load(name: 'phase1-science' | 'phase1-math-templates'): Promise<QuestionPack>;
   load(name: PackName): Promise<ContentPack> {
     const cached = this.cache.get(name);
@@ -31,6 +32,8 @@ export class ContentService {
         if (!isSubjectHubsPack(value)) throw new Error('Invalid content pack');
       } else if (name === 'english-curriculum') {
         if (!isEnglishCurriculum(value)) throw new Error('Invalid content pack');
+      } else if (name === 'phase2-shopkeeper') {
+        if (!isShopkeeperPack(value)) throw new Error('Invalid content pack');
       } else if (!isQuestionPack(value) || value.id !== name || value.questions.some(question => name === 'phase1-science' ? question.type !== 'drag-sort' : question.type !== 'numeric-template') || hasMissingGrades(value)) throw new Error('Invalid content pack');
       this.cache.set(name, value); return value;
     }).catch((error: unknown) => {

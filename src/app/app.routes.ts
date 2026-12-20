@@ -12,5 +12,6 @@ export const routes: Routes = [
   { path: 'english/:grade', loadComponent: () => import('./features/english/english-practice').then(m => m.EnglishPractice), title: 'English Practice' },
   { path: 'sudoku', loadComponent: () => import('./features/sudoku/sudoku').then((m) => m.Sudoku), title: 'Mini Sudoku' },
   { path: 'science-lab', loadComponent: () => import('./features/science-lab/science-lab').then((m) => m.ScienceLab), title: 'Science Sorter' },
+  { path: 'shopkeeper', loadComponent: () => import('./features/shopkeeper/shopkeeper').then(m => m.Shopkeeper), title: 'Shopkeeper Cash' },
   { path: '**', redirectTo: '' },
 ];
